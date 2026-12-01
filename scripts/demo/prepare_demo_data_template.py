@@ -1489,14 +1489,21 @@ def build_postgres_bundle(now: datetime) -> dict[str, Any]:
     hashtags = [
         ("#DaiHocFPT", "daihocfpt", "BRAND", True, None),
         ("#FPTUniversity", "fptuniversity", "BRAND", True, None),
+        ("#FPTU2027", "fptu2027", "BRAND", False, None),
         ("#TraiNghiemDeThanhCong", "trainghiemdethanhcong", "BRAND", False, None),
         ("#TuyenSinhFPTU2027", "tuyensinhfptu2027", "CAMPAIGN", True, CAMPAIGN_ID),
+        ("#TuyenSinh2027", "tuyensinh2027", "CAMPAIGN", False, CAMPAIGN_ID),
         ("#HocBongNguyenVanDao", "hocbongnguyenvandao", "CAMPAIGN", False, CAMPAIGN_ID),
+        ("#HocBongFPTU", "hocbongfptu", "CAMPAIGN", False, CAMPAIGN_ID),
+        ("#HocBong100", "hocbong100", "CAMPAIGN", False, CAMPAIGN_ID),
         ("#ViMachBanDan", "vimachbandan", "CAMPAIGN", False, CAMPAIGN_ID),
+        ("#AIinAction", "aiinaction", "CAMPAIGN", False, CAMPAIGN_ID),
+        ("#GlobalCareer", "globalcareer", "CAMPAIGN", False, CAMPAIGN_ID),
         ("#HocKyDoanhNghiepOJT", "hockydoanhnghiepojt", "CAMPAIGN", False, CAMPAIGN_ID),
         ("#KhoaK23", "khoak23", "CAMPAIGN", False, CAMPAIGN_ID),
         ("#WorkshopTHPT2027", "workshopthpt2027", "EVENT_SPECIFIC", False, CAMPAIGN_ID),
         ("#FPTUOpenDay2027", "fptuopenday2027", "EVENT_SPECIFIC", False, CAMPAIGN_ID),
+        ("#OpenDay2027", "openday2027", "EVENT_SPECIFIC", False, CAMPAIGN_ID),
         ("#2k9ChonNganh", "2k9chonnganh", "TRENDING", False, None),
         ("#SinhVienCongNghe", "sinhviencongnghe", "TRENDING", False, None),
     ]
@@ -3783,7 +3790,7 @@ ROLE_SUBTASK_BRIEFS: dict[str, tuple[str, str]] = {
         "Đủ chuỗi bài countdown theo lịch, lượt đăng ký đạt chỉ tiêu và thông tin sự kiện nhất quán mọi kênh.",
     ),
     "EVENT_ONSITE": (
-        "Điều phối tại chỗ trong ngày diễn ra \"{task}\": quản lý timeline sân khấu, đội tình nguyện viên và livestream bài đăng nhanh.",
+        "Điều phối tại chỗ trong ngày diễn ra \"{task}\": quản lý timeline sân khấu, đội tình nguyện viên và cập nhật tin bài nhanh tại sự kiện.",
         "Chương trình chạy đúng timeline (lệch dưới 10 phút), không sự cố an toàn, có ít nhất 3 bài đăng cập nhật trong ngày.",
     ),
     "EVENT_REPORT": (

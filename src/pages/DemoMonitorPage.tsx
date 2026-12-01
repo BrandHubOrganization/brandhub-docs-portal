@@ -691,12 +691,12 @@ const DEMO_STEPS: DemoStep[] = [
       },
     ],
     manualBrowserCue:
-      'Cửa sổ Creator: mở /editor của bài Tuần 3 -> chỉ thanh 4 bước (1. Brief · 2. Sản xuất [Key Visual Gemini đã duyệt] · 3. Caption & xem trước · 4. Duyệt & đăng) -> tại bước 3 bấm tab "Trợ lý AI" ở khung bên phải -> bấm "AI tạo 3 phương án caption" -> dán Chủ đề, chọn Thông báo / Chuyên nghiệp / Facebook / Vừa -> bấm "Tạo caption" -> bấm "Chèn" phương án 1.',
+      'Cửa sổ Creator: mở /editor của bài Tuần 3 -> chỉ thanh 4 bước (1. Brief · 2. Sản xuất [Key Visual Gemini đã duyệt] · 3. Caption & xem trước · 4. Duyệt & đăng) -> tại bước 3 bấm tab "Trợ lý caption" ở khung bên phải -> bấm "AI tạo 3 phương án caption" -> chọn Nền tảng: Facebook / Mục tiêu bài: Thông báo / Giọng điệu: Chuyên nghiệp / Độ dài: Vừa, dán Yêu cầu chủ đề -> bấm "Tạo caption" -> bấm chọn thẻ "01" rồi bấm "Chèn".',
     manualChecklist: [
       'Chuyển sang cửa sổ Creator (Nguyễn Chơn Phước), mở /editor của [Tuần 3 - Bài trọng điểm].',
       'Chỉ nhanh thanh 4 bước độc lập (1. Brief · 2. Sản xuất có sẵn Key Visual Gemini đã Client duyệt · 3. Caption & xem trước · 4. Duyệt & đăng).',
-      'Tại bước 3 (Caption & xem trước), bấm tab "Trợ lý AI" ở khung bên phải -> Nhấn "AI tạo 3 phương án caption" -> Dán Chủ đề AI -> Chọn Thông báo · Chuyên nghiệp · Facebook · Vừa.',
-      'Nhấn "Tạo caption", chờ Gemini trả về 3 phương án rồi nhấn "Chèn" tại phương án 1.',
+      'Tại bước 3 (Caption & xem trước), bấm tab "Trợ lý caption" ở khung bên phải -> Nhấn "AI tạo 3 phương án caption" -> Chọn Nền tảng: Facebook · Mục tiêu bài: Thông báo · Giọng điệu: Chuyên nghiệp · Độ dài: Vừa -> Dán Chủ đề AI.',
+      'Nhấn "Tạo caption", chờ Gemini trả về 3 phương án -> bấm chọn thẻ "01" rồi nhấn nút "Chèn" ở góc dưới phải.',
     ],
     trapWarning:
       'Dự phòng mạng chậm: Nếu API AI ngoài hội trường phản hồi quá 15 giây, đóng hộp AI và chuyển ngay sang bước B5 dán trực tiếp Bản thảo sạch v1 để giữ nhịp 20 phút.',
@@ -717,15 +717,15 @@ const DEMO_STEPS: DemoStep[] = [
       {
         field: '2. Bốn tham số chọn trên hộp thoại AI',
         actionType: 'Chọn trên UI',
-        value: 'Mục tiêu: Thông báo · Giọng điệu: Chuyên nghiệp · Nền tảng: Facebook · Độ dài: Vừa',
+        value: 'Nền tảng: Facebook · Mục tiêu bài: Thông báo · Giọng điệu: Chuyên nghiệp · Độ dài: Vừa',
       },
     ],
     actions: [
       { id: 'B5_NAV', label: 'Mở việc [Tuần 3 - Bài trọng điểm]', description: 'Nghiên cứu & Key Visual đã xong', variant: 'primary', icon: <Play className="size-4" /> },
       { id: 'B6_NAV_EDITOR', label: 'Mở Trình soạn thảo /editor', description: '4 phần độc lập', variant: 'outline', icon: <Play className="size-4" /> },
       { id: 'B6_PUSH_KEY_VISUAL', label: 'Xem Key Visual Gemini trong Kho tài nguyên', description: 'Ảnh đã Client duyệt, không thay', variant: 'outline', icon: <Play className="size-4" /> },
-      { id: 'AI_FILL', label: 'Điền form AI tạo caption', description: 'Chủ đề, Thông báo, Chuyên nghiệp, Facebook, Vừa', variant: 'outline', icon: <Play className="size-4" /> },
-      { id: 'AI_GENERATE', label: 'Tạo caption & Chèn vào bài', description: 'Gemini tạo 3 phương án, tự chèn phương án 1', variant: 'outline', icon: <Play className="size-4" /> },
+      { id: 'AI_FILL', label: 'Điền form AI tạo caption', description: 'Facebook, Thông báo, Chuyên nghiệp, Vừa + Chủ đề', variant: 'outline', icon: <Play className="size-4" /> },
+      { id: 'AI_GENERATE', label: 'Tạo caption & Chèn vào bài', description: 'Gemini tạo 3 phương án, chọn phương án 01 & chèn', variant: 'outline', icon: <Play className="size-4" /> },
     ],
   },
   {
@@ -880,11 +880,11 @@ const DEMO_STEPS: DemoStep[] = [
     actorEmail: 'chontem123@gmail.com',
     routeTemplate: '/workspaces/{workspace_id}/editor?taskId={task_id}&step=caption',
     manualBrowserCue:
-      'Quay lại cửa sổ Creator trên /editor?step=caption (nhấn F5 để tải trạng thái bị trả lại) -> Đặt con trỏ cuối bài viết dán nối tiếp Đoạn bổ sung v2 -> Chờ kiểm duyệt báo An toàn rồi bấm "Nộp phần" -> Bấm nút đồng hồ "Lịch sử phiên bản" để mở bảng so sánh Word-Level Diff v1 vs v2.',
+      'Quay lại cửa sổ Creator trên /editor?step=caption (nhấn F5 để tải trạng thái bị trả lại) -> Đặt con trỏ cuối bài viết dán nối tiếp Đoạn bổ sung v2 -> Chờ kiểm duyệt báo An toàn rồi bấm "Nộp lại" -> Bấm nút đồng hồ "Lịch sử phiên bản" để mở bảng so sánh Word-Level Diff v1 vs v2.',
     manualChecklist: [
       'Chuyển sang cửa sổ Creator trên /editor, nhấn F5 làm mới để thấy thẻ góp ý màu cam của Ban Tuyển sinh gắn ngay trên POST.CAPTION.',
       'Đặt con trỏ ở cuối đoạn văn bản hiện tại, dán thẻ [1. Đoạn bổ sung nối tiếp vào v2] (hoặc nếu lỡ xóa bài cũ thì Ctrl+A dán thẻ [2. Trọn bộ bài viết v2 dự phòng]).',
-      'Chờ 3 giây để kiểm duyệt báo An toàn rồi nhấn nút "Nộp phần" để tạo phiên bản v2.',
+      'Chờ 3 giây để kiểm duyệt báo An toàn rồi nhấn nút "Nộp lại" để tạo phiên bản v2.',
       'Nhấn biểu tượng "Lịch sử phiên bản" trên thanh tiêu đề khối Nội dung rồi chọn "#1" để mở ngăn đối chiếu Diff từng dòng giữa v1 và v2.',
     ],
     talkingPoints: [
@@ -913,7 +913,7 @@ const DEMO_STEPS: DemoStep[] = [
     actions: [
       { id: 'B10_NAV_CREATOR_FIX', label: 'Mở /editor xem góp ý', description: 'Phần Nội dung bị trả lại', variant: 'primary', icon: <Play className="size-4" /> },
       { id: 'V2_FILL', label: 'Bổ sung Học bổng 50%-100% & OJT (v2)', description: 'Tự gõ nối tiếp đoạn v2, in đậm tiêu đề mục & tạo danh sách', variant: 'outline', icon: <Play className="size-4" /> },
-      { id: 'V2_SUBMIT', label: 'Nộp lại phần Nội dung (v2)', description: "Tự bấm 'Nộp phần'", variant: 'outline', icon: <Play className="size-4" /> },
+      { id: 'V2_SUBMIT', label: 'Nộp lại phần Nội dung (v2)', description: "Tự bấm 'Nộp lại'", variant: 'outline', icon: <Play className="size-4" /> },
       { id: 'B10_OPEN_VERSION_DIFF', label: 'Mở Diff v1 / v2', description: 'Lịch sử phiên bản', variant: 'outline', icon: <Play className="size-4" /> },
     ],
   },
@@ -1023,9 +1023,9 @@ const DEMO_STEPS: DemoStep[] = [
       },
     ],
     actions: [
-      { id: 'B12_NAV_SOCIAL', label: 'Mở Kết nối 4 nền tảng MXH', description: '/social-accounts', variant: 'primary', icon: <Play className="size-4" /> },
-      { id: 'PUBLISH_OPEN', label: 'Mở bài [Tuần 3] đã duyệt', description: 'Chi tiết bài đăng', variant: 'outline', icon: <Play className="size-4" /> },
-      { id: 'PUBLISH_NOW', label: 'Đăng ngay lên 4 nền tảng', description: 'Gửi lệnh đăng & chờ kết quả', variant: 'outline', icon: <Play className="size-4" /> },
+      { id: 'B12_NAV_SOCIAL', label: 'Mở Kết nối 4 nền tảng MXH', description: 'Facebook, Instagram, TikTok, Threads (/social-accounts)', variant: 'primary', icon: <Play className="size-4" /> },
+      { id: 'PUBLISH_OPEN', label: 'Mở bài ảnh [Tuần 3] đã duyệt', description: '3 kênh ảnh: Facebook, Instagram, Threads', variant: 'outline', icon: <Play className="size-4" /> },
+      { id: 'PUBLISH_NOW', label: 'Đăng ngay bài [Tuần 3] đa nền tảng', description: 'Gửi lệnh đăng Facebook, Instagram, Threads', variant: 'outline', icon: <Play className="size-4" /> },
       { id: 'B13_NAV_CALENDAR', label: 'Mở Lịch xuất bản 4 tuần', description: '/calendar', variant: 'outline', icon: <Play className="size-4" /> },
       { id: 'B13_NAV_DASHBOARD', label: 'Mở Dashboard tương tác', description: '/dashboard', variant: 'outline', icon: <Play className="size-4" /> },
     ],
@@ -1153,7 +1153,7 @@ const QA_QUICK_LINKS: Array<{
   { id: 'QA_PRESS_EDITOR', label: 'PR Báo chí VnExpress (/press)', role: 'Creator', desc: 'Thông cáo báo chí & Liên hệ phóng viên', routeTemplate: `/workspaces/{workspace_id}/tasks/${PRESS_TASK_ID}/press` },
   { id: 'QA_KOL_EDITOR', label: 'Booking KOL Schannel (/kol)', role: 'Creator', desc: 'Shortlist, Chi phí & Báo cáo nghiệm thu', routeTemplate: `/workspaces/{workspace_id}/tasks/${KOL_TASK_ID}/kol` },
   { id: 'QA_NEWSLETTER_EDITOR', label: 'Bản tin Email (/newsletter)', role: 'Creator', desc: 'Thiết kế khối Email Cẩm nang 2027', routeTemplate: `/workspaces/{workspace_id}/tasks/${NEWSLETTER_TASK_ID}/newsletter` },
-  { id: 'QA_AI_TRENDS', label: 'AI Xu hướng MXH (/ai-studio/trends)', role: 'Manager', desc: '6 xu hướng tuyển sinh trực tiếp từ Redis', routeTemplate: '/ai-studio/trends' },
+  { id: 'QA_AI_TRENDS', label: 'AI Xu hướng MXH (/ai-studio/trends)', role: 'Manager', desc: '8 xu hướng tuyển sinh trực tiếp từ Redis', routeTemplate: '/ai-studio/trends' },
   { id: 'QA_WORKSPACE_TRENDS', label: 'Xu hướng Brand DNA & KOL (/trends)', role: 'Manager', desc: 'Chấm điểm Trend Fit & Tìm kiếm KOL', routeTemplate: '/workspaces/{workspace_id}/trends' },
   { id: 'QA_AI_RAG', label: 'AI Tri thức RAG (/ai-studio/knowledge-base)', role: 'Manager', desc: 'Tài liệu quy chế & học bổng ĐH FPT', routeTemplate: '/ai-studio/knowledge-base' },
   { id: 'QA_AI_AMBASSADORS', label: 'AI Đại sứ ảo (/ai-studio/ambassadors)', role: 'Creator', desc: 'Nhân vật Minh Anh & Hoàng Khôi K23', routeTemplate: '/ai-studio/ambassadors' },
