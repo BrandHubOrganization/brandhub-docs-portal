@@ -4093,6 +4093,15 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
         }
         if is_out_of_scope:
             type_meta["outOfScope"] = True
+        if s["type"] in ("POST", "SHORT_VIDEO") and s.get("platforms"):
+            ordered_plats = [p for p in ("FACEBOOK", "INSTAGRAM", "TIKTOK", "THREADS") if p in s["platforms"]]
+            base_plc = "REELS" if s["type"] == "SHORT_VIDEO" else "FEED"
+            plc_matrix = {
+                p: (["REELS"] if p == "TIKTOK" else (["FEED"] if p == "THREADS" else [base_plc]))
+                for p in ordered_plats
+            }
+            type_meta["targetPlatforms"] = ordered_plats
+            type_meta["platformPlacements"] = plc_matrix
 
         task_doc: dict[str, Any] = {
             "_id": t_id,
@@ -4860,6 +4869,12 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
                     }
                 )
 
+            ordered_post_plats = [p for p in ("FACEBOOK", "INSTAGRAM", "TIKTOK", "THREADS") if p in platforms] or list(platforms)
+            post_base_plc = "REELS" if s["type"] == "SHORT_VIDEO" else "FEED"
+            post_plc_matrix = {
+                p: (["REELS"] if p == "TIKTOK" else (["FEED"] if p == "THREADS" else [post_base_plc]))
+                for p in ordered_post_plats
+            }
             post_doc: dict[str, Any] = {
                 "_id": p_id,
                 "workspace_id": WORKSPACE_ID,
@@ -4868,8 +4883,10 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
                 "content_text": s.get("caption", ""),
                 "hashtags": s.get("hashtags", []),
                 "media": media_items,
-                "target_platforms": platforms,
-                "platform": platforms[0],
+                "target_platforms": ordered_post_plats,
+                "platform": ordered_post_plats[0],
+                "placement": post_base_plc,
+                "platform_placements": post_plc_matrix,
                 "ai_generated": s["idx"] in (1, 4, 19),
                 "status": p_status,
                 "content_version": 1,
