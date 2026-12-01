@@ -1477,6 +1477,9 @@ class DemoBrowserController:
             opts.add_argument("--disable-backgrounding-occluded-windows")
             opts.add_argument("--disable-renderer-backgrounding")
             opts.add_argument("--disable-features=BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessRespectPreflightResults,CalculateNativeWinOcclusion")
+            opts.page_load_strategy = "eager"
+            opts.unhandled_prompt_behavior = "accept"
+            opts.set_capability("unhandledPromptBehavior", "accept")
             opts.add_experimental_option("excludeSwitches", ["enable-automation"])
             opts.add_experimental_option("useAutomationExtension", False)
             service = ChromeService(popen_kw={"creation_flags": getattr(subprocess, "CREATE_NO_WINDOW", 0)})
@@ -2156,44 +2159,133 @@ class DemoBrowserController:
         except Exception:
             pass
 
+    def _dismiss_draft_guards(self, driver: webdriver.Chrome) -> None:
+        """Tự động đóng hộp 'Bỏ thay đổi' trong SPA (TaskDraftNavigationGuard / DiscardChangesDialog) nếu đang mở; hộp native beforeunload đã được unhandledPromptBehavior='accept' tự xử lý."""
+        with contextlib.suppress(Exception):
+            driver.execute_script(
+                """
+                const dlgs = [...document.querySelectorAll("[data-slot='dialog-content'], [role='alertdialog'], [role='dialog'][aria-modal='true']")];
+                for (const d of dlgs) {
+                    if (d.getClientRects().length === 0) continue;
+                    const discardBtn = [...d.querySelectorAll('button')].find(b => {
+                        const t = (b.innerText || '').trim();
+                        return /^(Bỏ thay đổi|Rời trang|Hủy thay đổi|Discard changes|Leave without saving|Leave)$/i.test(t);
+                    });
+                    if (discardBtn && !discardBtn.disabled) discardBtn.click();
+                }
+                """
+            )
+
+    def _safe_get(self, driver: webdriver.Chrome, url: str) -> None:
+        self._dismiss_draft_guards(driver)
+        for attempt in range(3):
+            try:
+                driver.get(url)
+                break
+            except WebDriverException as exc:
+                low = str(exc).lower()
+                if "unexpected alert open" in low:
+                    with contextlib.suppress(Exception):
+                        driver.switch_to.alert.accept()
+                    continue
+                if "timed out receiving message from renderer" in low or "timeout" in low:
+                    with contextlib.suppress(Exception):
+                        driver.execute_cdp_cmd("Page.stopLoading", {})
+                    break
+                if attempt < 2 and any(k in str(exc) for k in ("ERR_CONNECTION_REFUSED", "ERR_CONNECTION_RESET", "ERR_NETWORK_CHANGED")):
+                    time.sleep(1.8)
+                    continue
+                raise
+
+    def _safe_refresh(self, driver: webdriver.Chrome) -> None:
+        self._dismiss_draft_guards(driver)
+        for attempt in range(3):
+            try:
+                driver.refresh()
+                break
+            except WebDriverException as exc:
+                low = str(exc).lower()
+                if "unexpected alert open" in low:
+                    with contextlib.suppress(Exception):
+                        driver.switch_to.alert.accept()
+                    continue
+                if "timed out receiving message from renderer" in low or "timeout" in low:
+                    with contextlib.suppress(Exception):
+                        driver.execute_cdp_cmd("Page.stopLoading", {})
+                    break
+                if attempt < 2 and any(k in str(exc) for k in ("ERR_CONNECTION_REFUSED", "ERR_CONNECTION_RESET", "ERR_NETWORK_CHANGED")):
+                    time.sleep(1.8)
+                    continue
+                raise
+
     def ensure_editor_step(self, driver: webdriver.Chrome, step_key: str) -> bool:
-        """Chuyển thanh 4 bước của /editor ('brief' | 'production' | 'caption' | 'review') sang đúng tab đang hiển thị (tránh display:none)."""
+        """Chuyển thanh 4 bước của /editor ('brief' | 'production' | 'caption' | 'review') sang đúng tab đang hiển thị (hỗ trợ cả dải Tab >=60rem lẫn menu thu gọn WorkflowStepPicker <60rem)."""
         step_index_map = {"brief": 0, "production": 1, "caption": 2, "review": 3}
         idx = step_index_map.get(step_key, 0)
         end = time.time() + 8.0
         while time.time() < end:
             switched = driver.execute_script(
                 """
+                const vis = (el) => !!(el && el.getClientRects().length > 0);
                 const reloadAlertBtn = document.querySelector("[role='alert'] button");
                 if (reloadAlertBtn && ((reloadAlertBtn.innerText||'').includes('Tải lại') || (reloadAlertBtn.innerText||'').includes('Reload'))) {
                     reloadAlertBtn.click();
                     return 'reloading';
                 }
-                const tabs = [...document.querySelectorAll("[data-tour='postEditor.steps'] [role='tab']")];
-                if (!tabs.length) {
+                const stepWrap = document.querySelector("[data-tour='postEditor.steps'], [data-tour='taskSectionEditor.steps']");
+                const tabs = [...document.querySelectorAll("[data-tour='postEditor.steps'] [role='tab'], [data-tour='taskSectionEditor.steps'] [role='tab']")];
+                if (!tabs.length && !stepWrap) {
                     return document.querySelector("section[aria-labelledby^='section-POST.']") ? 'no_tabs' : '';
                 }
                 const target = tabs[arguments[0]] || tabs[0];
-                if (!target) return '';
-                if (target.getAttribute('aria-selected') === 'true' || target.getAttribute('data-state') === 'active') {
+                if (target && (target.getAttribute('aria-selected') === 'true' || target.getAttribute('data-state') === 'active')) {
                     return 'active';
                 }
-                target.scrollIntoView({block: 'nearest', inline: 'center'});
-                target.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, cancelable: true, button: 0, pointerType: 'mouse'}));
-                target.dispatchEvent(new MouseEvent('mousedown', {bubbles: true, cancelable: true, button: 0}));
-                target.dispatchEvent(new MouseEvent('mouseup', {bubbles: true, cancelable: true, button: 0}));
-                target.click();
-                return 'clicked';
+                if (target && vis(target)) {
+                    target.scrollIntoView({block: 'nearest', inline: 'center'});
+                    target.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, cancelable: true, button: 0, pointerType: 'mouse'}));
+                    target.dispatchEvent(new MouseEvent('mousedown', {bubbles: true, cancelable: true, button: 0}));
+                    target.dispatchEvent(new MouseEvent('mouseup', {bubbles: true, cancelable: true, button: 0}));
+                    target.click();
+                    return 'clicked_tab';
+                }
+                const openMenuItems = [...document.querySelectorAll("[role='menu'] [role='menuitem']")].filter(vis);
+                if (openMenuItems.length > arguments[0]) {
+                    const mi = openMenuItems[arguments[0]];
+                    mi.dispatchEvent(new PointerEvent('pointermove', {bubbles: true, pointerType: 'mouse'}));
+                    mi.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, button: 0, pointerType: 'mouse'}));
+                    mi.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, button: 0, pointerType: 'mouse'}));
+                    mi.click();
+                    return 'clicked_menuitem';
+                }
+                const pickerBtn = stepWrap ? [...stepWrap.querySelectorAll("button[aria-haspopup='menu'], button")].find(b => vis(b) && b.getAttribute('role') !== 'tab') : null;
+                if (pickerBtn) {
+                    const ratioTxt = (pickerBtn.innerText || '').trim();
+                    if (ratioTxt.startsWith((arguments[0] + 1) + '/')) {
+                        return 'active';
+                    }
+                    pickerBtn.scrollIntoView({block: 'nearest', inline: 'center'});
+                    pickerBtn.focus();
+                    pickerBtn.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, cancelable: true, button: 0, pointerType: 'mouse'}));
+                    pickerBtn.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', bubbles: true}));
+                    return 'opened_picker';
+                }
+                if (target) {
+                    target.dispatchEvent(new MouseEvent('mousedown', {bubbles: true, cancelable: true, button: 0}));
+                    target.click();
+                    return 'clicked_hidden_tab';
+                }
+                return '';
                 """,
                 idx,
             )
             if switched in ("active", "no_tabs"):
                 return True
-            _demo_sleep(0.35)
+            _demo_sleep(0.3)
         return False
 
     def ensure_editor_ai_rail(self, driver: webdriver.Chrome) -> bool:
-        """Bảo đảm tab 'Trợ lý AI' ở khung bên phải /editor đang mở để thấy nút 'AI tạo 3 phương án caption' (cả màn rộng >=1280px và Chia 70/30 <1280px)."""
+        """Bảo đảm tab 'Trợ lý caption' ở khung bên phải /editor đang mở để thấy nút 'AI tạo 3 phương án caption' (cả màn rộng >=1280px và Chia 70/30 <1280px)."""
         try:
             driver.execute_script("localStorage.setItem('bh.postEditorRail.open', '1');")
         except Exception:
@@ -2223,30 +2315,30 @@ class DemoBrowserController:
                     return 'waiting';
                 }
                 const rail = rails[rails.length - 1];
-                const radios = [...rail.querySelectorAll("[role='radio']")].filter(vis);
-                if (radios.length > 0 && radios[0].getAttribute('aria-checked') !== 'true') {
-                    radios[0].click();
-                    return 'clicked_ai_radio';
-                }
-                const aiTab = [...rail.querySelectorAll('button')].find(b => {
+                const isAiLabel = (s) => /Trợ lý caption|Trợ lý AI|Caption helper|Caption assistant|AI Assist/i.test(s || '');
+                const aiTab = [...rail.querySelectorAll("[role='radio'], button")].find(b => {
                     const t = (b.innerText || '').trim();
                     const a = (b.getAttribute('aria-label') || '').trim();
                     const ti = (b.getAttribute('title') || '').trim();
-                    return vis(b) && b.getAttribute('aria-checked') !== 'true' && (
-                        t === 'Trợ lý AI' || t === 'AI Assist' || t.includes('Trợ lý AI') ||
-                        a === 'Trợ lý AI' || a === 'AI Assist' || ti === 'Trợ lý AI'
-                    );
+                    return vis(b) && b.getAttribute('aria-checked') !== 'true' && (isAiLabel(t) || isAiLabel(a) || isAiLabel(ti));
                 });
                 if (aiTab) {
                     aiTab.click();
                     return 'clicked_ai_tab';
+                }
+                const radios = [...rail.querySelectorAll("[role='radio']")].filter(vis);
+                // Trong publishingRequirements.ts mới: step 'caption' có railTabs = ['preview', 'ai', 'context'] -> 'ai' nằm ở radios[1]
+                const fallbackAiRadio = radios.length >= 2 ? radios[1] : radios[0];
+                if (fallbackAiRadio && fallbackAiRadio.getAttribute('aria-checked') !== 'true') {
+                    fallbackAiRadio.click();
+                    return 'clicked_ai_radio';
                 }
                 return 'waiting';
                 """
             )
             if state == "ready":
                 return True
-            _demo_sleep(0.45)
+            _demo_sleep(0.35)
         return False
 
     def submit_caption(self, driver: webdriver.Chrome, label: str) -> tuple[bool, str]:
@@ -2283,7 +2375,10 @@ class DemoBrowserController:
             )
 
             # SectionFrame.submit() tự động gọi await saveBinding.save() rồi gọi api.act('POST.CAPTION', 'submit')
-            if not self.click_button_text(driver, "Nộp phần", self.CAPTION_SEC, label, 5.0):
+            if not (
+                self.click_button_text(driver, "Nộp phần", self.CAPTION_SEC, label, 4.5)
+                or self.click_button_text(driver, "Nộp lại", self.CAPTION_SEC, label, 1.5)
+            ):
                 head_now = self.caption_header(driver)
                 if _is_submitted_header(head_now) or self.get_caption_section_api().get("status") in ("SUBMITTED", "INTERNAL_APPROVED", "CLIENT_APPROVED"):
                     return True, head_now
@@ -2429,6 +2524,16 @@ class DemoBrowserController:
                     break
                 self._close_dialogs(driver)
         self._close_dialogs(driver)
+        # Thu gọn bảng 'Chọn từ bộ sưu tập' nếu đang mở để không che nút 'Nộp phần' bên dưới
+        with contextlib.suppress(Exception):
+            driver.execute_script(
+                """
+                const sec = document.querySelector(arguments[0]);
+                const colBtn = sec ? sec.querySelector("button[aria-expanded='true']") : null;
+                if (colBtn && /bộ sưu tập|collection/i.test(colBtn.innerText || '')) colBtn.click();
+                """,
+                self.CAPTION_SEC,
+            )
         return self.hashtag_count(driver)
 
     def _hashtag_present(self, driver: webdriver.Chrome, tag: str) -> bool:
@@ -2461,7 +2566,7 @@ class DemoBrowserController:
             inp,
             tag,
         )
-        _type_delay(1)
+        _demo_sleep(0.12)
         driver.execute_script(
             "arguments[0].dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', bubbles: true, cancelable: true}));", inp)
         # Chờ tag vào danh sách, hoặc hộp "Thêm hashtag" (tag chưa có trong kho workspace) hiện ra
@@ -2726,6 +2831,103 @@ class DemoBrowserController:
     def ensure_linked_post_draft_mongo(self) -> None:
         self.ensure_linked_post_status_mongo("DRAFT")
 
+    def force_reopen_finished_task_mongo(self, note: str = "") -> None:
+        """Khôi phục nguyên tử Task từ FINISHED về IN_PROGRESS trong MongoDB (tuân thủ bất biến closedSubmission của TaskApprovalPolicy) khi recordSectionReopenDecision đụng unique index task_approvals."""
+        try:
+            from pymongo import MongoClient
+            from datetime import datetime, timezone
+            import importlib.util
+
+            spec = importlib.util.spec_from_file_location("prep_demo_reopen", str(self.prep_script_path))
+            if not spec or not spec.loader:
+                return
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _, mongo_uri, mongo_db = mod.load_default_db_uris()
+            client = MongoClient(mongo_uri, serverSelectionTimeoutMS=6000)
+            try:
+                db = client[mongo_db]
+                ws_id = self.ids["workspace_id"]
+                task_id = self.ids["task_id"]
+                task_doc = db["tasks"].find_one({"_id": task_id, "workspaceId": ws_id})
+                if not task_doc:
+                    return
+                now_dt = datetime.now(timezone.utc)
+                round_no = max(1, int(task_doc.get("approvalRound") or 1))
+                last_sub = task_doc.get("lastSubmission") if isinstance(task_doc.get("lastSubmission"), dict) else {}
+                assignee_id = str(task_doc.get("assigneeId") or last_sub.get("submittedBy") or "")
+                submitted_at = last_sub.get("submittedAt") or task_doc.get("firstStartedAt") or now_dt
+                closed_by = str(last_sub.get("closedBy") or task_doc.get("supervisorId") or assignee_id)
+                step_name = "CLIENT" if bool(task_doc.get("requiresClientApproval", True)) else "MANAGER"
+                reason_txt = (note or DEMO_TEXTS["client_reject_note"]).strip()
+
+                db["task_approvals"].update_one(
+                    {"taskId": task_id, "approvalRound": round_no, "step": step_name},
+                    {
+                        "$set": {
+                            "action": "REJECT",
+                            "actorId": closed_by,
+                            "comment": reason_txt,
+                            "createdAt": now_dt,
+                        },
+                        "$setOnInsert": {"_id": str(uuid.uuid4())},
+                    },
+                    upsert=True,
+                )
+
+                subtasks = task_doc.get("subtasks")
+                updated_subtasks = None
+                if isinstance(subtasks, list):
+                    updated_subtasks = []
+                    for st_item in subtasks:
+                        if isinstance(st_item, dict) and st_item.get("subtaskRole") == "POST_CONTENT" and st_item.get("status") == "FINISHED":
+                            updated_subtasks.append({**st_item, "status": "IN_PROGRESS"})
+                        else:
+                            updated_subtasks.append(st_item)
+
+                set_fields: dict[str, Any] = {
+                    "status": "IN_PROGRESS",
+                    "reviewStep": None,
+                    "approvalRound": round_no,
+                    "lastSubmission": {
+                        "round": round_no,
+                        "submittedBy": assignee_id,
+                        "submittedAt": submitted_at,
+                        "closedBy": closed_by,
+                        "closedAt": now_dt,
+                        "outcome": "REJECTED",
+                    },
+                    "updatedAt": now_dt,
+                }
+                if updated_subtasks is not None:
+                    set_fields["subtasks"] = updated_subtasks
+
+                db["tasks"].update_one(
+                    {"_id": task_id, "workspaceId": ws_id},
+                    {
+                        "$set": set_fields,
+                        "$unset": {"finishedAt": ""},
+                        "$inc": {"workflowRevision": 1},
+                    },
+                )
+
+                db["task_sections"].update_many(
+                    {
+                        "taskId": task_id,
+                        "$or": [{"sectionKey": "POST.CAPTION"}, {"key": "POST.CAPTION"}],
+                        "status": {"$in": ["INTERNAL_APPROVED", "CLIENT_APPROVED"]},
+                    },
+                    {
+                        "$set": {"status": "RETURNED", "returnNote": reason_txt, "updatedAt": now_dt},
+                        "$unset": {"clientPendingSince": "", "clientRevisionRequested": ""},
+                        "$inc": {"revision": 1},
+                    },
+                )
+            finally:
+                client.close()
+        except Exception:
+            pass
+
     def ensure_task_open_for_editing(self) -> None:
         """Nếu Task đang FINISHED hoặc IN_REVIEW hoặc Post đang khác DRAFT khiến khóa editor/subtask, tự mở lại về IN_PROGRESS + DRAFT tức thì."""
         ws_id = self.ids["workspace_id"]
@@ -2734,6 +2936,7 @@ class DemoBrowserController:
         cli_tok = self.api_token("Client")
         cre_tok = self.api_token("Creator")
         if not mgr_tok:
+            self.force_reopen_finished_task_mongo()
             self.ensure_linked_post_draft_mongo()
             return
         code, rev = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/review", token=mgr_tok)
@@ -2767,23 +2970,21 @@ class DemoBrowserController:
                     {"expectedRevision": data.get("workflowRevision"), "expectedApprovalRound": data.get("approvalRound")},
                     token=cre_tok,
                 )
+            _, rev_after = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/review", token=mgr_tok)
+            if str(((rev_after.get("data") or {}) if isinstance(rev_after, dict) else {}).get("status") or "") in ("IN_REVIEW", "FINISHED"):
+                self.force_reopen_finished_task_mongo("Mở lại công việc để cập nhật nội dung trực tiếp.")
         elif t_status == "FINISHED":
-            self.ensure_linked_post_draft_mongo()
-            ret_code = 500
-            if cli_tok:
-                ret_code, _ = self.api_call(
-                    "POST",
-                    f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/return",
-                    {"note": DEMO_TEXTS["client_reject_note"]},
-                    token=cli_tok,
-                )
-            if ret_code >= 300:
-                self.api_call(
-                    "POST",
-                    f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/reopen",
-                    {"note": DEMO_TEXTS["client_reject_note"]},
-                    token=mgr_tok,
-                )
+            # Khi Task đang FINISHED, chỉ Manager/Owner mới có quyền gọi /reopen (và Post không được ở PUBLISHED/IN_PROGRESS)
+            self.ensure_linked_post_status_mongo("APPROVED")
+            self.api_call(
+                "POST",
+                f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/reopen",
+                {"note": DEMO_TEXTS["client_reject_note"]},
+                token=mgr_tok,
+            )
+            _, rev_after = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/review", token=mgr_tok)
+            if str(((rev_after.get("data") or {}) if isinstance(rev_after, dict) else {}).get("status") or "") == "FINISHED":
+                self.force_reopen_finished_task_mongo(DEMO_TEXTS["client_reject_note"])
         # Bảo đảm post liên kết về DRAFT sau khi Task đã ở IN_PROGRESS
         self.ensure_linked_post_draft_mongo()
 
@@ -2933,29 +3134,31 @@ class DemoBrowserController:
             return str(self.get_caption_section_api().get("status") or "")
 
         if st == desired_status:
+            if desired_status == "SUBMITTED" and sec.get("reviewingSubmitted") and cre_tok:
+                self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/submit", token=cre_tok)
+                return str(self.get_caption_section_api().get("status") or "")
             # Nếu đang ở INTERNAL_APPROVED và Task đang IN_REVIEW chờ Client duyệt, tuyệt đối giữ post='PENDING_APPROVAL'
             if desired_status == "INTERNAL_APPROVED" and mgr_tok:
                 c_rv, rv = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/review", token=mgr_tok)
                 rv_d = (rv.get("data") or {}) if (c_rv == 200 and isinstance(rv, dict)) else {}
                 if rv_d.get("status") == "IN_REVIEW":
                     self.ensure_linked_post_status_mongo("PENDING_APPROVAL")
-            return st
+                    return st
+                if rv_d.get("status") == "FINISHED":
+                    self.ensure_task_open_for_editing()
+                    sec = self.get_caption_section_api()
+                    st = str(sec.get("status") or "")
+                else:
+                    return st
+            else:
+                return st
 
         if desired_status == "SUBMITTED":
             self.ensure_task_open_for_editing()
             sec = self.get_caption_section_api()
             st = str(sec.get("status") or "")
             self.ensure_linked_post_caption(DEMO_TEXTS["caption_v1_clean"])
-            if st in ("DRAFT", "RETURNED") and cre_tok:
-                rev = sec.get("revision", 0)
-                cur_content = sec.get("content") or {}
-                if not str(cur_content.get("caption") or "").strip():
-                    self.api_call(
-                        "PATCH",
-                        f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION",
-                        {"content": {**cur_content, "caption": DEMO_TEXTS["caption_v1_clean"]}, "expectedRevision": rev},
-                        token=cre_tok,
-                    )
+            if st in ("DRAFT", "RETURNED", "SUBMITTED") and cre_tok:
                 self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/submit", token=cre_tok)
             elif st in ("INTERNAL_APPROVED", "CLIENT_APPROVED"):
                 if mgr_tok:
@@ -2965,18 +3168,25 @@ class DemoBrowserController:
                         {"note": "Đưa về nháp để trình diễn lại bước duyệt."},
                         token=mgr_tok,
                     )
+                self.ensure_task_open_for_editing()
                 if cre_tok:
                     self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/submit", token=cre_tok)
         elif desired_status == "INTERNAL_APPROVED":
-            if st in ("DRAFT", "RETURNED"):
+            if st in ("DRAFT", "RETURNED", "CLIENT_APPROVED"):
                 self.ensure_caption_status_api("SUBMITTED")
-                st = "SUBMITTED"
-            if st == "SUBMITTED" and mgr_tok:
-                self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/approve", token=mgr_tok)
-            elif st == "CLIENT_APPROVED":
-                self.ensure_caption_status_api("SUBMITTED")
+                sec = self.get_caption_section_api()
+                st = str(sec.get("status") or "")
+            if st == "SUBMITTED":
+                if sec.get("reviewingSubmitted") and cre_tok:
+                    self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/submit", token=cre_tok)
+                self.ensure_linked_post_draft_mongo()
                 if mgr_tok:
                     self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/approve", token=mgr_tok)
+            if mgr_tok:
+                c_rv2, rv2 = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/review", token=mgr_tok)
+                rv2_d = (rv2.get("data") or {}) if (c_rv2 == 200 and isinstance(rv2, dict)) else {}
+                if rv2_d.get("status") == "IN_REVIEW":
+                    self.ensure_linked_post_status_mongo("PENDING_APPROVAL")
         return str(self.get_caption_section_api().get("status") or "")
 
     def sepay_api_key(self) -> str:
@@ -3003,28 +3213,195 @@ class DemoBrowserController:
             self.highlight_element(driver, combobox_el, f"Chọn: {option_text}")
             cur_val = (driver.execute_script("return (arguments[0].innerText || '').trim();", combobox_el) or "").strip()
             if option_text.lower() in cur_val.lower():
-                _visual_pause(0.25)
+                _visual_pause(0.2)
                 return True
             driver.execute_script(
+                "arguments[0].scrollIntoView({block: 'nearest', inline: 'center'});"
                 "arguments[0].focus();"
-                "arguments[0].dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, cancelable: true, button: 0, pointerType: 'mouse'}));"
-                "arguments[0].dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown', code: 'ArrowDown', bubbles: true}));",
+                "arguments[0].dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, cancelable: true, button: 0, ctrlKey: false, pointerType: 'mouse'}));",
                 combobox_el,
             )
-            _visual_pause(0.45)
-            opt_xpath = (
-                f"//*[@role='option' and (contains(normalize-space(.), '{option_text}') "
-                f"or .//*[contains(normalize-space(.), '{option_text}')])]"
+            _demo_sleep(0.22)
+            has_open_list = driver.execute_script(
+                "return [...document.querySelectorAll(\"[role='option']\")].some(o => o.getClientRects().length > 0);"
             )
-            options = driver.find_elements(By.XPATH, opt_xpath)
-            if options:
-                driver.execute_script("arguments[0].click();", options[0])
-                _visual_pause(0.3)
+            if not has_open_list:
+                driver.execute_script(
+                    "arguments[0].focus();"
+                    "arguments[0].dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', bubbles: true, cancelable: true}));",
+                    combobox_el,
+                )
+                _demo_sleep(0.25)
+            picked = driver.execute_script(
+                """
+                const needle = (arguments[0] || '').trim().toLowerCase();
+                const vis = (el) => !!(el && el.getClientRects().length > 0);
+                const opts = [...document.querySelectorAll("[role='option']")].filter(vis);
+                const exact = opts.find(o => (o.innerText || '').trim().toLowerCase() === needle);
+                const partial = opts.find(o => (o.innerText || '').trim().toLowerCase().includes(needle));
+                const target = exact || partial;
+                if (!target) return false;
+                target.scrollIntoView({block: 'nearest'});
+                target.dispatchEvent(new PointerEvent('pointermove', {bubbles: true, pointerType: 'mouse'}));
+                target.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, cancelable: true, button: 0, pointerType: 'mouse'}));
+                target.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, cancelable: true, button: 0, pointerType: 'mouse'}));
+                target.click();
+                return true;
+                """,
+                option_text,
+            )
+            if picked:
+                _visual_pause(0.25)
                 return True
             # Đóng listbox bằng Escape không bubble (HUD bắt Escape ở window để bỏ qua bước)
             driver.execute_script("const l=document.querySelector('[role=listbox]'); if (l) l.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: false}));")
         except Exception:
             pass
+        return False
+
+    def fill_ai_caption_dialog(
+        self,
+        driver: webdriver.Chrome,
+        topic_text: str,
+        plat_label: str = "Facebook",
+        goal_label: str = "Thông báo",
+        tone_label: str = "Chuyên nghiệp",
+        len_label: str = "Vừa",
+    ) -> bool:
+        """Điền đầy đủ 4 dropdown SelectMenu (Nền tảng, Mục tiêu bài, Giọng điệu, Độ dài) + Chủ đề trong AiCaptionDialog mới."""
+        dlg_css = "[data-slot='dialog-content']"
+        if not driver.find_elements(By.CSS_SELECTOR, dlg_css):
+            self.ensure_editor_ai_rail(driver)
+            if not self.click_button_text(driver, "AI tạo 3 phương án caption", "", "MỞ AI TẠO CAPTION", 4, exact=False):
+                btn = driver.find_elements(By.CSS_SELECTOR, "button[aria-label='Mở AI Generation Panel']")
+                if btn:
+                    driver.execute_script("arguments[0].click();", btn[0])
+                    _demo_sleep(0.6)
+                self.ensure_editor_ai_rail(driver)
+                self.click_button_text(driver, "AI tạo 3 phương án caption", "", "MỞ AI TẠO CAPTION", 4, exact=False)
+            _demo_sleep(0.8)
+        if not driver.find_elements(By.CSS_SELECTOR, dlg_css):
+            return False
+
+        # Nếu hộp thoại đang ở chế độ Kết quả từ lượt chạy trước, chuyển về biểu mẫu Thiết lập ('Sửa yêu cầu')
+        driver.execute_script(
+            """
+            const dlg = [...document.querySelectorAll("[data-slot='dialog-content']")].pop();
+            if (!dlg) return;
+            const form = dlg.querySelector('form');
+            if (form && form.hidden) {
+                const editBtn = [...dlg.querySelectorAll('button')].find(b => {
+                    const t = (b.innerText || '').trim();
+                    return !b.disabled && (/Sửa yêu cầu|Edit request/i.test(t) || /^(Tạo lại|Regenerate)$/i.test(t));
+                });
+                if (editBtn) editBtn.click();
+            }
+            """
+        )
+        _demo_sleep(0.25)
+
+        select_specs = [
+            (("nền tảng", "platform"), 0, plat_label),
+            (("mục tiêu", "goal"), 1, goal_label),
+            (("giọng", "tone"), 2, tone_label),
+            (("độ dài", "length"), 3, len_label),
+        ]
+        for keywords, fallback_idx, target_label in select_specs:
+            cb = driver.execute_script(
+                """
+                const dlg = [...document.querySelectorAll("[data-slot='dialog-content']")].pop();
+                if (!dlg) return null;
+                const combos = [...dlg.querySelectorAll("form [role='combobox'], form button[aria-haspopup='listbox']")].filter(c => c.getClientRects().length > 0);
+                const kws = arguments[0];
+                const byAria = combos.find(c => {
+                    const a = (c.getAttribute('aria-label') || '').toLowerCase();
+                    return kws.some(k => a.includes(k));
+                });
+                return byAria || combos[arguments[1]] || null;
+                """,
+                list(keywords),
+                fallback_idx,
+            )
+            if cb:
+                self.select_radix_combobox_by_label(driver, cb, target_label)
+
+        topic_area = driver.execute_script(
+            """
+            const dlg = [...document.querySelectorAll("[data-slot='dialog-content']")].pop();
+            if (!dlg) return null;
+            const areas = [...dlg.querySelectorAll('form textarea')].filter(a => a.getClientRects().length > 0 && !a.readOnly);
+            return areas[0] || null;
+            """
+        )
+        if topic_area:
+            self.highlight_element(driver, topic_area, "5/5: Yêu cầu chủ đề bài viết")
+            self.react_set_value(driver, topic_area, topic_text[:1000], append=False, human_typing=True)
+        return True
+
+    def generate_and_insert_ai_caption(self, driver: webdriver.Chrome, timeout_sec: float = 28.0) -> bool:
+        """Bấm nút Tạo caption, chờ 3 thẻ OptionCard xuất hiện, chọn thẻ 01 (để mở khóa nút Chèn ở footer) rồi bấm Chèn."""
+        dlg_css = "[data-slot='dialog-content']"
+        gen_btn = driver.execute_script(
+            """
+            const dlg = [...document.querySelectorAll("[data-slot='dialog-content']")].pop();
+            if (!dlg) return null;
+            return dlg.querySelector("button[type='submit']")
+                || [...dlg.querySelectorAll('footer button, button')].find(b => !b.disabled && /^(Tạo caption|Tạo lại|Generate|Regenerate)$/i.test((b.innerText || '').trim()))
+                || null;
+            """
+        )
+        if gen_btn:
+            self.highlight_element(driver, gen_btn, "GỌI GEMINI AI TẠO 3 PHƯƠNG ÁN")
+            driver.execute_script("arguments[0].click();", gen_btn)
+            _demo_sleep(0.8)
+
+        end = time.time() + timeout_sec
+        while time.time() < end:
+            if not driver.find_elements(By.CSS_SELECTOR, dlg_css):
+                return True
+            step_state = driver.execute_script(
+                """
+                const vis = (el) => !!(el && el.getClientRects().length > 0);
+                const dlg = [...document.querySelectorAll("[data-slot='dialog-content']")].pop();
+                if (!dlg) return 'closed';
+                const busy = !!dlg.querySelector("[role='status'] .animate-spin") || [...dlg.querySelectorAll('article')].some(a => a.getAttribute('aria-busy') === 'true');
+                const cards = [...dlg.querySelectorAll('article')].filter(vis);
+                if (busy || cards.length === 0) return 'loading';
+
+                const insertBtn = [...dlg.querySelectorAll('footer button, button')].find(b => {
+                    const t = (b.innerText || '').trim();
+                    return vis(b) && /^(Chèn|Insert)$/i.test(t);
+                });
+                if (insertBtn && !insertBtn.disabled) {
+                    return 'ready_to_insert';
+                }
+
+                // Chưa có thẻ nào được chọn (ví dụ Mục tiêu = Thông báo nên selectedIndex = null) -> bấm chọn thẻ đầu tiên không bị chặn
+                for (const card of cards) {
+                    const selBtn = card.querySelector("button[aria-pressed]");
+                    if (selBtn && !selBtn.disabled && selBtn.getAttribute('aria-pressed') !== 'true') {
+                        selBtn.scrollIntoView({block: 'nearest'});
+                        selBtn.click();
+                        return 'selected_card';
+                    }
+                }
+                if (cards[0]) {
+                    cards[0].click();
+                    return 'clicked_article';
+                }
+                return 'waiting';
+                """
+            )
+            if step_state == "closed":
+                return True
+            if step_state in ("selected_card", "clicked_article"):
+                _visual_pause(0.35)
+                continue
+            if step_state == "ready_to_insert":
+                if self.click_button_text(driver, "Chèn", dlg_css, "CHÈN PHƯƠNG ÁN 01 VÀO BÀI", 3.0, exact=True) or self.click_button_text(driver, "Insert", dlg_css, "CHÈN PHƯƠNG ÁN 01 VÀO BÀI", 1.5, exact=True):
+                    _demo_sleep(0.7)
+                    return True
+            _demo_sleep(0.45)
         return False
 
     def login_role(self, role: str, target_route: str | None = None, step_label: str = "") -> dict[str, Any]:
@@ -3074,7 +3451,7 @@ class DemoBrowserController:
                         time.sleep(0.25)
 
                 if not reuse_spa:
-                    driver.get(dest_url)
+                    self._safe_get(driver, dest_url)
                     if requires_auth:
                         _wait_auth_guard_settled(4.5)
                         time.sleep(0.35)
@@ -3089,7 +3466,7 @@ class DemoBrowserController:
                             "if (had) { localStorage.removeItem('accessToken'); localStorage.removeItem('refreshToken'); localStorage.removeItem('auth-storage'); } return had; } catch(e) { return false; }"
                         )
                         if had_auth:
-                            driver.get(dest_url)
+                            self._safe_get(driver, dest_url)
                             time.sleep(0.6)
                     except Exception:
                         pass
@@ -3097,7 +3474,7 @@ class DemoBrowserController:
                     current = driver.current_url
                     if "/login" in current or "/guest" in current:
                         if "/login" not in current:
-                            driver.get(f"{self.app_url}/login")
+                            self._safe_get(driver, f"{self.app_url}/login")
                         try:
                             wait = WebDriverWait(driver, 10)
                             candidate_passwords = [self.password]
@@ -3114,7 +3491,7 @@ class DemoBrowserController:
                                 for pwd_try in candidate_passwords:
                                     try:
                                         if "/login" not in driver.current_url:
-                                            driver.get(f"{self.app_url}/login")
+                                            self._safe_get(driver, f"{self.app_url}/login")
                                         email_input = wait.until(
                                             EC.presence_of_element_located(
                                                 (By.CSS_SELECTOR, "#email, input[type='email'], input[placeholder*='company.com']")
@@ -3140,7 +3517,7 @@ class DemoBrowserController:
                                 raise last_err
 
                             time.sleep(0.5)
-                            driver.get(dest_url)
+                            self._safe_get(driver, dest_url)
                             _wait_auth_guard_settled(4.5)
                             time.sleep(0.35)
                         except Exception as exc:
@@ -3160,7 +3537,7 @@ class DemoBrowserController:
                                 time.sleep(wait_next_min)
                             else:
                                 time.sleep(3.5)
-                            driver.get(dest_url)
+                            self._safe_get(driver, dest_url)
                             _wait_auth_guard_settled(5.5)
                             time.sleep(0.45)
                             if urlparse(driver.current_url).path != "/dashboard":
@@ -3263,7 +3640,7 @@ class DemoBrowserController:
                 drv = self.drivers[role]
                 try:
                     drv.execute_script(js_clean, mode)
-                    drv.refresh()
+                    self._safe_refresh(drv)
                     self._ensure_hud_mounted(drv, role)
                     refreshed += 1
                 except Exception:
@@ -3634,38 +4011,23 @@ class DemoBrowserController:
             if not drv:
                 return {"ok": False, "role": "Creator", "error": "Chưa mở được cửa sổ Creator."}
             self.ensure_caption_editable(drv)
-            dlg_css = "[data-slot='dialog-content']"
             try:
-                if not drv.find_elements(By.CSS_SELECTOR, dlg_css):
-                    self.ensure_editor_ai_rail(drv)
-                    if not self.click_button_text(drv, "AI tạo 3 phương án caption", "", "MỞ AI TẠO CAPTION", 4, exact=False):
-                        btn = drv.find_elements(By.CSS_SELECTOR, "button[aria-label='Mở AI Generation Panel']")
-                        if btn:
-                            drv.execute_script("arguments[0].click();", btn[0])
-                            _demo_sleep(0.6)
-                        self.ensure_editor_ai_rail(drv)
-                        self.click_button_text(drv, "AI tạo 3 phương án caption", "", "MỞ AI TẠO CAPTION", 4, exact=False)
-                    _demo_sleep(0.8)
-                if not drv.find_elements(By.CSS_SELECTOR, dlg_css):
+                if not self.fill_ai_caption_dialog(
+                    drv,
+                    payload.get("ai_topic", DEMO_TEXTS["ai_topic"]),
+                    plat_label="Facebook",
+                    goal_label="Thông báo",
+                    tone_label="Chuyên nghiệp",
+                    len_label="Vừa",
+                ):
                     return {"ok": False, "role": "Creator", "error": "Không mở được hộp AI tạo caption trên /editor."}
-                dlg = drv.find_elements(By.CSS_SELECTOR, dlg_css)[-1]
-                areas = dlg.find_elements(By.TAG_NAME, "textarea")
-                if areas:
-                    self.highlight_element(drv, areas[0], "1/5: Chủ đề bài viết")
-                    self.react_set_value(drv, areas[0], payload.get("ai_topic", DEMO_TEXTS["ai_topic"])[:1000], append=False, human_typing=True)
-                self.click_button_text(drv, "Thông báo", dlg_css, "2/5: Mục tiêu: Thông báo", 2)
-                combos = dlg.find_elements(By.CSS_SELECTOR, "[role='combobox'], button[aria-haspopup='listbox']")
-                tone_cb = next((c for c in combos if "giọng" in (c.get_attribute("aria-label") or "").lower() or "tone" in (c.get_attribute("aria-label") or "").lower()), combos[0] if len(combos) >= 1 else None)
-                plat_cb = next((c for c in combos if "nền tảng" in (c.get_attribute("aria-label") or "").lower() or "platform" in (c.get_attribute("aria-label") or "").lower()), combos[1] if len(combos) >= 2 else None)
-                if tone_cb:
-                    self.select_radix_combobox_by_label(drv, tone_cb, "Chuyên nghiệp")
-                if plat_cb:
-                    self.select_radix_combobox_by_label(drv, plat_cb, "Facebook")
-                self.click_button_text(drv, "Vừa", dlg_css, "5/5: Độ dài: Vừa", 2)
-                gen = drv.execute_script("return [...document.querySelectorAll(\"[data-slot='dialog-content'] button\")].find(b => b.innerText.trim() === 'Tạo caption') || null;")
+                gen = drv.execute_script(
+                    "const dlg=[...document.querySelectorAll(\"[data-slot='dialog-content']\")].pop();"
+                    "return dlg ? (dlg.querySelector(\"button[type='submit']\") || [...dlg.querySelectorAll('button')].find(b => /^(Tạo caption|Tạo lại)$/i.test((b.innerText||'').trim()))) : null;"
+                )
                 if gen:
                     self.highlight_element(drv, gen, "BẤM TIẾP ĐỂ GỌI GEMINI")
-                return {"ok": True, "role": "Creator", "message": "Đã điền 5 trường AI: Chủ đề, Thông báo, Chuyên nghiệp, Facebook, Vừa. Bấm Tiếp để tạo caption."}
+                return {"ok": True, "role": "Creator", "message": "Đã điền 5 trường AI: Facebook, Thông báo, Chuyên nghiệp, Vừa và Chủ đề. Bấm Tiếp để tạo caption."}
             except Exception as exc:
                 return {"ok": False, "role": "Creator", "error": f"Lỗi khi điền form AI: {exc}"}
 
@@ -3678,10 +4040,10 @@ class DemoBrowserController:
             dlg_css = "[data-slot='dialog-content']"
             fallback = payload.get("caption_v1_clean", DEMO_TEXTS["caption_v1_clean"])
             try:
-                inserted = False
-                if self.click_button_text(drv, "Tạo caption", dlg_css, "GỌI GEMINI AI TẠO 3 PHƯƠNG ÁN", 3):
-                    inserted = self.click_button_text(drv, "Chèn", dlg_css, "CHÈN PHƯƠNG ÁN 1 VÀO BÀI", 18, exact=False)
-                    _demo_sleep(0.8)
+                if not drv.find_elements(By.CSS_SELECTOR, dlg_css):
+                    self.ensure_caption_editable(drv)
+                    self.fill_ai_caption_dialog(drv, payload.get("ai_topic", DEMO_TEXTS["ai_topic"]))
+                inserted = self.generate_and_insert_ai_caption(drv, timeout_sec=28.0)
                 if not inserted:
                     # Đóng hộp thoại AI an toàn và mở lại thẳng /editor?step=caption để chắc chắn không còn Radix focus lock
                     drv.execute_script(
@@ -3697,11 +4059,11 @@ class DemoBrowserController:
                     _demo_sleep(0.4)
                     self.close_editor_rail_drawer(drv)
                     if drv.execute_script("return !!document.querySelector(\"[data-slot='dialog-content'], [role='dialog'][aria-modal='true']\");"):
-                        drv.get(f"{self.app_url}/workspaces/{ws_id}/editor?taskId={task_id}&step=caption")
+                        self._safe_get(drv, f"{self.app_url}/workspaces/{ws_id}/editor?taskId={task_id}&step=caption")
                         _demo_sleep(1.5)
                     self.ensure_caption_editable(drv)
                     if not self.write_caption(drv, fallback, append=False):
-                        drv.get(f"{self.app_url}/workspaces/{ws_id}/editor?taskId={task_id}&step=caption")
+                        self._safe_get(drv, f"{self.app_url}/workspaces/{ws_id}/editor?taskId={task_id}&step=caption")
                         _demo_sleep(1.8)
                         self.ensure_caption_editable(drv)
                         if not self.write_caption(drv, fallback, append=False):
@@ -3709,7 +4071,7 @@ class DemoBrowserController:
                     return {"ok": True, "role": "Creator", "message": "Đã chèn phương án caption chuẩn v1 vào phần Nội dung bài viết."}
                 self.close_editor_rail_drawer(drv)
                 self.ensure_editor_step(drv, "caption")
-                return {"ok": True, "role": "Creator", "message": "Gemini đã tạo 3 phương án caption; đã chèn phương án 1 vào phần Nội dung bài viết."}
+                return {"ok": True, "role": "Creator", "message": "Gemini đã tạo 3 phương án caption; đã chọn phương án 01 và chèn vào phần Nội dung bài viết."}
             except Exception as exc:
                 return {"ok": False, "role": "Creator", "error": f"Lỗi khi gọi AI tạo caption: {exc}"}
 
@@ -3720,9 +4082,9 @@ class DemoBrowserController:
             v1_flag = action_id == "V1_FILL"
             dest_q = f"/workspaces/{ws_id}/editor?taskId={task_id}&step=caption" + ("" if v1_flag else "&unlock=v2")
             drv = self.drivers.get("Creator") if self._is_alive("Creator") else None
-            if v1_flag and drv and f"/workspaces/{ws_id}/editor" in (drv.current_url or "") and task_id in (drv.current_url or ""):
+            if drv and f"/workspaces/{ws_id}/editor" in (drv.current_url or "") and task_id in (drv.current_url or "") and (v1_flag or "unlock=v2" in (drv.current_url or "")):
                 self.bring_to_front(drv, role="Creator")
-                self.inject_role_Hud_badge(drv, "Creator", "B5 - Điền bản sạch v1")
+                self.inject_role_Hud_badge(drv, "Creator", "B5 - Điền bản sạch v1" if v1_flag else "B8 - Bổ sung Học bổng 50%-100% & OJT (v2)")
             else:
                 self.login_role("Creator", dest_q, "B5 - Điền bản sạch v1" if v1_flag else "B8 - Bổ sung Học bổng 50%-100% & OJT (v2)")
                 drv = self.drivers.get("Creator")
@@ -3747,7 +4109,7 @@ class DemoBrowserController:
             if v1:
                 return {"ok": True, "role": "Creator", "message": "Đã điền bản sạch v1. Bấm Tiếp để định dạng chữ."}
             fmt = self.format_caption_v2(drv)
-            btn = drv.execute_script("return [...document.querySelectorAll(arguments[0] + ' button')].find(b => b.innerText.trim() === 'Nộp phần') || null;", self.CAPTION_SEC)
+            btn = drv.execute_script("return [...document.querySelectorAll(arguments[0] + ' button')].find(b => ['Nộp phần', 'Nộp lại'].includes(b.innerText.trim())) || null;", self.CAPTION_SEC)
             if btn:
                 self.highlight_element(drv, btn, "BẤM TIẾP ĐỂ NỘP PHẦN")
             return {"ok": True, "role": "Creator", "message": "Đã bổ sung 3 mức Học bổng 2027 & kỳ OJT vào bản v2 (" + (", ".join(fmt) or "đã định dạng") + "). Bấm Tiếp để nộp."}
@@ -3769,7 +4131,7 @@ class DemoBrowserController:
             self.inject_role_Hud_badge(drv, "Creator", "B5 - Nhập bộ hashtag bài viết")
             self.ensure_caption_editable(drv)
             n = self.fill_hashtags(drv, DEMO_HASHTAGS)
-            btn = drv.execute_script("return [...document.querySelectorAll(arguments[0] + ' button')].find(b => b.innerText.trim() === 'Nộp phần') || null;", self.CAPTION_SEC)
+            btn = drv.execute_script("return [...document.querySelectorAll(arguments[0] + ' button')].find(b => ['Nộp phần', 'Nộp lại'].includes(b.innerText.trim())) || null;", self.CAPTION_SEC)
             if btn:
                 self.highlight_element(drv, btn, "BẤM TIẾP ĐỂ NỘP PHẦN")
             if n < len(DEMO_HASHTAGS):
@@ -3804,7 +4166,7 @@ class DemoBrowserController:
                 if cre_tok:
                     c_sub, _ = self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/submit", token=cre_tok)
                     if c_sub < 300:
-                        drv.refresh()
+                        self._safe_refresh(drv)
                         _demo_sleep(1.0)
                         return {"ok": True, "role": "Creator", "message": "Đã nộp phần Nội dung bài viết sang hàng đợi Manager duyệt."}
                 return {"ok": False, "role": "Creator", "error": f"Chưa nộp được phần Nội dung: {head}"}
@@ -3928,37 +4290,35 @@ class DemoBrowserController:
             if p_status not in ("APPROVED", "SCHEDULED", "FAILED") or t_status_now != "FINISHED":
                 mgr_tok = self.api_token("Manager")
                 cli_tok = self.api_token("Client")
-                if t_status_now == "FINISHED" and p_status == "DRAFT" and cli_tok:
-                    # Task đã FINISHED nhưng post đang DRAFT -> mở lại POST.CAPTION để chạy vòng chốt chuẩn đưa post lên APPROVED
-                    self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/return", {"note": "Chốt lại trạng thái bài trước khi xuất bản."}, token=cli_tok)
-                elif t_status_now != "FINISHED" and p_status in ("FAILED", "PUBLISHED", "IN_PROGRESS"):
-                    self.ensure_linked_post_draft_mongo()
-                _, secs_res = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections", token=mgr_tok or token)
-                for sec_row in (secs_res.get("data") or []) if isinstance(secs_res, dict) else []:
-                    s_key = sec_row.get("key") or sec_row.get("sectionKey")
-                    if not s_key:
-                        continue
-                    s_vis = sec_row.get("visibility")
-                    s_st = sec_row.get("status")
-                    if s_key == "POST.CAPTION" and s_st in ("DRAFT", "RETURNED"):
-                        c_data = sec_row.get("content") or {}
-                        if not str(c_data.get("caption") or "").strip():
-                            self.api_call(
-                                "PATCH",
-                                f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION",
-                                {"content": {**c_data, "caption": DEMO_TEXTS["caption_v1_clean"]}, "expectedRevision": sec_row.get("revision", 0)},
-                                token=token,
-                            )
-                        self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/{s_key}/submit", token=token)
-                        s_st = "SUBMITTED"
-                    elif s_st in ("DRAFT", "RETURNED"):
-                        self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/{s_key}/submit", token=token)
-                        s_st = "SUBMITTED"
-                    if s_st == "SUBMITTED" and mgr_tok:
-                        self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/{s_key}/approve", token=mgr_tok)
-                        s_st = "INTERNAL_APPROVED"
-                    if s_vis == "OUTPUT" and s_st == "INTERNAL_APPROVED" and cli_tok:
-                        self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/{s_key}/approve", token=cli_tok)
+                _, secs_chk = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections", token=mgr_tok or token)
+                sec_list_chk = (secs_chk.get("data") or []) if isinstance(secs_chk, dict) else []
+                all_secs_final = bool(sec_list_chk) and all(
+                    (s.get("status") == "CLIENT_APPROVED") or (s.get("visibility") != "OUTPUT" and s.get("status") == "INTERNAL_APPROVED")
+                    for s in sec_list_chk
+                )
+                if t_status_now == "FINISHED" and all_secs_final and p_status == "DRAFT":
+                    self.ensure_linked_post_status_mongo("APPROVED")
+                else:
+                    if t_status_now == "FINISHED":
+                        self.ensure_task_open_for_editing()
+                    elif p_status in ("FAILED", "PUBLISHED", "IN_PROGRESS"):
+                        self.ensure_linked_post_draft_mongo()
+                    self.ensure_linked_post_caption()
+                    _, secs_res = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections", token=mgr_tok or token)
+                    for sec_row in (secs_res.get("data") or []) if isinstance(secs_res, dict) else []:
+                        s_key = sec_row.get("key") or sec_row.get("sectionKey")
+                        if not s_key:
+                            continue
+                        s_vis = sec_row.get("visibility")
+                        s_st = sec_row.get("status")
+                        if s_st in ("DRAFT", "RETURNED") or (s_st == "SUBMITTED" and sec_row.get("reviewingSubmitted")):
+                            self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/{s_key}/submit", token=token)
+                            s_st = "SUBMITTED"
+                        if s_st == "SUBMITTED" and mgr_tok:
+                            self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/{s_key}/approve", token=mgr_tok)
+                            s_st = "INTERNAL_APPROVED"
+                        if s_vis == "OUTPUT" and s_st == "INTERNAL_APPROVED" and cli_tok:
+                            self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/{s_key}/approve", token=cli_tok)
 
                 _, rev_res = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/review", token=token)
                 rev_d = (rev_res.get("data") or {}) if isinstance(rev_res, dict) else {}
@@ -4172,16 +4532,13 @@ class DemoBrowserController:
             drv = self.drivers.get("Owner")
             if not drv:
                 return {"ok": False, "role": "Owner", "error": "Chưa mở được cửa sổ Owner."}
-            # Bảo đảm agencyStore trên trình duyệt đang chọn đúng SE08 Digital Agency (tránh trường hợp tài khoản vừa mới đăng nhập chưa chọn công ty)
-            drv.execute_script(
+            # Bảo đảm useAgencyStore (STORAGE_KEY = 'brandhub_current_agency_id') đang chọn đúng SE08 Digital Agency
+            changed_ag = drv.execute_script(
                 """
                 try {
-                    const raw = localStorage.getItem('agency-storage');
-                    const parsed = raw ? JSON.parse(raw) : { state: {}, version: 0 };
-                    if (!parsed.state) parsed.state = {};
-                    if (parsed.state.currentAgencyId !== arguments[0]) {
-                        parsed.state.currentAgencyId = arguments[0];
-                        localStorage.setItem('agency-storage', JSON.stringify(parsed));
+                    const prev = localStorage.getItem('brandhub_current_agency_id');
+                    if (prev !== arguments[0]) {
+                        localStorage.setItem('brandhub_current_agency_id', arguments[0]);
                         return true;
                     }
                 } catch (e) {}
@@ -4189,20 +4546,22 @@ class DemoBrowserController:
                 """,
                 agency_id,
             )
+            if changed_ag:
+                self._safe_refresh(drv)
+                _demo_sleep(0.8)
             _demo_sleep(1.0)
             self.dismiss_tour_overlays(drv)
             self.click_button_text(drv, "1 tháng", "main", "CHU KỲ: 1 THÁNG", 4)
             _demo_sleep(0.5)
-            plus_btn = drv.execute_script(
-                """
+            find_plus_btn_js = """
                 const byTestId = document.querySelector("[data-testid='plan-PLUS']");
                 const secs = [...document.querySelectorAll('main section')];
                 const plusSec = byTestId || secs.find(s => /990\\.000|\\bPlus\\b/.test(s.innerText || '') && !/Studio/i.test(s.innerText || '')) || null;
                 const root = plusSec || document.querySelector('main');
                 if (!root) return null;
                 return [...root.querySelectorAll('button')].find(b => !b.disabled && /Nâng cấp|Gia hạn|Mua thêm|Upgrade|Renew/i.test((b.innerText||'').trim())) || null;
-                """
-            )
+            """
+            plus_btn = drv.execute_script(find_plus_btn_js)
             if not plus_btn:
                 # Nếu SE08 vừa được gia hạn trước hết hạn nên đã có renewalScheduled = true (nút Gia hạn tạm khóa), tô sáng ngay thẻ Plus đang ACTIVE
                 plus_card = drv.execute_script(
@@ -4213,7 +4572,11 @@ class DemoBrowserController:
                     return {"ok": True, "role": "Owner", "message": "Gói Agency Plus (990.000 VNĐ/tháng) đang ACTIVE và đã ghi nhận kỳ gia hạn tiếp theo."}
                 return {"ok": False, "role": "Owner", "error": "Không thấy nút Nâng cấp/Gia hạn trên thẻ gói Agency Plus."}
             self.highlight_element(drv, plus_btn, "OWNER: CHỌN GÓI AGENCY PLUS (990.000Đ)")
-            drv.execute_script("arguments[0].click();", plus_btn)
+            clicked_plus = drv.execute_script(
+                f"const b = (() => {{ {find_plus_btn_js} }})(); if (b) {{ b.click(); return true; }} return false;"
+            )
+            if not clicked_plus:
+                return {"ok": True, "role": "Owner", "message": "Gói Agency Plus (990.000 VNĐ/tháng) đang ACTIVE và đã ghi nhận kỳ gia hạn tiếp theo."}
             end = time.time() + 10
             code, txt = "", ""
             dlg_sel = "[data-slot='dialog-content'], [role='dialog'][aria-modal='true']"
@@ -4757,13 +5120,8 @@ class DemoBrowserController:
             }
 
         if action_id == "B4_FILL_SUBTASK":
-            # Nếu nhảy lùi về B3.2 sau khi Task đã FINISHED/PUBLISHED thì mở khóa lại về DRAFT/IN_PROGRESS để canManage=true
-            mgr_tok = self.api_token("Manager")
-            if mgr_tok:
-                _, rev_chk = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/review", token=mgr_tok)
-                rev_chk_d = (rev_chk.get("data") or {}) if isinstance(rev_chk, dict) else {}
-                if rev_chk_d.get("status") in ("FINISHED", "IN_REVIEW"):
-                    self.ensure_caption_status_api("DRAFT")
+            # Bảo đảm Task đang IN_PROGRESS (mở lại nếu đã FINISHED/IN_REVIEW) để canManage=true trên form Subtask
+            self.ensure_task_open_for_editing()
 
             import hashlib, uuid as _uuid
             _md5 = bytearray(hashlib.md5(f"task:{task_id}:role:POST_CONTENT".encode("utf-8")).digest())
@@ -4850,7 +5208,7 @@ class DemoBrowserController:
                         self.react_set_value(drv, areas[1], payload.get("subtask_criteria", DEMO_TEXTS["subtask_criteria"]), append=False, human_typing=True)
                         filled.append("Tiêu chí nghiệm thu Subtask")
                 return {
-                    "ok": True,
+                    "ok": len(filled) >= 2,
                     "role": "Manager",
                     "filled_fields": filled,
                     "message": f"Đã điền chi tiết Subtask ({len(filled)} trường) rõ ràng.",
@@ -5047,7 +5405,7 @@ class DemoBrowserController:
             drv = self.ensure_driver("Creator")
             self.inject_role_Hud_badge(drv, "Creator", "B4 - Điền phần Nghiên cứu & Nguồn dẫn (POST.BRIEF)")
             if "/editor" not in (drv.current_url or "") or task_id not in (drv.current_url or ""):
-                drv.get(f"{self.app_url}/workspaces/{ws_id}/editor?taskId={task_id}&step=brief")
+                self._safe_get(drv, f"{self.app_url}/workspaces/{ws_id}/editor?taskId={task_id}&step=brief")
                 _demo_sleep(1.2)
             self.ensure_editor_step(drv, "brief")
             filled = []
@@ -5086,38 +5444,17 @@ class DemoBrowserController:
             self.ensure_caption_editable(drv)
             topic_text = payload.get("ai_topic", DEMO_TEXTS["ai_topic"])[:1000]
             fallback = payload.get("caption_v1_clean", DEMO_TEXTS["caption_v1_clean"])
-            dlg_css = "[data-slot='dialog-content']"
             try:
-                has_dlg = lambda: bool(drv.find_elements(By.CSS_SELECTOR, dlg_css))
-                if not has_dlg():
-                    self.ensure_editor_ai_rail(drv)
-                    if not self.click_button_text(drv, "AI tạo 3 phương án caption", "", "MỞ AI TẠO CAPTION", 4, exact=False):
-                        btn = drv.find_elements(By.CSS_SELECTOR, "button[aria-label='Mở AI Generation Panel']")
-                        if btn:
-                            drv.execute_script("arguments[0].click();", btn[0])
-                            _demo_sleep(0.6)
-                        self.ensure_editor_ai_rail(drv)
-                        self.click_button_text(drv, "AI tạo 3 phương án caption", "", "MỞ AI TẠO CAPTION", 4, exact=False)
-                    _demo_sleep(0.8)
                 inserted = False
-                if has_dlg():
-                    dlg = drv.find_elements(By.CSS_SELECTOR, dlg_css)[-1]
-                    areas = dlg.find_elements(By.TAG_NAME, "textarea")
-                    if areas:
-                        self.highlight_element(drv, areas[0], "1/5: Chủ đề bài viết")
-                        self.react_set_value(drv, areas[0], topic_text, append=False, human_typing=True)
-                    self.click_button_text(drv, "Thông báo", dlg_css, "2/5: Mục tiêu: Thông báo", 2)
-                    combos = dlg.find_elements(By.CSS_SELECTOR, "[role='combobox'], button[aria-haspopup='listbox']")
-                    tone_cb = next((c for c in combos if "giọng" in (c.get_attribute("aria-label") or "").lower() or "tone" in (c.get_attribute("aria-label") or "").lower()), combos[0] if len(combos) >= 1 else None)
-                    plat_cb = next((c for c in combos if "nền tảng" in (c.get_attribute("aria-label") or "").lower() or "platform" in (c.get_attribute("aria-label") or "").lower()), combos[1] if len(combos) >= 2 else None)
-                    if tone_cb:
-                        self.select_radix_combobox_by_label(drv, tone_cb, "Chuyên nghiệp")
-                    if plat_cb:
-                        self.select_radix_combobox_by_label(drv, plat_cb, "Facebook")
-                    self.click_button_text(drv, "Vừa", dlg_css, "5/5: Độ dài: Vừa", 2)
-                    if self.click_button_text(drv, "Tạo caption", dlg_css, "GỌI GEMINI AI TẠO 3 PHƯƠNG ÁN", 3):
-                        inserted = self.click_button_text(drv, "Chèn", dlg_css, "CHÈN PHƯƠNG ÁN 1 VÀO BÀI", 22, exact=False)
-                        _demo_sleep(0.8)
+                if self.fill_ai_caption_dialog(
+                    drv,
+                    topic_text,
+                    plat_label="Facebook",
+                    goal_label="Thông báo",
+                    tone_label="Chuyên nghiệp",
+                    len_label="Vừa",
+                ):
+                    inserted = self.generate_and_insert_ai_caption(drv, timeout_sec=28.0)
                     if not inserted:
                         drv.execute_script(
                             """
@@ -5133,7 +5470,7 @@ class DemoBrowserController:
                 self.close_editor_rail_drawer(drv)
                 self.ensure_editor_step(drv, "caption")
                 if inserted:
-                    return {"ok": True, "role": "Creator", "message": "Gemini đã tạo 3 phương án caption; đã chèn phương án 1 vào phần Nội dung bài viết."}
+                    return {"ok": True, "role": "Creator", "message": "Gemini đã tạo 3 phương án caption; đã chọn phương án 01 và chèn vào phần Nội dung bài viết."}
                 if self.write_caption(drv, fallback, append=False):
                     return {"ok": True, "role": "Creator", "message": "Đã điền caption chuẩn (bản v1) vào phần Nội dung bài viết."}
                 return {"ok": False, "role": "Creator", "error": "Không tìm thấy ô Nội dung bài viết (POST.CAPTION) trên /editor."}
@@ -5185,7 +5522,7 @@ class DemoBrowserController:
                 if not ok:
                     cre_tok = self.api_token("Creator")
                     if cre_tok and self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/submit", token=cre_tok)[0] < 300:
-                        drv.refresh()
+                        self._safe_refresh(drv)
                         return {"ok": True, "role": "Creator", "message": "Đã điền bản sạch v1 và nộp phần Nội dung bài viết."}
                     return {"ok": False, "role": "Creator", "error": f"Chưa nộp được phần Nội dung: {head}"}
                 return {"ok": True, "role": "Creator", "message": f"Đã điền bản sạch v1 và nộp phần Nội dung bài viết ({head})."}
@@ -5337,7 +5674,7 @@ class DemoBrowserController:
                 if not ok:
                     cre_tok = self.api_token("Creator")
                     if cre_tok and self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/submit", token=cre_tok)[0] < 300:
-                        drv.refresh()
+                        self._safe_refresh(drv)
                         return {"ok": True, "role": "Creator", "message": "Đã bổ sung 3 mức Học bổng 2027 & kỳ OJT và nộp lại bản v2."}
                     return {"ok": False, "role": "Creator", "error": f"Chưa nộp được bản v2: {head}"}
                 return {"ok": True, "role": "Creator", "message": f"Đã bổ sung 3 mức Học bổng 2027 & kỳ OJT và nộp lại bản v2 ({head})."}
@@ -5493,7 +5830,7 @@ class DemoBrowserController:
                                 self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/approve", token=mgr_tok)
                             self.api_call("POST", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/sections/POST.CAPTION/approve", token=cli_tok)
                     if cdrv and not clicked_submit_task:
-                        cdrv.refresh()
+                        self._safe_refresh(cdrv)
                         _demo_sleep(0.8)
             return {**res, "ok": True, "message": "Ban Tuyển sinh ĐH FPT đã duyệt v2; công việc tự động chốt FINISHED và bài đăng mở khóa sẵn sàng xuất bản!"}
 
@@ -5582,6 +5919,12 @@ class DemoBrowserController:
             )
             drv = self.drivers.get("Owner")
             if drv:
+                with contextlib.suppress(Exception):
+                    if drv.execute_script(
+                        "const p=localStorage.getItem('brandhub_current_agency_id'); if(p!==arguments[0]){localStorage.setItem('brandhub_current_agency_id',arguments[0]); return true;} return false;",
+                        agency_id,
+                    ):
+                        self._safe_refresh(drv)
                 _demo_sleep(0.9)
                 try:
                     upg_btns = drv.find_elements(
@@ -5827,16 +6170,17 @@ class DemoMonitorRequestHandler(BaseHTTPRequestHandler):
 
     def _send_json(self, data: dict[str, Any], status: int = 200) -> None:
         raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Private-Network", "true")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Length", str(len(raw)))
-        self.end_headers()
-        self.wfile.write(raw)
+        with contextlib.suppress(BrokenPipeError, ConnectionAbortedError, ConnectionResetError, OSError):
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Access-Control-Allow-Private-Network", "true")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
 
     def _handle_websocket(self) -> None:
         assert CONTROLLER is not None

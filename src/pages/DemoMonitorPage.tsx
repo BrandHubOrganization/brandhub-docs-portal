@@ -691,12 +691,12 @@ const DEMO_STEPS: DemoStep[] = [
       },
     ],
     manualBrowserCue:
-      'Cửa sổ Creator: mở /editor của bài Tuần 3 -> chỉ thanh 4 bước (1. Brief · 2. Sản xuất [Key Visual Gemini đã duyệt] · 3. Caption & xem trước · 4. Duyệt & đăng) -> tại bước 3 bấm tab "Trợ lý AI" ở khung bên phải -> bấm "AI tạo 3 phương án caption" -> dán Chủ đề, chọn Thông báo / Chuyên nghiệp / Facebook / Vừa -> bấm "Tạo caption" -> bấm "Chèn" phương án 1.',
+      'Cửa sổ Creator: mở /editor của bài Tuần 3 -> chỉ thanh 4 bước (1. Brief · 2. Sản xuất [Key Visual Gemini đã duyệt] · 3. Caption & xem trước · 4. Duyệt & đăng) -> tại bước 3 bấm tab "Trợ lý caption" ở khung bên phải -> bấm "AI tạo 3 phương án caption" -> chọn Nền tảng: Facebook / Mục tiêu bài: Thông báo / Giọng điệu: Chuyên nghiệp / Độ dài: Vừa, dán Yêu cầu chủ đề -> bấm "Tạo caption" -> bấm chọn thẻ "01" rồi bấm "Chèn".',
     manualChecklist: [
       'Chuyển sang cửa sổ Creator (Nguyễn Chơn Phước), mở /editor của [Tuần 3 - Bài trọng điểm].',
       'Chỉ nhanh thanh 4 bước độc lập (1. Brief · 2. Sản xuất có sẵn Key Visual Gemini đã Client duyệt · 3. Caption & xem trước · 4. Duyệt & đăng).',
-      'Tại bước 3 (Caption & xem trước), bấm tab "Trợ lý AI" ở khung bên phải -> Nhấn "AI tạo 3 phương án caption" -> Dán Chủ đề AI -> Chọn Thông báo · Chuyên nghiệp · Facebook · Vừa.',
-      'Nhấn "Tạo caption", chờ Gemini trả về 3 phương án rồi nhấn "Chèn" tại phương án 1.',
+      'Tại bước 3 (Caption & xem trước), bấm tab "Trợ lý caption" ở khung bên phải -> Nhấn "AI tạo 3 phương án caption" -> Chọn Nền tảng: Facebook · Mục tiêu bài: Thông báo · Giọng điệu: Chuyên nghiệp · Độ dài: Vừa -> Dán Chủ đề AI.',
+      'Nhấn "Tạo caption", chờ Gemini trả về 3 phương án -> bấm chọn thẻ "01" rồi nhấn nút "Chèn" ở góc dưới phải.',
     ],
     trapWarning:
       'Dự phòng mạng chậm: Nếu API AI ngoài hội trường phản hồi quá 15 giây, đóng hộp AI và chuyển ngay sang bước B5 dán trực tiếp Bản thảo sạch v1 để giữ nhịp 20 phút.',
