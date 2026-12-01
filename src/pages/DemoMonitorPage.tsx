@@ -1146,8 +1146,8 @@ const QA_QUICK_LINKS: Array<{
   routeTemplate: string;
 }> = [
   { id: 'QA_VIDEO_EDITOR', label: 'Video ngắn Reels/TikTok (/editor)', role: 'Creator', desc: 'Kịch bản, Quay, Dựng & Caption', routeTemplate: `/workspaces/{workspace_id}/editor?taskId=${VIDEO_TASK_ID}` },
-  { id: 'QA_AI_PRODUCT_VIDEO', label: 'AI TVC Sản phẩm (/product-video)', role: 'Creator', desc: 'Wan 2.2 VACE + Qwen Image tạo TVC', routeTemplate: '/workspaces/{workspace_id}/product-video' },
-  { id: 'QA_VIDEO_SPACE', label: 'Trình dựng Video Space (/video-space)', role: 'Creator', desc: 'Timeline đa lớp âm thanh & phụ đề', routeTemplate: '/workspaces/{workspace_id}/video-space' },
+  { id: 'QA_AI_PRODUCT_VIDEO', label: 'AI TVC Sản phẩm (Studio Video · Create)', role: 'Creator', desc: 'Wan 2.2 VACE + Qwen Image tạo TVC', routeTemplate: '/workspaces/{workspace_id}/studio?media=video&subtab=create&createMode=product' },
+  { id: 'QA_VIDEO_SPACE', label: 'Trình dựng Video Space (Studio · Compose)', role: 'Creator', desc: 'Timeline đa lớp âm thanh & phụ đề', routeTemplate: '/workspaces/{workspace_id}/studio?media=video&subtab=compose' },
   { id: 'QA_EVENT_EDITOR', label: 'Sự kiện FPTU Open Day (/event)', role: 'Creator', desc: '5 phân khu sự kiện lớn + Runsheet', routeTemplate: `/workspaces/{workspace_id}/tasks/${EVENT_TASK_ID}/event` },
   { id: 'QA_WORKSHOP_EDITOR', label: 'Chuỗi Workshop THPT (/workshop)', role: 'Creator', desc: 'Diễn giả, Lịch trình & Phiếu đăng ký', routeTemplate: `/workspaces/{workspace_id}/tasks/${WORKSHOP_TASK_ID}/workshop` },
   { id: 'QA_PRESS_EDITOR', label: 'PR Báo chí VnExpress (/press)', role: 'Creator', desc: 'Thông cáo báo chí & Liên hệ phóng viên', routeTemplate: `/workspaces/{workspace_id}/tasks/${PRESS_TASK_ID}/press` },
@@ -2008,7 +2008,7 @@ export const DemoMonitorPage: React.FC = () => {
       { step: 'B1', role: 'Owner' as CanonicalRoleName, label: 'Tên gói mới (Thạc sĩ FPT 2027)', copyKey: 'pkg_name', note: 'Ô #package-field-name' },
       { step: 'B1', role: 'Owner' as CanonicalRoleName, label: 'Ngân sách gói (85 triệu VNĐ)', copyKey: 'pkg_budget', note: 'Ô #package-field-budgetAmount · Thời lượng: 4 tuần' },
       { step: 'B1', role: 'Owner' as CanonicalRoleName, label: 'Mô tả gói truyền thông', copyKey: 'pkg_desc', note: '5 hạng mục: MXH 12 · Báo 2 · Workshop 2 · Video 4 · Email 2' },
-      { step: 'B4', role: 'Creator' as CanonicalRoleName, label: 'Chủ đề gọi Gemini AI Tạo Caption', copyKey: 'ai_topic', note: 'Chọn: Thông báo · Chuyên nghiệp · Facebook · Vừa' },
+      { step: 'B4', role: 'Creator' as CanonicalRoleName, label: 'Chủ đề gọi Trợ lý caption (AI)', copyKey: 'ai_topic', note: 'Mở tab Trợ lý caption -> Chọn: Facebook · Thông báo · Chuyên nghiệp · Vừa' },
       { step: 'B5', role: 'Creator' as CanonicalRoleName, label: 'Câu kiểm thử vi phạm an toàn (FR 3.6.33)', copyKey: 'violation_sample', note: 'Dán vào ô Nội dung -> chờ 3 giây hiện cảnh báo đỏ' },
       { step: 'B5', role: 'Creator' as CanonicalRoleName, label: 'Bản thảo sạch v1 (Thay câu vi phạm)', copyKey: 'caption_v1_clean', note: 'Ctrl+A -> Ctrl+V đè toàn bộ ô Nội dung' },
       { step: 'B5', role: 'Creator' as CanonicalRoleName, label: 'Bộ 6 Hashtags bài viết', copyKey: 'hashtags_line', note: 'Dán vào ô Bộ Hashtags + nhấn Enter -> bấm Nộp phần' },
