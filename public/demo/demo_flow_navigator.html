@@ -350,20 +350,20 @@
         cue: "Bấm Tiếp lần lượt: [1] Mở việc [Tuần 3 - Bài trọng điểm] → [2] Mở Trình soạn thảo /editor (4 bước) → [3] Xem Key Visual Gemini ở bước Sản xuất → [4] Điền form AI tạo caption → [5] Tạo caption & Chèn vào bài. Không cần thao tác tay.",
         points: [
           "/editor tách bài thành 4 phần độc lập: Brief, Hình ảnh, Kênh đăng, Nội dung.",
-          "Gemini tạo 3 phương án caption theo Mục tiêu, Giọng điệu, Nền tảng, Độ dài; chèn phương án 1 vào bài.",
+          "Tại tab Trợ lý caption, Gemini tạo 3 phương án theo Nền tảng, Mục tiêu bài, Giọng điệu, Độ dài; chọn phương án 01 rồi bấm Chèn.",
         ],
-        script: "Creator Nguyễn Chơn Phước mở bài Tuần 3, xem Key Visual Gemini trong Kho tài nguyên và gọi AI tạo 3 phương án caption.",
+        script: "Creator Nguyễn Chơn Phước mở bài Tuần 3, xem Key Visual Gemini trong Kho tài nguyên và mở Trợ lý caption để gọi AI tạo 3 phương án.",
         outcome: "Phần Nội dung bài viết có caption do AI tạo (hoặc caption dự phòng nếu AI chậm).",
         actions: [
           { id: "B5_NAV", label: "Mở việc [Tuần 3 - Bài trọng điểm]", desc: "Nghiên cứu & Key Visual đã xong" },
           { id: "B6_NAV_EDITOR", label: "Mở Trình soạn thảo /editor", desc: "4 phần độc lập" },
           { id: "B6_PUSH_KEY_VISUAL", label: "Xem Key Visual Gemini trong Kho tài nguyên", desc: "Ảnh đã Client duyệt, không thay" },
-          { id: "AI_FILL", label: "Điền form AI tạo caption", desc: "Chủ đề, Thông báo, Chuyên nghiệp, Facebook, Vừa" },
-          { id: "AI_GENERATE", label: "Tạo caption & Chèn vào bài", desc: "Gemini tạo 3 phương án, tự chèn phương án 1" },
+          { id: "AI_FILL", label: "Điền form AI tạo caption", desc: "Facebook, Thông báo, Chuyên nghiệp, Vừa + Chủ đề" },
+          { id: "AI_GENERATE", label: "Tạo caption & Chèn vào bài", desc: "Gemini tạo 3 phương án, chọn phương án 01 & chèn" },
         ],
         fields: [
           { name: "Chủ đề AI", type: 'Tự điền', key: "ai_topic" },
-          { name: "Tham số AI", type: 'Tự điền', value: "Thông báo · Chuyên nghiệp · Facebook · Vừa" },
+          { name: "Tham số AI", type: 'Tự điền', value: "Nền tảng: Facebook · Mục tiêu bài: Thông báo · Giọng điệu: Chuyên nghiệp · Độ dài: Vừa" },
         ],
       },
       {
@@ -468,7 +468,7 @@
         actions: [
           { id: "B10_NAV_CREATOR_FIX", label: "Mở /editor xem góp ý", desc: "Phần Nội dung bị trả lại" },
           { id: "V2_FILL", label: "Bổ sung Học bổng 50%-100% & OJT (v2)", desc: "Tự gõ nối tiếp đoạn v2, in đậm tiêu đề mục & tạo danh sách" },
-          { id: "V2_SUBMIT", label: "Nộp lại phần Nội dung (v2)", desc: "Tự bấm 'Nộp phần'" },
+          { id: "V2_SUBMIT", label: "Nộp lại phần Nội dung (v2)", desc: "Tự bấm 'Nộp lại'" },
           { id: "B10_OPEN_VERSION_DIFF", label: "Mở Diff v1 / v2", desc: "Lịch sử phiên bản" },
         ],
         fields: [
@@ -518,9 +518,9 @@
         script: "Manager kiểm tra 4 kết nối mạng xã hội, Creator đăng ngay bài Tuần 3, rồi xem lịch 4 tuần và dashboard tương tác.",
         outcome: "Bài Tuần 3 có trạng thái từng nền tảng; lịch và dashboard hiển thị đủ 4 tuần.",
         actions: [
-          { id: "B12_NAV_SOCIAL", label: "Mở Kết nối 4 nền tảng MXH", desc: "/social-accounts" },
-          { id: "PUBLISH_OPEN", label: "Mở bài [Tuần 3] đã duyệt", desc: "Chi tiết bài đăng" },
-          { id: "PUBLISH_NOW", label: "Đăng ngay lên 4 nền tảng", desc: "Gửi lệnh đăng & chờ kết quả" },
+          { id: "B12_NAV_SOCIAL", label: "Mở Kết nối 4 nền tảng MXH", desc: "Facebook, Instagram, TikTok, Threads (/social-accounts)" },
+          { id: "PUBLISH_OPEN", label: "Mở bài ảnh [Tuần 3] đã duyệt", desc: "3 kênh ảnh: Facebook, Instagram, Threads" },
+          { id: "PUBLISH_NOW", label: "Đăng ngay bài [Tuần 3] đa nền tảng", desc: "Gửi lệnh đăng Facebook, Instagram, Threads" },
           { id: "B13_NAV_CALENDAR", label: "Mở Lịch xuất bản 4 tuần", desc: "/calendar" },
           { id: "B13_NAV_DASHBOARD", label: "Mở Dashboard tương tác", desc: "/dashboard" },
         ],
@@ -590,7 +590,7 @@
       { id: 'QA_PRESS_EDITOR', label: 'PR Báo chí VnExpress (/press)', role: 'Creator', desc: 'Thông cáo báo chí & Liên hệ phóng viên' },
       { id: 'QA_KOL_EDITOR', label: 'Booking KOL Schannel (/kol)', role: 'Creator', desc: 'Shortlist, Chi phí & Báo cáo nghiệm thu' },
       { id: 'QA_NEWSLETTER_EDITOR', label: 'Bản tin Email (/newsletter)', role: 'Creator', desc: 'Thiết kế khối Email Cẩm nang 2027' },
-      { id: 'QA_AI_TRENDS', label: 'AI Xu hướng MXH (/ai-studio/trends)', role: 'Manager', desc: '6 xu hướng tuyển sinh trực tiếp từ Redis' },
+      { id: 'QA_AI_TRENDS', label: 'AI Xu hướng MXH (/ai-studio/trends)', role: 'Manager', desc: '8 xu hướng tuyển sinh trực tiếp từ Redis' },
       { id: 'QA_WORKSPACE_TRENDS', label: 'Xu hướng Brand DNA & KOL (/trends)', role: 'Manager', desc: 'Chấm điểm Trend Fit & Tìm kiếm KOL' },
       { id: 'QA_AI_RAG', label: 'AI Tri thức RAG (/ai-studio/knowledge-base)', role: 'Manager', desc: 'Tài liệu quy chế & học bổng ĐH FPT' },
       { id: 'QA_AI_AMBASSADORS', label: 'AI Đại sứ ảo (/ai-studio/ambassadors)', role: 'Creator', desc: 'Nhân vật Minh Anh & Hoàng Khôi K23' },

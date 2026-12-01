@@ -182,10 +182,10 @@ DEMO_TEXTS = {
         "(đeo kính VR tham quan phòng Lab bán dẫn, điều khiển Robotics, tìm hiểu thư viện xanh, sân Vovinam và 40 CLB) "
         "kết hợp thông báo mở đăng ký xét Học bổng Nguyễn Văn Đạo năm 2027 tại 5 cơ sở Hà Nội, Đà Nẵng, Quy Nhơn, TP.HCM, Cần Thơ."
     ),
-    "ai_tone_label": "Chuyên nghiệp",
     "ai_platform_label": "Facebook",
-    "ai_language_label": "Tiếng Việt",
-    "ai_hashtag_count": "6",
+    "ai_goal_label": "Thông báo",
+    "ai_tone_label": "Chuyên nghiệp",
+    "ai_length_label": "Vừa",
     "pkg_name": "Gói Tuyển sinh Thạc sĩ FPT 2027",
     "pkg_budget": "85000000",
     "pkg_weeks": "4",
@@ -241,11 +241,11 @@ DEMO_TIMELINE: list[dict[str, Any]] = [
     {"step_code": "B4", "sub_code": "B4.1", "action_id": "B5_NAV", "role": "Creator", "title": "Mở việc [Tuần 3 - Bài trọng điểm]", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.3, 3.6.11, 3.6.25, 3.7.1 - 3.7.2", "kind": "nav", "hint": "Nghiên cứu & Key Visual đã xong"},
     {"step_code": "B4", "sub_code": "B4.2", "action_id": "B6_NAV_EDITOR", "role": "Creator", "title": "Mở Trình soạn thảo /editor", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.3, 3.6.11, 3.6.25, 3.7.1 - 3.7.2", "kind": "nav", "hint": "4 phần độc lập"},
     {"step_code": "B4", "sub_code": "B4.3", "action_id": "B6_PUSH_KEY_VISUAL", "role": "Creator", "title": "Xem Key Visual Gemini trong Kho tài nguyên", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.3, 3.6.11, 3.6.25, 3.7.1 - 3.7.2", "kind": "nav", "hint": "Ảnh đã Client duyệt, không thay"},
-    {"step_code": "B4", "sub_code": "B4.4", "action_id": "AI_FILL", "role": "Creator", "title": "Điền form AI tạo caption", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.3, 3.6.11, 3.6.25, 3.7.1 - 3.7.2", "kind": "fill", "hint": "Chủ đề, Thông báo, Chuyên nghiệp, Facebook, Vừa"},
-    {"step_code": "B4", "sub_code": "B4.5", "action_id": "AI_GENERATE", "role": "Creator", "title": "Tạo caption & Chèn vào bài", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.3, 3.6.11, 3.6.25, 3.7.1 - 3.7.2", "kind": "submit", "hint": "Gemini tạo 3 phương án, tự chèn phương án 1"},
+    {"step_code": "B4", "sub_code": "B4.4", "action_id": "AI_FILL", "role": "Creator", "title": "Điền form AI tạo caption", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.3, 3.6.11, 3.6.25, 3.7.1 - 3.7.2", "kind": "fill", "hint": "Facebook, Thông báo, Chuyên nghiệp, Vừa + Chủ đề"},
+    {"step_code": "B4", "sub_code": "B4.5", "action_id": "AI_GENERATE", "role": "Creator", "title": "Tạo caption & Chèn vào bài", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.3, 3.6.11, 3.6.25, 3.7.1 - 3.7.2", "kind": "submit", "hint": "Gemini tạo 3 phương án, chọn phương án 01 & chèn"},
     {"step_code": "B5", "sub_code": "B5.1", "action_id": "B7_FILL_VIOLATION", "role": "Creator", "title": "Chèn câu vi phạm & xem cảnh báo", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.33, 3.6.18", "kind": "fill", "hint": "Tự chờ kết quả kiểm tra an toàn"},
     {"step_code": "B5", "sub_code": "B5.2", "action_id": "V1_FILL", "role": "Creator", "title": "Điền bản sạch v1", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.33, 3.6.18", "kind": "fill", "hint": "Thay toàn bộ caption bằng bản v1"},
-    {"step_code": "B5", "sub_code": "B5.3", "action_id": "V1_FORMAT", "role": "Creator", "title": "Định dạng chữ (đậm, nghiêng, font, danh sách)", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.18", "kind": "fill", "hint": "Bôi đen rồi bấm B / I / font Sans Đậm / danh sách"},
+    {"step_code": "B5", "sub_code": "B5.3", "action_id": "V1_FORMAT", "role": "Creator", "title": "Định dạng chữ (đậm, nghiêng, 【 】, danh sách)", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.18", "kind": "fill", "hint": "Bôi đen rồi bấm B / I, bọc 【 】 tiêu đề, tạo danh sách"},
     {"step_code": "B5", "sub_code": "B5.4", "action_id": "V1_HASHTAGS", "role": "Creator", "title": "Nhập bộ hashtag", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.18", "kind": "fill", "hint": "Xoá bộ cũ, gõ 6 hashtag + Enter"},
     {"step_code": "B5", "sub_code": "B5.5", "action_id": "V1_SUBMIT", "role": "Creator", "title": "Nộp phần Nội dung (v1)", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.33, 3.6.18", "kind": "submit", "hint": "Tự bấm 'Nộp phần'"},
     {"step_code": "B6", "sub_code": "B6.1", "action_id": "B8_NAV_MANAGER_APPROVAL", "role": "Manager", "title": "Mở màn Duyệt bài của Manager", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.19", "kind": "nav", "hint": "/task-approvals"},
@@ -255,13 +255,13 @@ DEMO_TIMELINE: list[dict[str, Any]] = [
     {"step_code": "B7", "sub_code": "B7.3", "action_id": "CLIENT_RETURN", "role": "Client", "title": "Xác nhận Trả lại cho Creator", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.20, 3.6.21", "kind": "submit", "hint": "Tự bấm 'Trả lại'"},
     {"step_code": "B8", "sub_code": "B8.1", "action_id": "B10_NAV_CREATOR_FIX", "role": "Creator", "title": "Mở /editor xem góp ý", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.11, 3.6.18", "kind": "nav", "hint": "Phần Nội dung bị trả lại"},
     {"step_code": "B8", "sub_code": "B8.2", "action_id": "V2_FILL", "role": "Creator", "title": "Bổ sung Học bổng 50%-100% & OJT (v2)", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.11, 3.6.18", "kind": "fill", "hint": "Tự gõ nối tiếp đoạn v2"},
-    {"step_code": "B8", "sub_code": "B8.3", "action_id": "V2_SUBMIT", "role": "Creator", "title": "Nộp lại phần Nội dung (v2)", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.11, 3.6.18", "kind": "submit", "hint": "Tự bấm 'Nộp phần'"},
+    {"step_code": "B8", "sub_code": "B8.3", "action_id": "V2_SUBMIT", "role": "Creator", "title": "Nộp lại phần Nội dung (v2)", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.11, 3.6.18", "kind": "submit", "hint": "Tự bấm 'Nộp lại'"},
     {"step_code": "B8", "sub_code": "B8.4", "action_id": "B10_OPEN_VERSION_DIFF", "role": "Creator", "title": "Mở Diff v1 / v2", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.11, 3.6.18", "kind": "nav", "hint": "Lịch sử phiên bản"},
     {"step_code": "B9", "sub_code": "B9.1", "action_id": "B11_NAV_MANAGER_V2", "role": "Manager", "title": "Manager duyệt v2", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.19, 3.6.20", "kind": "submit", "hint": "Tự mở & bấm 'Duyệt'"},
     {"step_code": "B9", "sub_code": "B9.2", "action_id": "B11_NAV_CLIENT_V2", "role": "Client", "title": "Client duyệt v2 → Task FINISHED", "stage": "GĐ 2: Soạn bài, AI & Duyệt 2 tầng", "fr_code": "FR 3.6.19, 3.6.20", "kind": "submit", "hint": "Tự bấm 'Duyệt' & hoàn tất Task"},
-    {"step_code": "B10", "sub_code": "B10.1", "action_id": "B12_NAV_SOCIAL", "role": "Manager", "title": "Mở Kết nối 4 nền tảng MXH", "stage": "GĐ 3: Xuất bản đa nền tảng", "fr_code": "FR 3.8.1 - 3.8.15", "kind": "nav", "hint": "/social-accounts"},
-    {"step_code": "B10", "sub_code": "B10.2", "action_id": "PUBLISH_OPEN", "role": "Creator", "title": "Mở bài [Tuần 3] đã duyệt", "stage": "GĐ 3: Xuất bản đa nền tảng", "fr_code": "FR 3.8.1 - 3.8.15", "kind": "nav", "hint": "Chi tiết bài đăng"},
-    {"step_code": "B10", "sub_code": "B10.3", "action_id": "PUBLISH_NOW", "role": "Creator", "title": "Đăng ngay lên 4 nền tảng", "stage": "GĐ 3: Xuất bản đa nền tảng", "fr_code": "FR 3.8.1 - 3.8.15", "kind": "submit", "hint": "Gửi lệnh đăng & chờ kết quả"},
+    {"step_code": "B10", "sub_code": "B10.1", "action_id": "B12_NAV_SOCIAL", "role": "Manager", "title": "Mở Kết nối 4 nền tảng MXH", "stage": "GĐ 3: Xuất bản đa nền tảng", "fr_code": "FR 3.8.1 - 3.8.15", "kind": "nav", "hint": "Facebook, Instagram, TikTok, Threads (/social-accounts)"},
+    {"step_code": "B10", "sub_code": "B10.2", "action_id": "PUBLISH_OPEN", "role": "Creator", "title": "Mở bài ảnh [Tuần 3] đã duyệt", "stage": "GĐ 3: Xuất bản đa nền tảng", "fr_code": "FR 3.8.1 - 3.8.15", "kind": "nav", "hint": "3 kênh ảnh: Facebook, Instagram, Threads"},
+    {"step_code": "B10", "sub_code": "B10.3", "action_id": "PUBLISH_NOW", "role": "Creator", "title": "Đăng ngay bài [Tuần 3] đa nền tảng", "stage": "GĐ 3: Xuất bản đa nền tảng", "fr_code": "FR 3.8.1 - 3.8.15", "kind": "submit", "hint": "Gửi lệnh đăng Facebook, Instagram, Threads"},
     {"step_code": "B10", "sub_code": "B10.4", "action_id": "B13_NAV_CALENDAR", "role": "Creator", "title": "Mở Lịch xuất bản 4 tuần", "stage": "GĐ 3: Xuất bản đa nền tảng", "fr_code": "FR 3.8.1 - 3.8.15", "kind": "nav", "hint": "/calendar"},
     {"step_code": "B10", "sub_code": "B10.5", "action_id": "B13_NAV_DASHBOARD", "role": "Creator", "title": "Mở Dashboard tương tác", "stage": "GĐ 3: Xuất bản đa nền tảng", "fr_code": "FR 3.8.1 - 3.8.15", "kind": "nav", "hint": "/dashboard"},
     {"step_code": "B11", "sub_code": "B11.1", "action_id": "CREDIT_TOPUP_10", "role": "Owner", "title": "Nạp lẻ 10 AI Credits (2.000đ) → VietQR thật", "stage": "GĐ 4: SePay & Admin", "fr_code": "FR 3.9.1 - 3.9.4", "kind": "fill", "hint": "Mở Ví AI Credit -> Nạp 10 Credits = 2.000đ để quét VietQR thực tế"},
@@ -3865,7 +3865,7 @@ class DemoBrowserController:
         # M1: Owner tạo gói truyền thông mới (Tiếp: Điền -> Lưu)
         # ----------------------------------------------------------------------
         if action_id == "PKG_FILL":
-            res = self.login_role("Owner", f"/agency/{agency_id}/media-packages", "B1 - Tạo gói Tuyển sinh Thạc sĩ FPT 2027")
+            res = self.login_role("Owner", f"/agency/{agency_id}/media-packages", "B1.2 - Tạo gói Tuyển sinh Thạc sĩ FPT 2027")
             drv = self.drivers.get("Owner")
             if not drv:
                 return {"ok": False, "role": "Owner", "error": "Chưa mở được cửa sổ Owner."}
@@ -3965,7 +3965,7 @@ class DemoBrowserController:
 
         if action_id == "PKG_SAVE":
             drv = self.ensure_driver("Owner")
-            self.inject_role_Hud_badge(drv, "Owner", "B1 - Lưu gói mới")
+            self.inject_role_Hud_badge(drv, "Owner", "B1.3 - Lưu gói mới")
             target_pkg_name = getattr(self, "_last_pkg_name", DEMO_TEXTS["pkg_name"])
             if not drv.find_elements(By.ID, "package-field-name"):
                 card = drv.execute_script(
@@ -4004,9 +4004,9 @@ class DemoBrowserController:
             drv = self.drivers.get("Creator") if self._is_alive("Creator") else None
             if drv and f"/workspaces/{ws_id}/editor" in (drv.current_url or "") and task_id in (drv.current_url or ""):
                 self.bring_to_front(drv, role="Creator")
-                self.inject_role_Hud_badge(drv, "Creator", "B4 - Điền form AI tạo caption")
+                self.inject_role_Hud_badge(drv, "Creator", "B4.4 - Điền form AI tạo caption")
             else:
-                self.login_role("Creator", f"/workspaces/{ws_id}/editor?taskId={task_id}&step=caption", "B4 - Điền form AI tạo caption")
+                self.login_role("Creator", f"/workspaces/{ws_id}/editor?taskId={task_id}&step=caption", "B4.4 - Điền form AI tạo caption")
                 drv = self.drivers.get("Creator")
             if not drv:
                 return {"ok": False, "role": "Creator", "error": "Chưa mở được cửa sổ Creator."}
@@ -4034,9 +4034,9 @@ class DemoBrowserController:
         if action_id == "AI_GENERATE":
             drv = self.ensure_driver("Creator")
             if not (drv.current_url or "").startswith("http") or "/login" in (drv.current_url or ""):
-                self.login_role("Creator", f"/workspaces/{ws_id}/editor?taskId={task_id}&step=caption", "B4 - Gemini tạo 3 phương án & chèn vào bài")
+                self.login_role("Creator", f"/workspaces/{ws_id}/editor?taskId={task_id}&step=caption", "B4.5 - Gemini tạo 3 phương án & chèn vào bài")
                 drv = self.ensure_driver("Creator")
-            self.inject_role_Hud_badge(drv, "Creator", "B4 - Gemini tạo 3 phương án & chèn vào bài")
+            self.inject_role_Hud_badge(drv, "Creator", "B4.5 - Gemini tạo 3 phương án & chèn vào bài")
             dlg_css = "[data-slot='dialog-content']"
             fallback = payload.get("caption_v1_clean", DEMO_TEXTS["caption_v1_clean"])
             try:
@@ -4256,17 +4256,17 @@ class DemoBrowserController:
             post_id = self.ensure_linked_post_caption()
 
         if action_id == "PUBLISH_OPEN":
-            res = self.login_role("Creator", f"/workspaces/{ws_id}/posts/{post_id}", "B10 - Bài [Tuần 3] đã duyệt, sẵn sàng xuất bản")
+            res = self.login_role("Creator", f"/workspaces/{ws_id}/posts/{post_id}", "B10.2 - Bài ảnh [Tuần 3] đã duyệt, sẵn sàng xuất bản")
             drv = self.drivers.get("Creator")
             if drv:
                 _demo_sleep(0.8)
                 tabs = drv.find_elements(By.XPATH, "//main//button[contains(., 'Facebook') or contains(., 'Instagram')]")
                 if tabs:
-                    self.highlight_element(drv, tabs[0], "4 NỀN TẢNG SẴN SÀNG XUẤT BẢN")
-            return {**res, "message": "Đã mở chi tiết bài [Tuần 3 - Bài trọng điểm] trên 4 nền tảng (Facebook, Instagram, TikTok, Threads). Bấm Tiếp để đăng ngay."}
+                    self.highlight_element(drv, tabs[0], "3 KÊNH ẢNH SẴN SÀNG XUẤT BẢN")
+            return {**res, "message": "Đã mở chi tiết bài ảnh [Tuần 3 - Bài trọng điểm] trên 3 kênh ảnh (Facebook, Instagram, Threads; riêng TikTok dành cho video ngắn). Bấm Tiếp để đăng ngay."}
 
         if action_id == "PUBLISH_NOW":
-            self.login_role("Creator", f"/workspaces/{ws_id}/posts/{post_id}", "B10 - Đăng ngay lên Facebook, Instagram, TikTok, Threads")
+            self.login_role("Creator", f"/workspaces/{ws_id}/posts/{post_id}", "B10.3 - Đăng ngay lên Facebook, Instagram, Threads")
             drv = self.drivers.get("Creator")
             if not drv:
                 return {"ok": False, "role": "Creator", "error": "Chưa mở được cửa sổ Creator."}
@@ -4283,7 +4283,7 @@ class DemoBrowserController:
                 tabs = drv.find_elements(By.XPATH, "//main//button[contains(., 'Facebook') or contains(., 'Instagram')]")
                 if tabs:
                     self.highlight_element(drv, tabs[0], "TRẠNG THÁI XUẤT BẢN ĐA NỀN TẢNG")
-                return {"ok": True, "role": "Creator", "message": "Đã kích hoạt xuất bản bài viết trên 4 nền tảng (Facebook, Instagram, TikTok, Threads)."}
+                return {"ok": True, "role": "Creator", "message": "Đã kích hoạt xuất bản bài ảnh [Tuần 3] đồng thời trên Facebook, Instagram và Threads."}
 
             _, rev_chk = self.api_call("GET", f"/api/v1/workspaces/{ws_id}/tasks/{task_id}/review", token=token)
             t_status_now = str(((rev_chk.get("data") or {}) if isinstance(rev_chk, dict) else {}).get("status") or "")
@@ -4367,7 +4367,7 @@ class DemoBrowserController:
                     tabs = drv.find_elements(By.XPATH, "//main//button[contains(., 'Facebook') or contains(., 'Instagram')]")
                     if tabs:
                         self.highlight_element(drv, tabs[0], "TRẠNG THÁI XUẤT BẢN ĐA NỀN TẢNG")
-                    return {"ok": True, "role": "Creator", "message": "Đã kích hoạt xuất bản bài viết trên 4 nền tảng (Facebook, Instagram, TikTok, Threads)."}
+                    return {"ok": True, "role": "Creator", "message": "Đã kích hoạt xuất bản bài ảnh [Tuần 3] đồng thời trên Facebook, Instagram và Threads."}
                 return {"ok": False, "role": "Creator", "error": f"Hệ thống từ chối đăng ({code}): {err_msg}"}
 
             # Chờ đủ cả 4 nhánh RabbitMQ + Publisher Service hoàn tất qua API (:8081) để không còn job trễ ghi đè trạng thái
@@ -4461,13 +4461,13 @@ class DemoBrowserController:
             tabs = drv.find_elements(By.XPATH, "//main//button[contains(., 'Facebook') or contains(., 'Instagram')]")
             if tabs:
                 self.highlight_element(drv, tabs[0], "TRẠNG THÁI XUẤT BẢN ĐA NỀN TẢNG")
-            return {"ok": True, "role": "Creator", "message": "Đã kích hoạt xuất bản đa nền tảng (Redis Lock + RabbitMQ Worker). Trạng thái: " + (statuses or "Đã xuất bản 4 nền tảng")}
+            return {"ok": True, "role": "Creator", "message": "Đã kích hoạt xuất bản đa nền tảng (Redis Lock + RabbitMQ Worker). Trạng thái: " + (statuses or "Đã xuất bản Facebook, Instagram, Threads")}
 
         # ----------------------------------------------------------------------
         # M4: SePay (Nạp lẻ 10 Credits = 2.000đ | Gói Agency Plus = 990.000đ | Xác nhận SePay)
         # ----------------------------------------------------------------------
         if action_id == "CREDIT_TOPUP_10":
-            res = self.login_role("Owner", f"/agency/{agency_id}/credit", "B11 - Nạp lẻ 10 AI Credits (2.000 VNĐ) qua SePay VietQR")
+            res = self.login_role("Owner", f"/agency/{agency_id}/credit", "B11.1 - Nạp lẻ 10 AI Credits (2.000 VNĐ) qua SePay VietQR")
             drv = self.drivers.get("Owner")
             if not drv:
                 return {"ok": False, "role": "Owner", "error": "Chưa mở được cửa sổ Owner."}
@@ -4528,7 +4528,7 @@ class DemoBrowserController:
             return {"ok": True, "role": "Owner", "message": f"Đã tạo mã VietQR nạp 10 AI Credits (2.000 VNĐ), mã {code}. Có thể quét thật bằng điện thoại hoặc bấm Tiếp."}
 
         if action_id == "PLAN_CHECKOUT":
-            res = self.login_role("Owner", "/subscription/plans", "B11 - Gói Agency Plus · 1 tháng (990.000 VNĐ) qua SePay VietQR")
+            res = self.login_role("Owner", "/subscription/plans", "B11.2 - Gói Agency Plus · 1 tháng (990.000 VNĐ) qua SePay VietQR")
             drv = self.drivers.get("Owner")
             if not drv:
                 return {"ok": False, "role": "Owner", "error": "Chưa mở được cửa sổ Owner."}
@@ -4596,7 +4596,7 @@ class DemoBrowserController:
 
         if action_id == "SEPAY_PAY":
             drv = self.ensure_driver("Owner")
-            self.inject_role_Hud_badge(drv, "Owner", "B11 - Đối soát Webhook SePay & Cộng quyền lợi tức thì")
+            self.inject_role_Hud_badge(drv, "Owner", "B11.3 - Đối soát Webhook SePay & Cộng quyền lợi tức thì")
             dlg_sel = "[data-slot='dialog-content'], [role='dialog'][aria-modal='true']"
             order = getattr(self, "sepay_order", None)
             if not order:
@@ -4677,7 +4677,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Owner",
                 f"/workspaces/{ws_id}/media-package",
-                "B1.2 - Gói Tuyển sinh ĐH FPT 2027 đã thương thảo & chốt trong Workspace",
+                "B1.4 - Gói Tuyển sinh ĐH FPT 2027 đã thương thảo & chốt trong Workspace",
             )
             return {
                 **res,
@@ -4749,7 +4749,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/campaigns",
-                "B3.1 - Kế hoạch tổng thể 4 Tuần Tuyển sinh ĐH FPT 2027",
+                "B2.1 - Kế hoạch tổng thể 4 Tuần Tuyển sinh ĐH FPT 2027",
             )
             drv = self.drivers.get("Manager")
             if drv:
@@ -4786,7 +4786,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/campaigns",
-                "B3.2 - Timeline 19 Hạng mục trong gói & Công việc phát sinh",
+                "B2.2 - Timeline 19 Hạng mục trong gói & Công việc phát sinh",
             )
             drv = self.drivers.get("Manager")
             if drv:
@@ -4844,7 +4844,7 @@ class DemoBrowserController:
 
         if action_id == "B3_FILL_OUT_OF_SCOPE":
             drv = self.ensure_driver("Manager")
-            self.inject_role_Hud_badge(drv, "Manager", "B3.2 - Điền mẫu Công việc phát sinh ngoài gói")
+            self.inject_role_Hud_badge(drv, "Manager", "B2.2 - Điền mẫu Công việc phát sinh ngoài gói")
             filled = []
             oos_state_js = """
             const nameEl = document.getElementById('oos-task-name');
@@ -4860,7 +4860,7 @@ class DemoBrowserController:
             """
             try:
                 if f"/workspaces/{ws_id}/campaigns" not in (drv.current_url or ""):
-                    self.login_role("Manager", f"/workspaces/{ws_id}/campaigns", "B3.2 - Công việc phát sinh ngoài gói")
+                    self.login_role("Manager", f"/workspaces/{ws_id}/campaigns", "B2.2 - Công việc phát sinh ngoài gói")
                     time.sleep(0.8)
                 self.dismiss_tour_overlays(drv)
 
@@ -5051,7 +5051,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/campaigns",
-                "B3.3 - 6 Đối tác Báo chí, Truyền hình, KOL & OOH",
+                "B2.3 - 6 Đối tác Báo chí, Truyền hình, KOL & OOH",
             )
             drv = self.drivers.get("Manager")
             if drv:
@@ -5092,7 +5092,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/tasks",
-                "B4.1 - 20 Công việc Chiến dịch 4 Tuần & 5 Subtask theo vai trò",
+                "B3 - 20 Công việc Chiến dịch 4 Tuần & 5 Subtask theo vai trò",
             )
             drv = self.drivers.get("Manager")
             if drv:
@@ -5132,7 +5132,7 @@ class DemoBrowserController:
             self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/tasks?task={task_id}&subtask={content_subtask_id}",
-                "B3.2 - Cập nhật mô tả & tiêu chí Subtask",
+                "B3 - Cập nhật mô tả & tiêu chí Subtask",
             )
             drv = self.drivers.get("Manager")
             if not drv:
@@ -5245,7 +5245,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Creator",
                 f"/workspaces/{ws_id}/tasks",
-                "B5 - Creator Nguyễn Chơn Phước nhận việc Tuần 3",
+                "B4.1 - Creator Nguyễn Chơn Phước nhận việc Tuần 3",
             )
             drv = self.drivers.get("Creator")
             if drv:
@@ -5278,7 +5278,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Creator",
                 f"/workspaces/{ws_id}/editor?taskId={task_id}&step=brief",
-                "B4 - Trình soạn thảo hợp nhất (/editor · 4 bước độc lập)",
+                "B4.2 - Trình soạn thảo hợp nhất (/editor · 4 bước độc lập)",
             )
             drv = self.drivers.get("Creator")
             if drv:
@@ -5302,7 +5302,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Creator",
                 f"/workspaces/{ws_id}/editor?taskId={task_id}&step=production",
-                "B4 - Xem ảnh Key Visual Gemini tại bước Sản xuất (POST.MEDIA)",
+                "B4.3 - Xem ảnh Key Visual Gemini tại bước Sản xuất (POST.MEDIA)",
             )
             drv = self.drivers.get("Creator")
             if not drv:
@@ -5841,23 +5841,23 @@ class DemoBrowserController:
             res = self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/social-accounts",
-                "B11 - Kết nối 4 nền tảng: Facebook, Instagram, TikTok, Threads",
+                "B10.1 - Kết nối 4 nền tảng: Facebook, Instagram, TikTok, Threads",
             )
-            return {**res, "message": "Đã mở trang Quản lý Kết nối 4 Nền tảng Mạng xã hội (/social-accounts) của chiến dịch Đại học FPT 2027."}
+            return {**res, "message": "Đã mở trang Kết nối 4 Nền tảng Mạng xã hội (/social-accounts) của chiến dịch Đại học FPT 2027."}
 
         if action_id == "B12_NAV_HASHTAGS":
             res = self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/library?tab=hashtags",
-                "B11 - Bộ Hashtag bắt buộc Chiến dịch Tuyển sinh 2027",
+                "B10 - Bộ Hashtag bắt buộc Chiến dịch Tuyển sinh 2027",
             )
-            return {**res, "message": "Đã mở trang Quản lý Bộ Hashtag chiến dịch (#DaiHocFPT, #TuyenSinhFPTU2027...)."}
+            return {**res, "message": "Đã mở trang Bộ Hashtag chiến dịch (#DaiHocFPT, #TuyenSinhFPTU2027...)."}
 
         if action_id == "B12_NAV_MAIL_TEMPLATES":
             res = self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/mail-templates",
-                "B11 - Mẫu Email mời học sinh lớp 12 tham dự Workshop THPT",
+                "B10 - Mẫu Email mời học sinh lớp 12 tham dự Workshop THPT",
             )
             return {**res, "message": "Đã mở trang Mẫu Email Block-Builder gửi vé mời dự chuỗi Workshop THPT 2027."}
 
@@ -5865,18 +5865,18 @@ class DemoBrowserController:
             res = self.login_role(
                 "Manager",
                 f"/workspaces/{ws_id}/mail-templates/batches",
-                "B11 - Lịch sử Lô gửi Email Vé mời Workshop THPT & Báo cáo Tuần",
+                "B10 - Lịch sử Lô gửi Email Vé mời Workshop THPT & Báo cáo Tuần",
             )
             return {**res, "message": "Đã mở trang Lịch sử Lô gửi Email (/mail-templates/batches) với 2 đợt gửi hoàn tất."}
 
         # ----------------------------------------------------------------------
-        # B13: Creator xuất bản đa nền tảng, Xem Lịch đăng 4 tuần & Dashboard tương tác
+        # B10: Creator xuất bản đa nền tảng, Xem Lịch đăng 4 tuần & Dashboard tương tác
         # ----------------------------------------------------------------------
         if action_id == "B13_NAV_PUBLISH":
             res = self.login_role(
                 "Creator",
                 f"/workspaces/{ws_id}/posts/dashboard",
-                "B12 - Bảng điều phối Xuất bản Đa nền tảng (4 Tuần)",
+                "B10 - Bảng điều phối Xuất bản Đa nền tảng (4 Tuần)",
             )
             drv = self.drivers.get("Creator")
             if drv:
@@ -5896,7 +5896,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Creator",
                 f"/workspaces/{ws_id}/calendar",
-                "B12 - Lịch xuất bản Chiến dịch Tuyển sinh 4 Tuần (/calendar)",
+                "B10.4 - Lịch xuất bản Chiến dịch Tuyển sinh 4 Tuần (/calendar)",
             )
             return {**res, "message": "Đã mở Lịch xuất bản trực quan (/calendar) hiển thị các bài đã đăng và lịch hẹn Tuần 4."}
 
@@ -5904,18 +5904,18 @@ class DemoBrowserController:
             res = self.login_role(
                 "Creator",
                 f"/workspaces/{ws_id}/dashboard",
-                "B12 - Bảng điều khiển phân tích tương tác (Analytics)",
+                "B10.5 - Bảng điều khiển phân tích tương tác (Analytics)",
             )
             return {**res, "message": "Đã mở Dashboard phân tích số liệu Reach, Impressions và Reactions của chiến dịch."}
 
         # ----------------------------------------------------------------------
-        # B14: Owner nâng cấp gói dịch vụ qua SePay (VietQR) & Ví AI Credit
+        # B11: Owner nâng cấp gói dịch vụ qua SePay (VietQR) & Ví AI Credit
         # ----------------------------------------------------------------------
         if action_id == "B14_NAV_PLANS":
             res = self.login_role(
                 "Owner",
                 "/subscription/plans",
-                "B13 - Nâng cấp gói cước Agency qua SePay (VietQR)",
+                "B11 - Nâng cấp gói cước Agency qua SePay (VietQR)",
             )
             drv = self.drivers.get("Owner")
             if drv:
@@ -5941,18 +5941,18 @@ class DemoBrowserController:
             res = self.login_role(
                 "Owner",
                 f"/agency/{agency_id}/credit",
-                "B13 - Ví AI Credit SE08 Digital Agency (8.500 điểm khả dụng)",
+                "B11 - Ví AI Credit SE08 Digital Agency (8.500 điểm khả dụng)",
             )
-            return {**res, "message": "Đã mở trang Quản lý Ví AI Credit và hạn mức phân bổ cho Workspace Đại học FPT 2027."}
+            return {**res, "message": "Đã mở trang Ví AI Credit và hạn mức phân bổ cho Workspace Đại học FPT 2027."}
 
         # ----------------------------------------------------------------------
-        # B15: Admin giám sát doanh thu toàn nền tảng & Hàng đợi kiểm duyệt (3.10.4)
+        # B12: Admin giám sát doanh thu toàn nền tảng & Hàng đợi kiểm duyệt (3.10.4)
         # ----------------------------------------------------------------------
         if action_id == "B15_NAV_ADMIN_REVENUE":
             res = self.login_role(
                 "Admin",
                 "/admin?view=revenue",
-                "B14 - Admin giám sát doanh thu & gói cước toàn hệ thống",
+                "B12.1 - Admin giám sát doanh thu & gói cước toàn hệ thống",
             )
             return {**res, "message": "Đã mở Dashboard Doanh thu toàn nền tảng (/admin?view=revenue) của Quản trị viên BrandHub."}
 
@@ -5960,7 +5960,7 @@ class DemoBrowserController:
             res = self.login_role(
                 "Admin",
                 "/admin?view=moderation",
-                "B14 - Hàng đợi kiểm duyệt nội dung cộng đồng (FR 3.10.4)",
+                "B12.2 - Hàng đợi kiểm duyệt nội dung cộng đồng (FR 3.10.4)",
             )
             return {**res, "message": "Đã mở Hàng đợi Kiểm duyệt Nội dung Cộng đồng (/admin?view=moderation - FR 3.10.4)."}
 
@@ -6008,7 +6008,7 @@ class DemoBrowserController:
                 "Manager",
                 "/ai-studio/trends",
                 "Q&A - Trạm Phân tích Xu hướng Mạng xã hội (Redis Live)",
-                "Đã mở AI Studio Xu hướng (/ai-studio/trends) với 6 chủ đề mùa tuyển sinh 2027 nạp trực tiếp từ Redis.",
+                "Đã mở AI Studio Xu hướng (/ai-studio/trends) với 8 xu hướng mùa tuyển sinh 2027 nạp trực tiếp từ Redis.",
             ),
             "QA_AI_RAG": (
                 "Manager",

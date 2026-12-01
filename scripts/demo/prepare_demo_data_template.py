@@ -3790,7 +3790,7 @@ ROLE_SUBTASK_BRIEFS: dict[str, tuple[str, str]] = {
         "Đủ chuỗi bài countdown theo lịch, lượt đăng ký đạt chỉ tiêu và thông tin sự kiện nhất quán mọi kênh.",
     ),
     "EVENT_ONSITE": (
-        "Điều phối tại chỗ trong ngày diễn ra \"{task}\": quản lý timeline sân khấu, đội tình nguyện viên và livestream bài đăng nhanh.",
+        "Điều phối tại chỗ trong ngày diễn ra \"{task}\": quản lý timeline sân khấu, đội tình nguyện viên và cập nhật tin bài nhanh tại sự kiện.",
         "Chương trình chạy đúng timeline (lệch dưới 10 phút), không sự cố an toàn, có ít nhất 3 bài đăng cập nhật trong ngày.",
     ),
     "EVENT_REPORT": (
