@@ -120,7 +120,7 @@ def build_seeded_task_ids() -> list[str]:
 
 def build_seeded_post_ids() -> list[str]:
     ids = {POST_1_ID, "d7e000000000000000000191", "d7e000000000000000000192", "d7e000000000000000000193"}
-    for idx in list(range(1, 21)) + [60, 81, 82, 83, 84, 85]:
+    for idx in list(range(0, 21)) + [60, 81, 82, 83, 84, 85]:
         ids.add(f"d7e00000-0000-4000-8000-{400 + idx:012d}")
     return sorted(ids)
 
@@ -402,7 +402,7 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                         (AGENCY_ID, pend_ids),
                     )
 
-            # Đảm bảo ví AI Credit của riêng SE08 luôn >= 8.500 điểm cho lượt demo kế tiếp
+            # Đảm bảo ví AI Credit & hạn mức Workspace của riêng SE08 luôn sẵn sàng (không bao giờ chạm trần cap 5.000 điểm sau khi tập dượt)
             cur.execute(
                 """
                 UPDATE agency_credit_wallets
@@ -410,8 +410,13 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                     reserved_credits = 0,
                     updated_at = NOW()
                 WHERE agency_id = %s::uuid;
+
+                UPDATE workspace_credit_usage
+                SET used = LEAST(used, 400),
+                    reserved = 0
+                WHERE agency_id = %s::uuid AND workspace_id = %s::uuid;
                 """,
-                (AGENCY_ID,),
+                (AGENCY_ID, AGENCY_ID, WORKSPACE_ID),
             )
 
             # F. Khôi phục hàng đợi kiểm duyệt B12 (chỉ trong WORKSPACE_ID) & gỡ cảnh cáo thử nghiệm trên Creator SE08

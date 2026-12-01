@@ -1,7 +1,7 @@
 /**
- * FPTU Campaign Content Kit — Minimalist In-Tab Quick-Fill Pill (ISOLATED World · v1.1.0)
+ * FPTU Campaign Content Kit — Minimalist In-Tab Quick-Fill Pill (ISOLATED World · v1.1.1)
  * Multi-browser (Chrome, Edge, Brave, Opera, Cốc Cốc, Vivaldi, Firefox 128+) with self-healing
- * MAIN-world bridge injection and crisp zero-wrap UI polish.
+ * MAIN-world bridge injection, double-click safety lock, and 0ms SPA route transitions.
  */
 (function () {
   "use strict";
@@ -15,12 +15,14 @@
 
   let settings = {
     showInTabPill: true,
-    pillExpanded: true,
     typewriter: false,
     password: "Password123",
     customIds: {}
   };
 
+  // Tab-local expanded state so minimizing one role window does NOT collapse other role windows
+  let tabPillExpanded = true;
+  let isRunningPreset = false;
   let lastRouteKey = "";
   let statusState = { actionId: "", ok: true, text: "" };
   let statusTimer = null;
@@ -122,21 +124,29 @@
   }
 
   async function triggerPreset(presetId, extraOpts) {
+    if (isRunningPreset) return { ok: false, busy: true };
+    isRunningPreset = true;
     clearTimeout(statusTimer);
     statusState = { actionId: presetId, ok: true, text: "Đang điền..." };
     render();
-    const res = await callMainBridge("RUN_PRESET", {
-      presetId: presetId,
-      payload: Object.assign(
-        {
-          texts: PRESETS.TEXTS,
-          roles: PRESETS.ROLES,
-          typewriter: Boolean(settings.typewriter),
-          password: settings.password || PRESETS.TEXTS.default_password
-        },
-        extraOpts || {}
-      )
-    });
+    let res = null;
+    try {
+      res = await callMainBridge("RUN_PRESET", {
+        presetId: presetId,
+        payload: Object.assign(
+          {
+            texts: PRESETS.TEXTS,
+            roles: PRESETS.ROLES,
+            ids: Object.assign({}, PRESETS.DEFAULT_IDS, settings.customIds || {}),
+            typewriter: Boolean(settings.typewriter),
+            password: settings.password || PRESETS.TEXTS.default_password
+          },
+          extraOpts || {}
+        )
+      });
+    } finally {
+      isRunningPreset = false;
+    }
     clearTimeout(statusTimer);
     if (res && res.ok) {
       statusState = { actionId: presetId, ok: true, text: res.label || "Đã điền" };
@@ -419,6 +429,10 @@
       border-color: var(--ok-border) !important;
       color: var(--ok-text) !important;
     }
+    .act-btn:disabled, .role-chip:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
     .act-label {
       min-width: 0;
       overflow: hidden;
@@ -441,6 +455,12 @@
       border: 1px solid var(--err-border);
       background: var(--err-bg);
       color: var(--err-text);
+    }
+    .status-note.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -491,7 +511,7 @@
     const ctx = getContext();
     const hasActions = ctx.actions && ctx.actions.length > 0;
 
-    if (!hasActions || !settings.pillExpanded) {
+    if (!hasActions || !tabPillExpanded) {
       const countTxt = hasActions ? "Điền mẫu" : "Sẵn sàng";
       rootWrap.innerHTML = `
         <button type="button" class="pill-collapsed" id="bh-expand-pill" aria-label="Mở bảng điền dữ liệu mẫu">
@@ -503,8 +523,7 @@
       const btn = shadow.getElementById("bh-expand-pill");
       if (btn) {
         btn.addEventListener("click", function () {
-          settings.pillExpanded = true;
-          saveSettings();
+          tabPillExpanded = true;
           if (!hasActions) {
             triggerPreset("SMART_AUTO");
           } else {
@@ -516,6 +535,7 @@
     }
 
     const isLogin = ctx.stepBadge === "Login";
+    const disAttr = isRunningPreset ? "disabled" : "";
     let actionsHtml = "";
 
     if (isLogin) {
@@ -524,7 +544,7 @@
         ctx.actions
           .map(function (act) {
             const isDone = statusState.actionId === act.id && statusState.ok && statusState.text !== "Đang điền...";
-            return `<button type="button" class="role-chip ${act.primary ? "primary" : ""} ${isDone ? "done" : ""}" data-act="${esc(act.id)}" title="${esc((act.sub || "") + " · Giữ Shift khi bấm để đăng nhập luôn")}">
+            return `<button type="button" class="role-chip ${act.primary ? "primary" : ""} ${isDone ? "done" : ""}" ${disAttr} data-act="${esc(act.id)}" title="${esc((act.sub || "") + " · Giữ Shift khi bấm để đăng nhập luôn")}">
               ${esc(isDone ? "✓ " + act.label : act.label)}
             </button>`;
           })
@@ -538,7 +558,7 @@
           const isDone = isThis && statusState.ok && statusState.text && statusState.text !== "Đang điền...";
           const labelTxt = isDone ? "✓ " + statusState.text : isThis && statusState.text === "Đang điền..." ? "Đang điền..." : act.label;
           return `
-            <button type="button" class="act-btn ${act.primary ? "primary" : ""} ${isDone ? "done" : ""}" data-act="${esc(act.id)}" title="${esc(act.sub || "")}">
+            <button type="button" class="act-btn ${act.primary ? "primary" : ""} ${isDone ? "done" : ""}" ${disAttr} data-act="${esc(act.id)}" title="${esc(act.sub || "")}">
               <span class="act-label">${esc(labelTxt)}</span>
               <span class="act-key">Alt+${idx + 1}</span>
             </button>
@@ -547,10 +567,15 @@
         .join("");
     }
 
-    const errHtml =
+    const matchedBtn = ctx.actions.some(function (a) {
+      return a.id === statusState.actionId;
+    });
+    const noteHtml =
       statusState.text && !statusState.ok
         ? `<div class="status-note" role="alert">${esc(statusState.text)}</div>`
-        : "";
+        : statusState.text && statusState.ok && !matchedBtn
+          ? `<div class="status-note ok" role="status">${esc(statusState.text === "Đang điền..." ? "Đang mở khóa sửa v2..." : "✓ " + statusState.text)}</div>`
+          : "";
 
     rootWrap.innerHTML = `
       <div class="panel" role="region" aria-label="Bảng điền nhanh FPTU Content Kit">
@@ -566,7 +591,7 @@
         </div>
         <div class="panel-body">
           ${actionsHtml}
-          ${errHtml}
+          ${noteHtml}
         </div>
       </div>
     `;
@@ -584,8 +609,7 @@
     if (minBtn) {
       minBtn.addEventListener("click", function (e) {
         e.stopPropagation();
-        settings.pillExpanded = false;
-        saveSettings();
+        tabPillExpanded = false;
         render();
       });
     }
@@ -633,7 +657,7 @@
       if (e.shiftKey && code === "KeyH") {
         e.preventDefault();
         settings.showInTabPill = !settings.showInTabPill;
-        if (settings.showInTabPill) settings.pillExpanded = true;
+        if (settings.showInTabPill) tabPillExpanded = true;
         saveSettings();
         render();
         return;
@@ -691,6 +715,9 @@
       }
 
       if (msg.type === "UPDATE_SETTINGS") {
+        if (msg.settings && msg.settings.showInTabPill) {
+          tabPillExpanded = true;
+        }
         settings = Object.assign({}, settings, msg.settings || {});
         saveSettings();
         render();
@@ -702,7 +729,26 @@
     });
   } catch (_) {}
 
+  function checkAutoReopenFlag() {
+    try {
+      if (!/\/workspaces\/[^/]+\/editor/.test(window.location.pathname || "")) return false;
+      const rawTs = sessionStorage.getItem("__bh_auto_reopen_v2__");
+      if (rawTs) {
+        sessionStorage.removeItem("__bh_auto_reopen_v2__");
+        const ageMs = Date.now() - Number(rawTs);
+        if (!Number.isNaN(ageMs) && ageMs < 45000) {
+          lastRouteKey = window.location.pathname + window.location.search;
+          tabPillExpanded = true;
+          triggerPreset("B7_MANAGER_UNLOCK_V2");
+          return true;
+        }
+      }
+    } catch (_) {}
+    return false;
+  }
+
   function checkRouteChange() {
+    if (checkAutoReopenFlag()) return;
     const key = window.location.pathname + window.location.search;
     if (key !== lastRouteKey) {
       lastRouteKey = key;
@@ -712,8 +758,14 @@
     }
   }
 
-  setInterval(checkRouteChange, 350);
+  window.addEventListener("__bh_kit_route__", checkRouteChange);
   window.addEventListener("popstate", checkRouteChange);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) checkRouteChange();
+  });
+  setInterval(function () {
+    if (!document.hidden) checkRouteChange();
+  }, 1500);
 
   const themeObserver = new MutationObserver(function () {
     rootWrap.classList.toggle("dark", isPageDark());

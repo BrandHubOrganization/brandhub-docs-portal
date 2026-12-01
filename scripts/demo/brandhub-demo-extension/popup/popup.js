@@ -1,5 +1,5 @@
 /**
- * FPTU Campaign Content Kit — Minimalist Popup Controller (v1.1.0 · Multi-Browser)
+ * FPTU Campaign Content Kit — Minimalist Popup Controller (v1.1.1 · Multi-Browser)
  * Compatible with Chrome, Edge, Brave, Opera, Cốc Cốc, Vivaldi, and Firefox 128+.
  */
 (function () {
@@ -30,6 +30,7 @@
   };
   let feedback = { id: "", ok: true, text: "" };
   let qaQuery = "";
+  let popupRunning = false;
 
   function esc(str) {
     return String(str == null ? "" : str)
@@ -113,7 +114,7 @@
   }
 
   async function runPresetOnActiveTab(presetId, targetRouteIfOffPage, extraOpts) {
-    if (!currentTabObj || !currentTabObj.id) return;
+    if (popupRunning || !currentTabObj || !currentTabObj.id) return;
 
     if (!isSupportedOrigin && targetRouteIfOffPage) {
       const dest = baseOrigin + PRESETS.resolveRoute(targetRouteIfOffPage, resolvedIds);
@@ -121,17 +122,27 @@
       return;
     }
 
+    popupRunning = true;
     feedback = { id: presetId, ok: true, text: "Đang điền..." };
     render();
-    const res = await sendTabMessageWithFallback(currentTabObj.id, {
-      type: "TRIGGER_PRESET",
-      presetId: presetId,
-      extraOpts: extraOpts || {}
-    });
-    if (res && res.ok) {
-      feedback = { id: presetId, ok: true, text: "✓ " + (res.label || "Đã điền") };
-    } else {
-      feedback = { id: presetId, ok: false, text: (res && res.error) || "Chưa mở đúng biểu mẫu trên trang." };
+    try {
+      const res = await sendTabMessageWithFallback(currentTabObj.id, {
+        type: "TRIGGER_PRESET",
+        presetId: presetId,
+        extraOpts: Object.assign({ ids: resolvedIds }, extraOpts || {})
+      });
+      if (res && res.ok) {
+        feedback = { id: presetId, ok: true, text: "✓ " + (res.label || "Đã điền") };
+        if (presetId === "B7_MANAGER_UNLOCK_V2") {
+          setTimeout(function () {
+            window.close();
+          }, 180);
+        }
+      } else if (!res || !res.busy) {
+        feedback = { id: presetId, ok: false, text: (res && res.error) || "Chưa mở đúng biểu mẫu trên trang." };
+      }
+    } finally {
+      popupRunning = false;
     }
     render();
   }
@@ -348,44 +359,49 @@
     });
   }
 
-  function renderQaTab() {
+  function updateQaListBox() {
+    const listBox = document.getElementById("qa-list-box");
+    if (!listBox) return;
     const qLower = qaQuery.trim().toLowerCase();
     const filtered = PRESETS.QA_LINKS.filter(function (item) {
       if (!qLower) return true;
       return item.label.toLowerCase().includes(qLower) || item.role.toLowerCase().includes(qLower);
     });
-
-    viewRoot.innerHTML = `
-      <input type="search" id="qa-search" class="search-input" placeholder="Tìm màn hình Q&A hoặc vai trò..." value="${esc(qaQuery)}" aria-label="Tìm màn hình Q&A" />
-      <div class="qa-list">
-        ${filtered
-          .map(function (q) {
-            return `
-              <button type="button" class="qa-item" data-qa-route="${esc(q.route)}">
-                <span class="qa-label">${esc(q.label)}</span>
-                <span class="badge">${esc(q.role)}</span>
-              </button>
-            `;
-          })
-          .join("")}
-      </div>
-    `;
-
-    const searchEl = document.getElementById("qa-search");
-    if (searchEl) {
-      searchEl.focus();
-      searchEl.setSelectionRange(qaQuery.length, qaQuery.length);
-      searchEl.addEventListener("input", function () {
-        qaQuery = searchEl.value;
-        renderQaTab();
-      });
-    }
-
-    viewRoot.querySelectorAll("[data-qa-route]").forEach(function (btn) {
+    listBox.innerHTML = filtered
+      .map(function (q) {
+        return `
+          <button type="button" class="qa-item" data-qa-route="${esc(q.route)}">
+            <span class="qa-label">${esc(q.label)}</span>
+            <span class="badge">${esc(q.role)}</span>
+          </button>
+        `;
+      })
+      .join("");
+    listBox.querySelectorAll("[data-qa-route]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         openOrNavigateRoute(btn.getAttribute("data-qa-route"), !isSupportedOrigin);
       });
     });
+  }
+
+  function renderQaTab() {
+    let searchEl = document.getElementById("qa-search");
+    if (!searchEl) {
+      viewRoot.innerHTML = `
+        <input type="search" id="qa-search" class="search-input" placeholder="Tìm màn hình Q&A hoặc vai trò..." value="${esc(qaQuery)}" aria-label="Tìm màn hình Q&A" />
+        <div class="qa-list" id="qa-list-box"></div>
+      `;
+      searchEl = document.getElementById("qa-search");
+      if (searchEl) {
+        searchEl.focus();
+        searchEl.setSelectionRange(qaQuery.length, qaQuery.length);
+        searchEl.addEventListener("input", function () {
+          qaQuery = searchEl.value;
+          updateQaListBox();
+        });
+      }
+    }
+    updateQaListBox();
   }
 
   function render() {

@@ -1,5 +1,5 @@
 /**
- * FPTU Campaign Content Kit — Canonical Demo Dataset & Screen Context Rules (v1.1.0)
+ * FPTU Campaign Content Kit — Canonical Demo Dataset & Screen Context Rules (v1.1.1)
  * 100% Parity with selenium_demo_monitor.py & brandhub_manual_demo_kit.html.
  * Strictly aligned with BrandHub 6 Canonical Roles (Guest, Owner, Manager, Creator, Client, Admin),
  * 4 Social Platforms (Facebook, Instagram, TikTok, Threads), and SePay (VietQR).
@@ -396,7 +396,8 @@
         screenTitle: "Phê duyệt 2 tầng",
         roleHint: "Manager · Client",
         actions: [
-          { id: "B7_CLIENT_RETURN", label: "Client: Điền góp ý Trả lại (B7)", sub: "Yêu cầu bổ sung Học bổng 2027 & OJT", primary: true }
+          { id: "B7_CLIENT_RETURN", label: "Client: Điền góp ý Trả lại (B7)", sub: "Yêu cầu bổ sung Học bổng 2027 & OJT", primary: true },
+          { id: "B7_MANAGER_UNLOCK_V2", label: "Manager: Mở khóa sửa v2 (sau B7)", sub: "Tự mở Editor & bấm Mở lại cho Creator" }
         ],
         copyChips: [
           { label: "Góp ý Trả lại (B7)", valueKey: "client_reject_note" }

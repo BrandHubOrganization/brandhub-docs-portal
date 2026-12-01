@@ -1,12 +1,15 @@
-# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.1.0)
+# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.1.1)
 
 Extension hỗ trợ **điền dữ liệu mẫu 1 chạm ngay trong tab trình duyệt** (không dùng Selenium / không có cảnh báo kiểm thử tự động) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**, đồng bộ 100% nội dung với `selenium_demo_monitor.py` và `brandhub_manual_demo_kit.html`.
 
 ---
 
-## 1. Tương thích đa trình duyệt (Multi-Browser)
+## 1. Tương thích đa trình duyệt & Mở nhanh 1 chạm (0 bước cài tay)
 
-Extension dùng chuẩn **WebExtensions Manifest V3** kèm cơ chế tự nạp cầu nối (`web_accessible_resources`), chạy mượt ngay cả trên các tab đã mở sẵn:
+- **Cách nhanh nhất (Khuyên dùng — 0 bước cài thủ công)**:
+  - Nhấp đúp **`open_clean_edge_roles_with_extension.bat`** (Production `https://brandhub.id.vn`) hoặc **`open_clean_edge_roles_local.bat`** (Local `http://localhost:3000`).
+  - Script tự động mở **6 cửa sổ Microsoft Edge / Brave sạch cho 6 vai trò** và **tự nạp sẵn Extension vào cả 6 cửa sổ ngay lập tức** (không cần vào trang quản lý tiện ích!).
+- **Cài thủ công trên bất kỳ trình duyệt nào**:
 
 | Trình duyệt | Địa chỉ mở trang Tiện ích | Cách nạp thư mục `brandhub-demo-extension` |
 | :--- | :--- | :--- |
@@ -36,7 +39,9 @@ Extension dùng chuẩn **WebExtensions Manifest V3** kèm cơ chế tự nạp 
     - **`2. Câu vi phạm (B5)`**: Chèn câu kiểm thử để hiện cảnh báo đỏ PhoBERT `FR 3.6.33`.
     - **`3. Bản sạch v1 + 6 Hashtags`**: Điền bài `v1` định dạng chuẩn + gắn đủ 6 thẻ Hashtags + đồng bộ bản rút gọn cho kênh `Threads`.
     - **`4. Bổ sung Học bổng v2`**: Chèn đoạn Học bổng `50%–70%–100%` & `OJT` ngay phía trên dòng kêu gọi đăng ký cuối bài (khớp 100% bản mẫu `v2`, không bị nhân đôi nếu bấm 2 lần).
-  - **`B7 (/task-approvals)`**: Ở cửa sổ `Client`, bấm **`Client: Điền góp ý Trả lại (B7)`** → bấm xác nhận **`Trả lại`**. *(Lưu ý đúng nghiệp vụ duyệt 2 tầng: sau khi `Client` trả bài về Agency, ở cửa sổ `Manager` mở `/editor` qua chip `B4–B8 Editor` trong Popup → bấm nút **`Mở lại`** ở góc phải phần Nội dung → xác nhận **`Mở lại`** để mở khóa cho `Creator` sửa bản `v2`).*
+  - **`B7 → B8 (/task-approvals)`**:
+    1. Ở cửa sổ `Client`, bấm **`Client: Điền góp ý Trả lại (B7)`** → bấm xác nhận **`Trả lại`**.
+    2. Chuyển sang cửa sổ `Manager` (cũng đang ở `/task-approvals`), bấm ngay nút **`Manager: Mở khóa sửa v2 (sau B7)`** (`Alt+2`) → Extension **tự động mở `/editor` và tự bấm `Mở lại` + xác nhận `Mở lại`** chỉ trong 1 cú nhấp chuột để mở khóa ngay cho `Creator` sửa bản `v2`!
   - **`B11 (/credit)`**: Bấm **`Điền Nạp 10 Credits (2.000đ)`** → tự mở `Nạp thêm Credit` → chọn `Tùy chọn` → điền `10` để bấm sinh mã SePay VietQR thật.
 - Ở các màn hình chỉ xem biểu đồ (`/dashboard`, `/calendar`, `/admin`), thanh nổi **tự động thu gọn** để không che số liệu.
 

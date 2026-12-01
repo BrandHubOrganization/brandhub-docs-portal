@@ -1,5 +1,5 @@
 /**
- * FPTU Campaign Content Kit — MAIN World Page Bridge (v1.1.0)
+ * FPTU Campaign Content Kit — MAIN World Page Bridge (v1.1.1)
  * Runs directly in the page's MAIN execution world so React 19 _valueTracker,
  * TipTap/ProseMirror (pm.editor), Radix Popovers, and <SelectMenu> work natively
  * across Chrome, Edge, Brave, Opera, Cốc Cốc, Vivaldi, and Firefox 128+.
@@ -9,6 +9,27 @@
 
   if (window.__BH_KIT_BRIDGE_READY__) return;
   window.__BH_KIT_BRIDGE_READY__ = true;
+
+  // Instant SPA route-change event (0ms latency vs polling)
+  (function hookHistoryNavigation() {
+    const emitRoute = () => {
+      try {
+        queueMicrotask(() => window.dispatchEvent(new CustomEvent("__bh_kit_route__")));
+      } catch (_) {
+        setTimeout(() => window.dispatchEvent(new CustomEvent("__bh_kit_route__")), 0);
+      }
+    };
+    for (const fnName of ["pushState", "replaceState"]) {
+      const orig = history[fnName];
+      if (typeof orig === "function") {
+        history[fnName] = function () {
+          const ret = orig.apply(this, arguments);
+          emitRoute();
+          return ret;
+        };
+      }
+    }
+  })();
 
   const CAPTION_SEC = "section[aria-labelledby='section-POST.CAPTION']";
   const BRIEF_SEC = "section[aria-labelledby='section-POST.BRIEF']";
@@ -271,24 +292,65 @@
     return !sectionSelector || !!document.querySelector(sectionSelector);
   }
 
-  async function unlockSectionIfNeeded(sectionSelector) {
-    const sec = document.querySelector(sectionSelector || CAPTION_SEC);
-    if (!sec) return;
-    const reopenBtn = findButtonByText(["Mở lại", "Chỉnh sửa lại", "Sửa lại", "Mở khóa", "Edit again", "Reopen"], sec, false);
+  async function unlockSectionIfNeeded(sectionSelector, waitBtnMs) {
+    const sel = sectionSelector || CAPTION_SEC;
+    let sec = document.querySelector(sel);
+    if (!sec) return { unlocked: false, clickedReopen: false };
+
+    const findReopen = () => {
+      sec = document.querySelector(sel) || sec;
+      const hdr = (sec && sec.querySelector("header")) || sec;
+      return findButtonByText(["Mở lại", "Chỉnh sửa lại", "Sửa lại", "Mở khóa", "Edit again", "Reopen"], hdr, false);
+    };
+    let reopenBtn = findReopen();
+    if (!reopenBtn && waitBtnMs && waitBtnMs > 0) {
+      const end = Date.now() + waitBtnMs;
+      while (Date.now() < end && !reopenBtn) {
+        sec = document.querySelector(sel) || sec;
+        const fs = sec && sec.querySelector("fieldset");
+        if (fs && !fs.disabled) {
+          return { unlocked: true, clickedReopen: false };
+        }
+        await sleep(120);
+        reopenBtn = findReopen();
+      }
+    }
+
     if (reopenBtn) {
+      reopenBtn.scrollIntoView({ block: "center" });
       reopenBtn.click();
-      await sleep(280);
-      const dlg = Array.from(document.querySelectorAll("[data-slot='dialog-content']")).filter(isVisible).pop();
-      if (dlg && /Mở lại phần|Reopen section/i.test(dlg.innerText || "")) {
+      const dlgEnd = Date.now() + 2500;
+      let dlg = null;
+      while (Date.now() < dlgEnd) {
+        const cand = Array.from(document.querySelectorAll("[data-slot='dialog-content']")).filter(isVisible).pop();
+        if (cand && /Mở lại phần|Reopen section/i.test(cand.innerText || "")) {
+          dlg = cand;
+          break;
+        }
+        await sleep(80);
+      }
+      if (dlg) {
         const confirmBtn = Array.from(dlg.querySelectorAll("[data-slot='dialog-footer'] button, button")).find(
           (b) => isVisible(b) && !b.disabled && b.getAttribute("data-slot") !== "dialog-close" && /Mở lại|Reopen/i.test((b.innerText || "").trim())
         );
         if (confirmBtn) {
           confirmBtn.click();
-          await sleep(600);
+          const doneEnd = Date.now() + 4000;
+          while (Date.now() < doneEnd) {
+            const openCheck = Array.from(document.querySelectorAll("[data-slot='dialog-content']")).filter(isVisible);
+            if (!openCheck.length && !findReopen()) {
+              break;
+            }
+            await sleep(100);
+          }
+          return { unlocked: true, clickedReopen: true };
         }
       }
     }
+
+    const fsNow = sec && sec.querySelector("fieldset");
+    const editableNow = Boolean(fsNow && !fsNow.disabled);
+    return { unlocked: editableNow, clickedReopen: false };
   }
 
   async function writeEditorCaption(htmlContent, plainContent, appendMode, typewriter) {
@@ -334,9 +396,8 @@
     if (!threadsBtn || !commonBtn || threadsBtn === commonBtn) return;
 
     threadsBtn.click();
-    await sleep(160);
+    await sleep(110);
 
-    await sleep(80);
     const createCustomBtn = Array.from(capWrap.querySelectorAll("button")).find(
       (b) =>
         isVisible(b) &&
@@ -346,23 +407,23 @@
     );
     if (createCustomBtn) {
       createCustomBtn.click();
-      await sleep(180);
+      await sleep(120);
     }
 
     const pmThreads = capWrap.querySelector(".ProseMirror");
     if (pmThreads && isVisible(pmThreads)) {
       setProseMirrorHtml(pmThreads, plainToParagraphHtml(shortText), shortText);
-      await sleep(120);
+      await sleep(70);
     } else {
       const taThreads = capWrap.querySelector("textarea");
       if (taThreads && isVisible(taThreads)) {
         setNativeValueSync(taThreads, shortText);
-        await sleep(100);
+        await sleep(70);
       }
     }
 
     commonBtn.click();
-    await sleep(140);
+    await sleep(90);
   }
 
   function getSelectedHashtagsLower() {
@@ -387,10 +448,13 @@
     const sec = document.querySelector(CAPTION_SEC) || document;
     const hashScope = document.querySelector("[data-tour='postEditor.hashtags']") || sec;
 
-    // Only clear if existing chips contain non-target tags; otherwise keep already-selected canonical tags!
+    // Fast path (0ms): if all canonical hashtags are already attached and no foreign tag exists, skip focusing input!
     const targetLower = (tags || []).map((t) => "#" + String(t).replace(/^#+/, "").trim().toLowerCase()).filter((t) => t.length > 1);
     const currentLower = getSelectedHashtagsLower();
     const hasForeignTag = currentLower.some((c) => !targetLower.includes(c));
+    if (!hasForeignTag && targetLower.length > 0 && targetLower.every((t) => currentLower.includes(t))) {
+      return currentLower.length;
+    }
     if (hasForeignTag) {
       const clearBtn = findButtonByText(["Xoá tất cả", "Xóa tất cả", "Clear all"], hashScope, false);
       if (clearBtn) {
@@ -789,6 +853,34 @@
       return { ok: true, label: "Đã điền góp ý Trả lại" };
     }
 
+    // 7b. B7 -> B8 — 1-CLICK MANAGER REOPEN SECTION FOR CREATOR V2
+    if (presetId === "B7_MANAGER_UNLOCK_V2") {
+      const liveIds = Object.assign({}, cfg.ids || {}, captureLiveIds());
+      const wsId = liveIds.workspace_id || "b47477c4-13ad-44ff-8c49-f73f1837461b";
+      const taskId = liveIds.task_id || "c6453698-cf56-38c1-96d2-90ccdd985228";
+      if (!/\/workspaces\/[^/]+\/editor/.test(window.location.pathname || "")) {
+        try {
+          sessionStorage.setItem("__bh_auto_reopen_v2__", String(Date.now()));
+        } catch (_) {}
+        const dest = "/workspaces/" + wsId + "/editor?taskId=" + encodeURIComponent(taskId) + "&step=caption";
+        window.location.assign(dest);
+        return { ok: true, label: "Đang mở Editor & Mở khóa..." };
+      }
+      await waitForSelector("[data-tour='postEditor.steps'], " + CAPTION_SEC, 12000);
+      await ensureEditorStep("caption");
+      await waitForEditorLoaded(CAPTION_SEC);
+      const res = await unlockSectionIfNeeded(CAPTION_SEC, 6000);
+      const sec = document.querySelector(CAPTION_SEC);
+      if (res.clickedReopen || res.unlocked) {
+        if (sec) pulseTarget(sec);
+        return { ok: true, label: "Đã mở khóa sửa v2!" };
+      }
+      return {
+        ok: false,
+        error: "Cần bấm ở cửa sổ Manager sau khi Client đã bấm Trả lại ở bước B7."
+      };
+    }
+
     // 8. B8 — SCHOLARSHIP & OJT V2 (Inserts right before CTA line to match brandhub_manual_demo_kit.html 100%)
     if (presetId === "B8_APPEND_V2" || presetId === "B8_REPLACE_V2_FULL") {
       await ensureEditorStep("caption");
@@ -832,7 +924,7 @@
         return { ok: false, error: "Hãy nhờ Manager bấm Mở lại bài viết sau khi Client trả lại để mở khóa ô sửa." };
       }
 
-      if (countHashtagChips(sec) < 3) {
+      if (countHashtagChips() < 6) {
         await fillEditorHashtags(texts.hashtags || []);
       }
       const submitBtn = findButtonByText(["Nộp lại", "Nộp phần"], sec, true);

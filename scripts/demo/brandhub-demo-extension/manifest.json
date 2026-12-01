@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FPTU Campaign Content Kit",
   "short_name": "Content Kit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Bộ dữ liệu mẫu 1 chạm cho kịch bản chiến dịch Tuyển sinh Đại học FPT 2027 (SE08 Digital Agency) trên Local & Production.",
   "permissions": [
     "activeTab",
