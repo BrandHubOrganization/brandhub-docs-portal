@@ -279,8 +279,8 @@ QA_TIMELINE: list[dict[str, str]] = [
     {"action_id": "QA_WORKSPACE_TRENDS", "role": "Manager", "title": "Xu hướng khớp Brand DNA & Tìm KOL", "route": "/workspaces/{ws}/trends"},
     {"action_id": "QA_AI_RAG", "role": "Manager", "title": "AI Studio: Kho Tri thức RAG ĐH FPT", "route": "/ai-studio/knowledge-base"},
     {"action_id": "QA_AI_AMBASSADORS", "role": "Creator", "title": "AI Studio: Đại sứ ảo Khóa K23", "route": "/ai-studio/ambassadors"},
-    {"action_id": "QA_AI_PRODUCT_VIDEO", "role": "Creator", "title": "AI TVC Sản phẩm (Wan 2.2 VACE + Qwen)", "route": "/workspaces/{ws}/product-video"},
-    {"action_id": "QA_VIDEO_SPACE", "role": "Creator", "title": "Trình dựng Video Space Timeline", "route": "/workspaces/{ws}/video-space"},
+    {"action_id": "QA_AI_PRODUCT_VIDEO", "role": "Creator", "title": "AI TVC Sản phẩm (Wan 2.2 VACE + Qwen)", "route": "/workspaces/{ws}/studio?media=video&subtab=create&createMode=product"},
+    {"action_id": "QA_VIDEO_SPACE", "role": "Creator", "title": "Trình dựng Video Space Timeline", "route": "/workspaces/{ws}/studio?media=video&subtab=compose"},
     {"action_id": "QA_CLIENT_PORTAL", "role": "Client", "title": "Cổng Nghiệm thu Khách hàng (/portal)", "route": "/workspaces/{ws}/portal"},
     {"action_id": "QA_CLIENT_VAULT", "role": "Client", "title": "Kho Lưu trữ Riêng Client Vault", "route": "/workspaces/{ws}/library"},
     {"action_id": "QA_COLLABORATORS", "role": "Owner", "title": "Danh bạ 10 Đối tác Báo chí & KOL", "route": "/agency/{ag}/collaborators"},
@@ -1495,6 +1495,7 @@ class DemoBrowserController:
             driver = _spawn_chrome(fresh_dir)
         # Mặc định Selenium chờ tải trang tới 300s và giữ self.lock suốt thời gian đó -> mọi bước sau kẹt "Đang chạy..."
         driver.set_page_load_timeout(30)
+        driver.set_script_timeout(30)
         self.drivers[role] = driver
         self._capture_hwnd_for_driver(role, driver, before_hwnds)
         # Đăng ký CDP HUD ngay khi Chrome vừa khởi tạo — TRƯỚC khi tải trang đầu tiên!
@@ -3882,14 +3883,23 @@ class DemoBrowserController:
                 self._last_pkg_name = effective_pkg_name
 
                 if not drv.find_elements(By.ID, "package-field-name"):
-                    btn = drv.find_elements(By.CSS_SELECTOR, "[data-package-create]")
-                    if not btn:
-                        btn = drv.find_elements(By.XPATH, "//button[contains(., 'Tạo gói') or contains(., 'Thêm gói')]")
+                    btn = []
+                    wait_btn_end = time.time() + 8.0
+                    while time.time() < wait_btn_end and not btn:
+                        if drv.find_elements(By.ID, "package-field-name"):
+                            break
+                        btn = drv.find_elements(By.CSS_SELECTOR, "[data-package-create]")
+                        if not btn:
+                            btn = drv.find_elements(By.XPATH, "//button[contains(., 'Tạo gói') or contains(., 'Thêm gói')]")
+                        if not btn:
+                            time.sleep(0.25)
                     if btn:
                         self.highlight_element(drv, btn[0], "TẠO GÓI MỚI")
                         _demo_sleep(0.4)
                         drv.execute_script("arguments[0].click();", btn[0])
-                    _demo_sleep(1.0)
+                    wait_form_end = time.time() + 6.0
+                    while time.time() < wait_form_end and not drv.find_elements(By.ID, "package-field-name"):
+                        time.sleep(0.25)
                 if not drv.find_elements(By.ID, "package-field-name"):
                     return {"ok": False, "role": "Owner", "error": "Không mở được form Tạo gói."}
                 self.set_input(drv, "#package-field-name", effective_pkg_name)
@@ -4204,7 +4214,7 @@ class DemoBrowserController:
             if not drv:
                 return {"ok": False, "role": "Client", "error": "Chưa mở được cửa sổ Client."}
             card = "section[data-section-key='POST.CAPTION']"
-            modal_area_css = "[data-slot='dialog-content'] textarea, [role='dialog'][aria-modal='true'] textarea"
+            modal_area_css = "[data-slot='dialog-content'] textarea"
             if not drv.find_elements(By.CSS_SELECTOR, modal_area_css):
                 if not (self.click_button_text(drv, "Trả lại", card, "CLIENT: TRẢ LẠI PHẦN NỘI DUNG", 6)
                         or self.click_button_text(drv, "Yêu cầu chỉnh sửa", card, "CLIENT: YÊU CẦU CHỈNH SỬA", 3, exact=False)):
@@ -4226,7 +4236,7 @@ class DemoBrowserController:
                 self.login_role("Client", f"/workspaces/{ws_id}/task-approvals?task={task_id}", "B7 - Xác nhận Trả lại cho Creator")
                 drv = self.ensure_driver("Client")
             self.inject_role_Hud_badge(drv, "Client", "B7 - Xác nhận Trả lại cho Creator")
-            if not self.click_button_text(drv, "Trả lại", "[data-slot='dialog-content'], [role='dialog'][aria-modal='true']", "XÁC NHẬN TRẢ LẠI CHO CREATOR", 4, exact=False):
+            if not self.click_button_text(drv, "Trả lại", "[data-slot='dialog-content']", "XÁC NHẬN TRẢ LẠI CHO CREATOR", 4, exact=False):
                 # Dự phòng tự đưa về INTERNAL_APPROVED rồi gọi API return nếu hộp thoại chưa mở sẵn (khi bấm nhảy cóc thẳng tới B7.3)
                 self.ensure_caption_status_api("INTERNAL_APPROVED")
                 cli_tok = self.api_token("Client")
@@ -4551,7 +4561,7 @@ class DemoBrowserController:
                 _demo_sleep(0.8)
             _demo_sleep(1.0)
             self.dismiss_tour_overlays(drv)
-            self.click_button_text(drv, "1 tháng", "main", "CHU KỲ: 1 THÁNG", 4)
+            self.click_button_text(drv, "1 tháng", "main", "CHU KỲ: 1 THÁNG", 4, exact=False)
             _demo_sleep(0.5)
             find_plus_btn_js = """
                 const byTestId = document.querySelector("[data-testid='plan-PLUS']");
@@ -5605,7 +5615,7 @@ class DemoBrowserController:
                 return {"ok": False, "role": "Client", "error": "Chưa mở được cửa sổ Client."}
             reject_note = payload.get("client_reject_note", DEMO_TEXTS["client_reject_note"])
             card = "section[data-section-key='POST.CAPTION']"
-            modal_area_css = "[data-slot='dialog-content'] textarea, [role='dialog'][aria-modal='true'] textarea"
+            modal_area_css = "[data-slot='dialog-content'] textarea"
             try:
                 if not drv.find_elements(By.CSS_SELECTOR, modal_area_css):
                     if not self.click_button_text(drv, "Trả lại", card, "CLIENT: TRẢ LẠI PHẦN NỘI DUNG", 8, exact=False):
@@ -5621,7 +5631,7 @@ class DemoBrowserController:
                 self.highlight_element(drv, areas[0], "1/2: Góp ý của Ban Tuyển sinh ĐH FPT")
                 self.react_set_value(drv, areas[0], reject_note, append=False, human_typing=True)
                 _demo_sleep(0.4)
-                if not self.click_button_text(drv, "Trả lại", "[data-slot='dialog-content'], [role='dialog'][aria-modal='true']", "2/2: XÁC NHẬN TRẢ LẠI CHO CREATOR", 4, exact=False):
+                if not self.click_button_text(drv, "Trả lại", "[data-slot='dialog-content']", "2/2: XÁC NHẬN TRẢ LẠI CHO CREATOR", 4, exact=False):
                     return {"ok": False, "role": "Client", "error": "Không bấm được nút xác nhận 'Trả lại'."}
                 _demo_sleep(1.5)
                 return {"ok": True, "role": "Client", "message": "Ban Tuyển sinh ĐH FPT đã trả lại phần Nội dung kèm yêu cầu bổ sung 3 mức Học bổng 2027 và kỳ OJT."}
@@ -6066,15 +6076,15 @@ class DemoBrowserController:
             ),
             "QA_AI_PRODUCT_VIDEO": (
                 "Creator",
-                f"/workspaces/{ws_id}/product-video",
+                f"/workspaces/{ws_id}/studio?media=video&subtab=create&createMode=product",
                 "Q&A - Tạo TVC Sản phẩm AI (Wan 2.2 VACE + Qwen Image)",
-                "Đã mở Studio Tạo Video Sản phẩm AI (/workspaces/.../product-video) của Creator.",
+                "Đã mở Studio Tạo Video Sản phẩm AI (/workspaces/.../studio?media=video&subtab=create&createMode=product) của Creator.",
             ),
             "QA_VIDEO_SPACE": (
                 "Creator",
-                f"/workspaces/{ws_id}/video-space",
-                "Q&A - Trình dựng Timeline Đa lớp Video Space Editor (/video-space)",
-                "Đã mở Trình dựng Video Space Timeline (/workspaces/.../video-space) của Creator.",
+                f"/workspaces/{ws_id}/studio?media=video&subtab=compose",
+                "Q&A - Trình dựng Timeline Đa lớp Video Space Editor (/studio?media=video&subtab=compose)",
+                "Đã mở Trình dựng Video Space Timeline (/workspaces/.../studio?media=video&subtab=compose) của Creator.",
             ),
             "QA_ADMIN_PLANS": (
                 "Admin",
