@@ -1,9 +1,7 @@
 /**
- * FPTU Campaign Content Kit — Minimalist In-Tab Quick-Fill Pill (ISOLATED World)
- * Renders an isolated Shadow DOM quick-fill surface aligned with BrandHub tokens:
- * - Zero gradients, zero glow, single warm terracotta accent (#ea6c3b)
- * - Auto-collapses on screens without forms; shows 1-4 exact buttons when relevant
- * - Supports Alt+Shift+H (toggle visibility), Alt+Shift+F (smart fill), Alt+Shift+1..4
+ * FPTU Campaign Content Kit — Minimalist In-Tab Quick-Fill Pill (ISOLATED World · v1.1.0)
+ * Multi-browser (Chrome, Edge, Brave, Opera, Cốc Cốc, Vivaldi, Firefox 128+) with self-healing
+ * MAIN-world bridge injection and crisp zero-wrap UI polish.
  */
 (function () {
   "use strict";
@@ -11,6 +9,7 @@
   if (window.__BH_INTAB_ASSISTANT_MOUNTED__) return;
   window.__BH_INTAB_ASSISTANT_MOUNTED__ = true;
 
+  const extApi = typeof browser !== "undefined" ? browser : chrome;
   const PRESETS = window.__BH_DEMO_PRESETS__;
   if (!PRESETS) return;
 
@@ -26,6 +25,8 @@
   let statusState = { actionId: "", ok: true, text: "" };
   let statusTimer = null;
   let dragOffset = null;
+  let bridgeVerified = false;
+  let bridgeInjectPromise = null;
 
   // Bridge communication with MAIN world pageFillers.js
   let reqSeq = 0;
@@ -40,15 +41,15 @@
     }
   });
 
-  function callMainBridge(cmd, extra) {
+  function rawBridgeDispatch(cmd, extra, timeoutMs) {
     return new Promise(function (resolve) {
       const reqId = "r_" + Date.now() + "_" + (++reqSeq);
       const timer = setTimeout(function () {
         if (pendingReqs.has(reqId)) {
           pendingReqs.delete(reqId);
-          resolve({ ok: false, error: "Hết thời gian phản hồi trên trang." });
+          resolve({ ok: false, timeout: true, error: "Hết thời gian phản hồi trên trang." });
         }
-      }, 25000);
+      }, timeoutMs || 25000);
       pendingReqs.set(reqId, function (res) {
         clearTimeout(timer);
         resolve(res);
@@ -59,6 +60,46 @@
         })
       );
     });
+  }
+
+  async function ensureMainBridge() {
+    if (bridgeVerified) return true;
+    const ping = await rawBridgeDispatch("PING", {}, 250);
+    if (ping && ping.ok) {
+      bridgeVerified = true;
+      return true;
+    }
+    if (!bridgeInjectPromise) {
+      bridgeInjectPromise = new Promise(function (resolve) {
+        try {
+          const existing = document.querySelector("script[data-bh-kit-bridge='1']");
+          if (existing) {
+            setTimeout(() => resolve(true), 120);
+            return;
+          }
+          const s = document.createElement("script");
+          s.src = extApi.runtime.getURL("bridge/pageFillers.js");
+          s.dataset.bhKitBridge = "1";
+          s.onload = function () {
+            bridgeVerified = true;
+            resolve(true);
+          };
+          s.onerror = function () {
+            resolve(false);
+          };
+          (document.head || document.documentElement).appendChild(s);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+    await bridgeInjectPromise;
+    return bridgeVerified;
+  }
+
+  async function callMainBridge(cmd, extra) {
+    await ensureMainBridge();
+    return rawBridgeDispatch(cmd, extra, 35000);
   }
 
   async function syncLiveIdsFromPage() {
@@ -76,22 +117,25 @@
 
   function saveSettings() {
     try {
-      chrome.storage.local.set({ bh_kit_settings: settings });
+      extApi.storage.local.set({ bh_kit_settings: settings });
     } catch (_) {}
   }
 
-  async function triggerPreset(presetId) {
+  async function triggerPreset(presetId, extraOpts) {
     clearTimeout(statusTimer);
     statusState = { actionId: presetId, ok: true, text: "Đang điền..." };
     render();
     const res = await callMainBridge("RUN_PRESET", {
       presetId: presetId,
-      payload: {
-        texts: PRESETS.TEXTS,
-        roles: PRESETS.ROLES,
-        typewriter: Boolean(settings.typewriter),
-        password: settings.password || PRESETS.TEXTS.default_password
-      }
+      payload: Object.assign(
+        {
+          texts: PRESETS.TEXTS,
+          roles: PRESETS.ROLES,
+          typewriter: Boolean(settings.typewriter),
+          password: settings.password || PRESETS.TEXTS.default_password
+        },
+        extraOpts || {}
+      )
     });
     clearTimeout(statusTimer);
     if (res && res.ok) {
@@ -115,6 +159,11 @@
   const host = document.createElement("div");
   host.id = "bh-content-kit-host";
   host.setAttribute("data-bh-kit", "1");
+  try {
+    if (extApi.runtime && extApi.runtime.id) {
+      host.setAttribute("data-ext-id", extApi.runtime.id);
+    }
+  } catch (_) {}
   const shadow = host.attachShadow({ mode: "open" });
 
   const styleEl = document.createElement("style");
@@ -191,6 +240,7 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 12px;
+      white-space: nowrap;
       transition: transform 140ms ease-out, opacity 140ms ease-out;
     }
     .pill-collapsed:hover {
@@ -214,9 +264,11 @@
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid var(--accent-border);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .panel {
-      width: 256px;
+      width: 276px;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -242,6 +294,7 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
+      flex: 1;
     }
     .head-title {
       font-weight: 600;
@@ -284,12 +337,14 @@
       flex-direction: column;
       gap: 5px;
     }
+    /* Balanced 2+3 grid for 5 Canonical Authenticated Roles (zero empty corner hole) */
     .role-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 5px;
     }
     .role-chip {
+      grid-column: span 2;
       height: 30px;
       padding: 0 6px;
       border: 1px solid var(--border);
@@ -299,7 +354,11 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: opacity 120ms ease-out, transform 120ms ease-out;
+    }
+    .role-chip:nth-child(1), .role-chip:nth-child(2) {
+      grid-column: span 3;
     }
     .role-chip:hover {
       background: var(--bg-hover);
@@ -309,6 +368,17 @@
       border-color: var(--accent-border);
       background: var(--accent-soft);
       color: var(--accent);
+    }
+    .role-chip.done {
+      background: var(--ok-bg) !important;
+      border-color: var(--ok-border) !important;
+      color: var(--ok-text) !important;
+    }
+    .login-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 1px;
     }
     .act-btn {
       width: 100%;
@@ -321,7 +391,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       text-align: left;
       cursor: pointer;
       font-size: 12px;
@@ -360,7 +430,8 @@
       font-variant-numeric: tabular-nums;
       font-size: 10px;
       font-weight: 500;
-      opacity: 0.78;
+      opacity: 0.8;
+      white-space: nowrap;
       flex-shrink: 0;
     }
     .status-note {
@@ -420,7 +491,6 @@
     const ctx = getContext();
     const hasActions = ctx.actions && ctx.actions.length > 0;
 
-    // Auto-collapse to compact pill when page has no fill actions or user minimized
     if (!hasActions || !settings.pillExpanded) {
       const countTxt = hasActions ? "Điền mẫu" : "Sẵn sàng";
       rootWrap.innerHTML = `
@@ -449,22 +519,24 @@
     let actionsHtml = "";
 
     if (isLogin) {
-      actionsHtml = `<div class="role-grid">` +
+      actionsHtml =
+        `<div class="role-grid">` +
         ctx.actions
           .map(function (act) {
             const isDone = statusState.actionId === act.id && statusState.ok && statusState.text !== "Đang điền...";
-            return `<button type="button" class="role-chip ${act.primary ? "primary" : ""}" data-act="${esc(act.id)}" title="${esc(act.sub || "")}">
+            return `<button type="button" class="role-chip ${act.primary ? "primary" : ""} ${isDone ? "done" : ""}" data-act="${esc(act.id)}" title="${esc((act.sub || "") + " · Giữ Shift khi bấm để đăng nhập luôn")}">
               ${esc(isDone ? "✓ " + act.label : act.label)}
             </button>`;
           })
           .join("") +
-        `</div>`;
+        `</div>` +
+        `<div class="login-hint">Bấm để điền · Giữ <strong>Shift</strong> khi bấm để vào luôn</div>`;
     } else {
       actionsHtml = ctx.actions
         .map(function (act, idx) {
           const isThis = statusState.actionId === act.id;
           const isDone = isThis && statusState.ok && statusState.text && statusState.text !== "Đang điền...";
-          const labelTxt = isDone ? "✓ " + statusState.text : (isThis && statusState.text === "Đang điền..." ? "Đang điền..." : act.label);
+          const labelTxt = isDone ? "✓ " + statusState.text : isThis && statusState.text === "Đang điền..." ? "Đang điền..." : act.label;
           return `
             <button type="button" class="act-btn ${act.primary ? "primary" : ""} ${isDone ? "done" : ""}" data-act="${esc(act.id)}" title="${esc(act.sub || "")}">
               <span class="act-label">${esc(labelTxt)}</span>
@@ -500,9 +572,11 @@
     `;
 
     shadow.querySelectorAll("[data-act]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (ev) {
         const id = btn.getAttribute("data-act");
-        if (id) triggerPreset(id);
+        if (id) {
+          triggerPreset(id, { autoSubmit: Boolean(isLogin && ev && ev.shiftKey) });
+        }
       });
     });
 
@@ -536,7 +610,7 @@
       });
       dragHandle.addEventListener("pointermove", function (e) {
         if (!dragOffset) return;
-        const left = Math.max(8, Math.min(window.innerWidth - 264, e.clientX - dragOffset.dx));
+        const left = Math.max(8, Math.min(window.innerWidth - 284, e.clientX - dragOffset.dx));
         const top = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffset.dy));
         host.style.left = left + "px";
         host.style.top = top + "px";
@@ -549,14 +623,13 @@
     }
   }
 
-  // Reliable keyboard shortcuts (works across all 6 Chrome profiles without manifest command limits)
+  // Reliable keyboard shortcuts across all browsers & profiles
   window.addEventListener(
     "keydown",
     function (e) {
       if (!e.altKey) return;
       const code = e.code || "";
 
-      // Alt + Shift + H -> Toggle In-Tab Pill visibility
       if (e.shiftKey && code === "KeyH") {
         e.preventDefault();
         settings.showInTabPill = !settings.showInTabPill;
@@ -566,7 +639,6 @@
         return;
       }
 
-      // Alt + Shift + F -> Smart Auto-Fill current screen (works even when pill is hidden!)
       if (e.shiftKey && code === "KeyF") {
         e.preventDefault();
         const ctx = getContext();
@@ -578,7 +650,6 @@
         return;
       }
 
-      // Alt + 1..4 (or Alt + Shift + 1..4) -> Trigger button #1..#4 of current screen
       const digitMatch = code.match(/^Digit([1-5])$/);
       if (digitMatch) {
         const idx = parseInt(digitMatch[1], 10) - 1;
@@ -594,7 +665,7 @@
 
   // Listen to Popup messages
   try {
-    chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
+    extApi.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       if (!msg || typeof msg !== "object") return false;
 
       if (msg.type === "GET_TAB_CONTEXT") {
@@ -613,7 +684,7 @@
       }
 
       if (msg.type === "TRIGGER_PRESET") {
-        triggerPreset(msg.presetId).then(function (res) {
+        triggerPreset(msg.presetId, msg.extraOpts).then(function (res) {
           sendResponse(res || { ok: false });
         });
         return true;
@@ -631,7 +702,6 @@
     });
   } catch (_) {}
 
-  // Watch SPA route changes & theme class changes cleanly
   function checkRouteChange() {
     const key = window.location.pathname + window.location.search;
     if (key !== lastRouteKey) {
@@ -650,16 +720,16 @@
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-  // Load persisted settings & mount
   try {
-    chrome.storage.local.get(["bh_kit_settings"], function (res) {
+    extApi.storage.local.get(["bh_kit_settings"], function (res) {
       if (res && res.bh_kit_settings) {
         settings = Object.assign({}, settings, res.bh_kit_settings);
       }
+      ensureMainBridge();
       checkRouteChange();
       render();
     });
-    chrome.storage.onChanged.addListener(function (changes, area) {
+    extApi.storage.onChanged.addListener(function (changes, area) {
       if (area === "local" && changes.bh_kit_settings && changes.bh_kit_settings.newValue) {
         settings = Object.assign({}, settings, changes.bh_kit_settings.newValue);
         render();

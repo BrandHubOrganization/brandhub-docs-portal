@@ -1,5 +1,6 @@
 /**
- * FPTU Campaign Content Kit — Canonical Demo Dataset & Screen Context Rules
+ * FPTU Campaign Content Kit — Canonical Demo Dataset & Screen Context Rules (v1.1.0)
+ * 100% Parity with selenium_demo_monitor.py & brandhub_manual_demo_kit.html.
  * Strictly aligned with BrandHub 6 Canonical Roles (Guest, Owner, Manager, Creator, Client, Admin),
  * 4 Social Platforms (Facebook, Instagram, TikTok, Threads), and SePay (VietQR).
  */
@@ -9,9 +10,11 @@
   const DEFAULT_IDS = {
     agency_id: "359a1839-18c7-48e2-8a68-f5f68c3375b6",
     workspace_id: "b47477c4-13ad-44ff-8c49-f73f1837461b",
-    campaign_id: "d7e00000-0000-4000-8000-000000000101",
+    ws_package_id: "d7e00000-0000-4000-8000-000000000201",
+    campaign_id: "d7e00000-0000-4000-8000-000000000301",
     task_id: "c6453698-cf56-38c1-96d2-90ccdd985228",
     post_id: "d7e00000-0000-4000-8000-000000000401",
+    survey_task_id: "2a100fd3-db57-3355-bef4-45dfbb4cf2f3",
     video_task_id: "31a69211-9cec-30f0-b3f0-4e01ac3315a1",
     event_task_id: "85a66c1c-b49b-3788-8bc3-a21336649041",
     workshop_task_id: "c1176d26-249c-3d32-bbad-f720b3a518a4",
@@ -29,6 +32,26 @@
     { role: "Guest", name: "Khách truy cập công khai", email: "", defaultRoute: "/packages/share/goi-tuyen-sinh-dh-fpt-2027" }
   ];
 
+  const CTA_LINE_PLAIN = "Đăng ký tư vấn và nộp hồ sơ trực tuyến tại: https://tuyensinh.fpt.edu.vn";
+  const CTA_LINE_HTML = "<p>Đăng ký tư vấn và nộp hồ sơ trực tuyến tại: https://tuyensinh.fpt.edu.vn</p>";
+
+  const CAPTION_V1_BODY_HTML =
+    "<p><strong>【TỪ SÂN TRƯỜNG THPT ĐẾN PHÒNG LAB CÔNG NGHỆ CAO: MỞ ĐĂNG KÝ XÉT HỌC BỔNG ĐẠI HỌC FPT 2027】</strong></p>" +
+    "<p><em>Sau chuỗi Workshop phổ biến tiện ích học đường sôi nổi tại các trường THPT, hàng trăm bạn học sinh lớp 12 đã trực tiếp đeo kính VR khám phá khuôn viên 5 cơ sở, điều khiển cánh tay Robotics và trò chuyện cùng giảng viên ngành Thiết kế Vi mạch bán dẫn, Trí tuệ nhân tạo (AI).</em></p>" +
+    "<p>Hệ sinh thái học tập thực tiễn đang chờ đón tân sinh viên khóa K23 tại Trường Đại học FPT:</p>" +
+    "<ul>" +
+    "<li><p>Môi trường học tập hiện đại tại Hà Nội, Đà Nẵng, Quy Nhơn, TP.HCM và Cần Thơ với thư viện xanh, ký túc xá tiện nghi, sân Vovinam và hơn 40 CLB sinh viên.</p></li>" +
+    "<li><p>Giáo trình chuẩn quốc tế, chú trọng tiếng Anh và kỹ năng làm việc trong dự án công nghệ thực tế.</p></li>" +
+    "<li><p>Cổng nhận hồ sơ đăng ký xét <strong>Học bổng Nguyễn Văn Đạo</strong> đợt 1 năm 2027 đã chính thức mở.</p></li>" +
+    "</ul>";
+
+  const CAPTION_V2_ADD_HTML =
+    "<p><strong>Quyền lợi học bổng và lộ trình thực tập doanh nghiệp dành cho khóa K23 (2027):</strong></p>" +
+    "<ul>" +
+    "<li><p>Chương trình Học bổng Nguyễn Văn Đạo năm 2027: Trao tặng các mức 50%, 70% và 100% học phí toàn khóa học cho học sinh THPT có thành tích học tập và năng lực nổi trội.</p></li>" +
+    "<li><p>Học kỳ doanh nghiệp (On-the-Job Training - OJT): 100% sinh viên tham gia làm việc thực tế từ học kỳ 6 tại FPT Software, FPT Smart Cloud và mạng lưới doanh nghiệp đối tác trong và ngoài nước.</p></li>" +
+    "</ul>";
+
   const TEXTS = {
     default_password: "Password123",
     pkg_name: "Gói Tuyển sinh Thạc sĩ FPT 2027",
@@ -42,12 +65,43 @@
       { label: "Video ngắn", qty: 4 },
       { label: "Email/Bản tin", qty: 2 }
     ],
+
+    // B2 — Out-of-Scope Task & Campaign Plan (100% khớp selenium_demo_monitor.py & brandhub_manual_demo_kit.html)
+    out_of_scope_title: "[Tuần 3 - Phát sinh] Tổng hợp lịch xe đưa đón học sinh THPT dự Ngày hội FPTU Open Day 2027",
+    out_of_scope_desc:
+      "Bài thông báo chi tiết 08 điểm đón xe buýt miễn phí dành cho học sinh lớp 12 và phụ huynh tham gia trải nghiệm phòng Lab Thiết kế Vi mạch bán dẫn, thư viện xanh và tư vấn Học bổng Nguyễn Văn Đạo năm 2027.",
+    out_of_scope_criteria:
+      "Ghi rõ khung giờ đón tại từng trường THPT, đầu mối sinh viên tình nguyện phụ trách mỗi tuyến xe và đính kèm đường dẫn đăng ký https://tuyensinh.fpt.edu.vn.",
+    oos_name: "[Tuần 3 - Phát sinh] Tổng hợp lịch xe đưa đón học sinh THPT dự Ngày hội FPTU Open Day 2027",
+    oos_desc:
+      "Bài thông báo chi tiết 08 điểm đón xe buýt miễn phí dành cho học sinh lớp 12 và phụ huynh tham gia trải nghiệm phòng Lab Thiết kế Vi mạch bán dẫn, thư viện xanh và tư vấn Học bổng Nguyễn Văn Đạo năm 2027.",
+
+    // B3 — Subtask Description & Acceptance Criteria (2 ProseMirror editors)
+    subtask_desc:
+      "Biên soạn nội dung bài đăng tổng hợp điểm nhấn chuỗi Workshop phổ biến tiện ích học đường ĐH FPT tại các trường THPT và thông báo mở cổng xét Học bổng Nguyễn Văn Đạo năm 2027 cho khóa K23.",
+    subtask_criteria:
+      "Nêu rõ trải nghiệm kính VR và Robotics tại buổi Workshop, 3 mức học bổng 50%, 70%, 100% học phí, lộ trình thực tập doanh nghiệp OJT từ học kỳ 6 và đường dẫn https://tuyensinh.fpt.edu.vn.",
+    subtask_note:
+      "Nêu rõ trải nghiệm kính VR và Robotics tại buổi Workshop, 3 mức học bổng 50%, 70%, 100% học phí, lộ trình thực tập doanh nghiệp OJT từ học kỳ 6 và đường dẫn https://tuyensinh.fpt.edu.vn.",
+
+    // B4 — POST.BRIEF Section & AI Caption
+    brief_notes:
+      "1. Phản ánh không khí hào hứng của học sinh lớp 12 tại chuỗi Workshop trải nghiệm tiện ích học đường Đại học FPT.\n" +
+      "2. Cung cấp chính xác 3 mức Học bổng Nguyễn Văn Đạo năm 2027: 50%, 70% và 100% học phí toàn khóa.\n" +
+      "3. Nhấn mạnh kỳ thực tập doanh nghiệp (On-the-Job Training - OJT) từ học kỳ 6 tại FPT Software và FPT Smart Cloud.\n" +
+      "4. Hướng dẫn nộp hồ sơ xét tuyển đợt 1 trực tuyến tại https://tuyensinh.fpt.edu.vn.",
+    brief_source_url: "https://tuyensinh.fpt.edu.vn",
+
     ai_platform: "Facebook",
     ai_goal: "Thông báo",
     ai_tone: "Chuyên nghiệp",
     ai_length: "Vừa",
-    ai_topic: "Tổng hợp điểm nhấn chuỗi Workshop trải nghiệm tiện ích học đường Đại học FPT dành cho học sinh THPT (đeo kính VR tham quan phòng Lab bán dẫn, điều khiển Robotics, tìm hiểu thư viện xanh, sân Vovinam và 40 CLB) kết hợp thông báo mở đăng ký xét Học bổng Nguyễn Văn Đạo năm 2027 tại 5 cơ sở Hà Nội, Đà Nẵng, Quy Nhơn, TP.HCM, Cần Thơ.",
-    violation_sample: "Bài đăng kích động kỳ thị, thù ghét vùng miền, kêu gọi đánh đập đối thủ và dẫn dụ học sinh tham gia hội nhóm lừa đảo đa cấp trái phép, cá độ trực tuyến.",
+    ai_topic:
+      "Tổng hợp điểm nhấn chuỗi Workshop trải nghiệm tiện ích học đường Đại học FPT dành cho học sinh THPT (đeo kính VR tham quan phòng Lab bán dẫn, điều khiển Robotics, tìm hiểu thư viện xanh, sân Vovinam và 40 CLB) kết hợp thông báo mở đăng ký xét Học bổng Nguyễn Văn Đạo năm 2027 tại 5 cơ sở Hà Nội, Đà Nẵng, Quy Nhơn, TP.HCM, Cần Thơ.",
+
+    // B5 — PhoBERT Violation & Clean Caption v1 + 6 Hashtags
+    violation_sample:
+      "Bài đăng kích động kỳ thị, thù ghét vùng miền, kêu gọi đánh đập đối thủ và dẫn dụ học sinh tham gia hội nhóm lừa đảo đa cấp trái phép, cá độ trực tuyến.",
     caption_v1_clean:
       "【TỪ SÂN TRƯỜNG THPT ĐẾN PHÒNG LAB CÔNG NGHỆ CAO: MỞ ĐĂNG KÝ XÉT HỌC BỔNG ĐẠI HỌC FPT 2027】\n\n" +
       "Sau chuỗi Workshop phổ biến tiện ích học đường sôi nổi tại các trường THPT, hàng trăm bạn học sinh lớp 12 đã trực tiếp đeo kính VR khám phá khuôn viên 5 cơ sở, điều khiển cánh tay Robotics và trò chuyện cùng giảng viên ngành Thiết kế Vi mạch bán dẫn, Trí tuệ nhân tạo (AI).\n\n" +
@@ -55,17 +109,8 @@
       "- Môi trường học tập hiện đại tại Hà Nội, Đà Nẵng, Quy Nhơn, TP.HCM và Cần Thơ với thư viện xanh, ký túc xá tiện nghi, sân Vovinam và hơn 40 CLB sinh viên.\n" +
       "- Giáo trình chuẩn quốc tế, chú trọng tiếng Anh và kỹ năng làm việc trong dự án công nghệ thực tế.\n" +
       "- Cổng nhận hồ sơ đăng ký xét Học bổng Nguyễn Văn Đạo đợt 1 năm 2027 đã chính thức mở.\n\n" +
-      "Đăng ký tư vấn và nộp hồ sơ trực tuyến tại: https://tuyensinh.fpt.edu.vn",
-    caption_v1_html:
-      "<p><strong>【TỪ SÂN TRƯỜNG THPT ĐẾN PHÒNG LAB CÔNG NGHỆ CAO: MỞ ĐĂNG KÝ XÉT HỌC BỔNG ĐẠI HỌC FPT 2027】</strong></p>" +
-      "<p><em>Sau chuỗi Workshop phổ biến tiện ích học đường sôi nổi tại các trường THPT, hàng trăm bạn học sinh lớp 12 đã trực tiếp đeo kính VR khám phá khuôn viên 5 cơ sở, điều khiển cánh tay Robotics và trò chuyện cùng giảng viên ngành Thiết kế Vi mạch bán dẫn, Trí tuệ nhân tạo (AI).</em></p>" +
-      "<p>Hệ sinh thái học tập thực tiễn đang chờ đón tân sinh viên khóa K23 tại Trường Đại học FPT:</p>" +
-      "<ul>" +
-      "<li><p>Môi trường học tập hiện đại tại Hà Nội, Đà Nẵng, Quy Nhơn, TP.HCM và Cần Thơ với thư viện xanh, ký túc xá tiện nghi, sân Vovinam và hơn 40 CLB sinh viên.</p></li>" +
-      "<li><p>Giáo trình chuẩn quốc tế, chú trọng tiếng Anh và kỹ năng làm việc trong dự án công nghệ thực tế.</p></li>" +
-      "<li><p>Cổng nhận hồ sơ đăng ký xét <strong>Học bổng Nguyễn Văn Đạo</strong> đợt 1 năm 2027 đã chính thức mở.</p></li>" +
-      "</ul>" +
-      "<p>Đăng ký tư vấn và nộp hồ sơ trực tuyến tại: https://tuyensinh.fpt.edu.vn</p>",
+      CTA_LINE_PLAIN,
+    caption_v1_html: CAPTION_V1_BODY_HTML + CTA_LINE_HTML,
     hashtags: [
       "DaiHocFPT",
       "TuyenSinhFPTU2027",
@@ -74,18 +119,32 @@
       "ViMachBanDan",
       "FPTUniversity"
     ],
+    hashtags_joined: "#DaiHocFPT #TuyenSinhFPTU2027 #WorkshopTHPT2027 #HocBongNguyenVanDao #ViMachBanDan #FPTUniversity",
+
+    // B7 — Client Return Note
     client_reject_note:
       "Nội dung bản thảo v1 đã truyền tải rất tốt không khí thực tế của chuỗi Workshop tại các trường THPT. Tuy nhiên, Ban Tuyển sinh đề nghị bổ sung rõ 3 mức Học bổng Nguyễn Văn Đạo năm 2027 cụ thể (50%, 70% và 100% học phí toàn khóa) cùng thông tin học kỳ thực tập doanh nghiệp (On-the-Job Training - OJT) từ học kỳ 6 tại FPT Software và FPT Smart Cloud để phụ huynh và học sinh lớp 12 nắm đầy đủ quyền lợi trước khi duyệt xuất bản.",
+
+    // B8 — Caption v2 Addition & Full v2 (CTA link stays cleanly at the bottom, matching brandhub_manual_demo_kit.html 100%)
     caption_v2_addition:
       "Quyền lợi học bổng và lộ trình thực tập doanh nghiệp dành cho khóa K23 (2027):\n" +
       "- Chương trình Học bổng Nguyễn Văn Đạo năm 2027: Trao tặng các mức 50%, 70% và 100% học phí toàn khóa học cho học sinh THPT có thành tích học tập và năng lực nổi trội.\n" +
       "- Học kỳ doanh nghiệp (On-the-Job Training - OJT): 100% sinh viên tham gia làm việc thực tế từ học kỳ 6 tại FPT Software, FPT Smart Cloud và mạng lưới doanh nghiệp đối tác trong và ngoài nước.",
-    caption_v2_addition_html:
-      "<p><strong>Quyền lợi học bổng và lộ trình thực tập doanh nghiệp dành cho khóa K23 (2027):</strong></p>" +
-      "<ul>" +
-      "<li><p>Chương trình Học bổng Nguyễn Văn Đạo năm 2027: Trao tặng các mức 50%, 70% và 100% học phí toàn khóa học cho học sinh THPT có thành tích học tập và năng lực nổi trội.</p></li>" +
-      "<li><p>Học kỳ doanh nghiệp (On-the-Job Training - OJT): 100% sinh viên tham gia làm việc thực tế từ học kỳ 6 tại FPT Software, FPT Smart Cloud và mạng lưới doanh nghiệp đối tác trong và ngoài nước.</p></li>" +
-      "</ul>",
+    caption_v2_addition_html: CAPTION_V2_ADD_HTML,
+    caption_v2_full:
+      "【TỪ SÂN TRƯỜNG THPT ĐẾN PHÒNG LAB CÔNG NGHỆ CAO: MỞ ĐĂNG KÝ XÉT HỌC BỔNG ĐẠI HỌC FPT 2027】\n\n" +
+      "Sau chuỗi Workshop phổ biến tiện ích học đường sôi nổi tại các trường THPT, hàng trăm bạn học sinh lớp 12 đã trực tiếp đeo kính VR khám phá khuôn viên 5 cơ sở, điều khiển cánh tay Robotics và trò chuyện cùng giảng viên ngành Thiết kế Vi mạch bán dẫn, Trí tuệ nhân tạo (AI).\n\n" +
+      "Hệ sinh thái học tập thực tiễn đang chờ đón tân sinh viên khóa K23 tại Trường Đại học FPT:\n" +
+      "- Môi trường học tập hiện đại tại Hà Nội, Đà Nẵng, Quy Nhơn, TP.HCM và Cần Thơ với thư viện xanh, ký túc xá tiện nghi, sân Vovinam và hơn 40 CLB sinh viên.\n" +
+      "- Giáo trình chuẩn quốc tế, chú trọng tiếng Anh và kỹ năng làm việc trong dự án công nghệ thực tế.\n" +
+      "- Cổng nhận hồ sơ đăng ký xét Học bổng Nguyễn Văn Đạo đợt 1 năm 2027 đã chính thức mở.\n\n" +
+      "Quyền lợi học bổng và lộ trình thực tập doanh nghiệp dành cho khóa K23 (2027):\n" +
+      "- Chương trình Học bổng Nguyễn Văn Đạo năm 2027: Trao tặng các mức 50%, 70% và 100% học phí toàn khóa học cho học sinh THPT có thành tích học tập và năng lực nổi trội.\n" +
+      "- Học kỳ doanh nghiệp (On-the-Job Training - OJT): 100% sinh viên tham gia làm việc thực tế từ học kỳ 6 tại FPT Software, FPT Smart Cloud và mạng lưới doanh nghiệp đối tác trong và ngoài nước.\n\n" +
+      CTA_LINE_PLAIN,
+    caption_v2_full_html: CAPTION_V1_BODY_HTML + CAPTION_V2_ADD_HTML + CTA_LINE_HTML,
+    cta_line_plain: CTA_LINE_PLAIN,
+
     threads_v1_short:
       "【MỞ XÉT HỌC BỔNG ĐẠI HỌC FPT 2027】\n" +
       "Hàng trăm học sinh lớp 12 vừa trải nghiệm VR phòng Lab Bán dẫn, Robotics & tiện ích 5 cơ sở ĐH FPT.\n" +
@@ -98,16 +157,15 @@
     credit_topup_qty: "10",
 
     // Ad-hoc Creation Packs (khi Hội đồng yêu cầu tạo mới tại chỗ)
-    oos_name: "[Tuần 3 - Phát sinh] Thiết kế Standee & Cổng chào khu trải nghiệm Lab Bán dẫn",
-    oos_desc: "Bổ sung bộ ấn phẩm Standee hướng dẫn lộ trình tham quan phòng Lab Vi mạch bán dẫn và bàn tư vấn Học bổng Nguyễn Văn Đạo năm 2027.",
     campaign_name: "Chiến dịch Tuyển sinh Đợt 2 ĐH FPT 2027: Trải nghiệm Lab Bán dẫn & Ngày hội Open Day",
-    campaign_strategy: "Triển khai truyền thông đa kênh 4 tuần trên Facebook, Instagram, TikTok và Threads tập trung vào 3 trụ cột: (1) Trải nghiệm thực tế phòng Lab Vi mạch bán dẫn & AI tại 5 cơ sở; (2) Chính sách Học bổng Nguyễn Văn Đạo 50%-70%-100%; (3) Kỳ thực tập doanh nghiệp OJT từ học kỳ 6 tại FPT Software.",
+    campaign_strategy:
+      "Triển khai truyền thông đa kênh 4 tuần trên Facebook, Instagram, TikTok và Threads tập trung vào 3 trụ cột: (1) Trải nghiệm thực tế phòng Lab Vi mạch bán dẫn & AI tại 5 cơ sở; (2) Chính sách Học bổng Nguyễn Văn Đạo 50%-70%-100%; (3) Kỳ thực tập doanh nghiệp OJT từ học kỳ 6 tại FPT Software.",
     quick_task_name: "[Tuần 3 - Phát sinh] Tổng hợp lịch xe đưa đón học sinh THPT dự Ngày hội FPTU Open Day 2027",
-    quick_task_desc: "Thông báo chi tiết 08 điểm đón xe buýt miễn phí dành cho học sinh lớp 12 và phụ huynh tham quan phòng Lab Thiết kế Vi mạch bán dẫn, thư viện xanh và tư vấn Học bổng Nguyễn Văn Đạo năm 2027.",
-    subtask_note: "Đảm bảo ghi đủ khung giờ đón tại 08 điểm trường THPT, thông tin đầu mối tình nguyện viên phụ trách và đường dẫn đăng ký https://tuyensinh.fpt.edu.vn.",
-    brief_note: "Bám sát thông điệp trải nghiệm thực tế hệ sinh thái đào tạo AI & Vi mạch bán dẫn tại 5 cơ sở ĐH FPT, nhấn mạnh mốc nhận hồ sơ Học bổng Nguyễn Văn Đạo đợt 1 năm 2027.",
+    quick_task_desc:
+      "Bài thông báo chi tiết 08 điểm đón xe buýt miễn phí dành cho học sinh lớp 12 và phụ huynh tham gia trải nghiệm phòng Lab Thiết kế Vi mạch bán dẫn, thư viện xanh và tư vấn Học bổng Nguyễn Văn Đạo năm 2027.",
     survey_title: "Khảo sát nhu cầu tham quan Lab Vi mạch Bán dẫn & Tư vấn Học bổng ĐH FPT 2027",
-    survey_intro: "Phiếu đăng ký và khảo sát nguyện vọng dành cho học sinh lớp 12 tham dự chuỗi trải nghiệm thực tế công nghệ Bán dẫn, AI và xét Học bổng Nguyễn Văn Đạo năm 2027 tại Trường Đại học FPT.",
+    survey_intro:
+      "Phiếu đăng ký và khảo sát nguyện vọng dành cho học sinh lớp 12 tham dự chuỗi trải nghiệm thực tế công nghệ Bán dẫn, AI và xét Học bổng Nguyễn Văn Đạo năm 2027 tại Trường Đại học FPT.",
     survey_q1: "Bạn quan tâm nhất đến nhóm ngành đào tạo nào tại Trường Đại học FPT năm 2027?",
     survey_q2: "Bạn muốn đặt câu hỏi nào cho giảng viên và sinh viên khóa trên về kỳ thực tập doanh nghiệp OJT học kỳ 6?",
     partner_name: "Chuyên trang Giáo dục - Báo Tuổi Trẻ Online",
@@ -116,7 +174,8 @@
     partner_email: "giaoduc.hop-tac@tuoitre.com.vn",
     partner_phone: "0903812689",
     partner_website: "https://tuoitre.vn/giao-duc.htm",
-    partner_notes: "Phụ trách đăng tải tuyến bài chuyên sâu về chương trình Học bổng Nguyễn Văn Đạo và mô hình thực tập doanh nghiệp OJT mùa tuyển sinh 2027 (SLA duyệt bài 24h)."
+    partner_notes:
+      "Phụ trách đăng tải tuyến bài chuyên sâu về chương trình Học bổng Nguyễn Văn Đạo và mô hình thực tập doanh nghiệp OJT mùa tuyển sinh 2027 (SLA duyệt bài 24h)."
   };
 
   /**
@@ -138,52 +197,50 @@
     {
       id: "AD_HOC_OUT_OF_SCOPE",
       role: "Manager",
-      title: "Việc phát sinh / Chiến dịch Đợt 2",
-      desc: "Điền modal Công việc phát sinh ngoài gói hoặc form Kế hoạch Chiến dịch.",
+      title: "Việc phát sinh ngoài gói (Bước 2)",
+      desc: "Tự chuyển Bước 2, xác nhận & điền tên + 2 ô Mô tả/Tiêu chí việc phát sinh.",
       route: "/workspaces/{workspace_id}/campaigns",
       copyFields: [
-        { label: "Tên việc phát sinh", valueKey: "oos_name" },
-        { label: "Tên chiến dịch Đợt 2", valueKey: "campaign_name" },
-        { label: "Chiến lược tổng thể", valueKey: "campaign_strategy" }
+        { label: "Tên việc phát sinh", valueKey: "out_of_scope_title" },
+        { label: "Mô tả", valueKey: "out_of_scope_desc" },
+        { label: "Tiêu chí", valueKey: "out_of_scope_criteria" }
       ]
     },
     {
       id: "AD_HOC_QUICK_TASK",
       role: "Manager",
-      title: "Tạo nhanh Công việc (Bài đăng Ảnh)",
-      desc: "Điền tiêu đề, mô tả lịch xe Open Day, hạn chót & chọn 3 kênh ảnh.",
+      title: "Tạo nhanh Công việc & Subtask",
+      desc: "Điền form Tạo nhanh công việc (Bài đăng Ảnh, 3 kênh) tại bảng Công việc.",
       route: "/workspaces/{workspace_id}/tasks",
       copyFields: [
-        { label: "Tiêu đề công việc", valueKey: "quick_task_name" },
-        { label: "Mô tả công việc", valueKey: "quick_task_desc" },
-        { label: "Ghi chú Subtask", valueKey: "subtask_note" }
+        { label: "Tiêu đề việc", valueKey: "quick_task_name" },
+        { label: "Mô tả Subtask", valueKey: "subtask_desc" },
+        { label: "Tiêu chí Subtask", valueKey: "subtask_criteria" }
       ]
     },
     {
       id: "AD_HOC_SURVEY",
       role: "Creator",
       title: "Biểu mẫu Khảo sát học sinh THPT",
-      desc: "Điền tên biểu mẫu Khảo sát Lab Bán dẫn, lời mở đầu & câu hỏi mẫu.",
-      route: "/workspaces/{workspace_id}/tasks",
+      desc: "Điền tên biểu mẫu Khảo sát Lab Bán dẫn, lời mở đầu & 2 câu hỏi mẫu.",
+      route: "/workspaces/{workspace_id}/tasks/{survey_task_id}/survey",
       copyFields: [
         { label: "Tên biểu mẫu", valueKey: "survey_title" },
         { label: "Lời giới thiệu", valueKey: "survey_intro" },
-        { label: "Câu hỏi 1", valueKey: "survey_q1" },
-        { label: "Câu hỏi 2", valueKey: "survey_q2" }
+        { label: "Câu hỏi 1", valueKey: "survey_q1" }
       ]
     },
     {
       id: "AD_HOC_PARTNER",
       role: "Owner",
-      title: "Đối tác Báo chí (Báo Tuổi Trẻ Online)",
+      title: "Đối tác Báo chí (Tuổi Trẻ Online)",
       desc: "Tự mở form Thêm đối tác, chọn Báo điện tử & điền đủ 6 trường liên hệ.",
       route: "/agency/{agency_id}/collaborators",
       copyFields: [
         { label: "Tên đối tác", valueKey: "partner_name" },
         { label: "Người liên hệ", valueKey: "partner_contact" },
         { label: "Email", valueKey: "partner_email" },
-        { label: "Điện thoại", valueKey: "partner_phone" },
-        { label: "Ghi chú", valueKey: "partner_notes" }
+        { label: "Điện thoại", valueKey: "partner_phone" }
       ]
     }
   ];
@@ -222,7 +279,7 @@
   }
 
   /**
-   * Nhận diện ngữ cảnh màn hình từ pathname + search để hiển thị ĐÚNG các nút cần thiết nhất (Zero-Clutter).
+   * Nhận diện ngữ cảnh màn hình từ pathname + search để hiển thị ĐÚNG các nút cần thiết nhất (Zero-Clutter, Zero-Truncate).
    */
   function matchScreenContext(pathname, search) {
     const p = String(pathname || "");
@@ -246,10 +303,14 @@
     if (/\/agency\/[^/]+\/media-packages/.test(p)) {
       return {
         stepBadge: "B1",
-        screenTitle: "Danh mục Gói truyền thông",
+        screenTitle: "Gói truyền thông",
         roleHint: "Owner",
         actions: [
           { id: "B1_CREATE_PACKAGE", label: "Điền Gói Thạc sĩ FPT (85M)", sub: "Tên, 85M, 4 tuần, mô tả & 5 hạng mục", primary: true }
+        ],
+        copyChips: [
+          { label: "Tên gói", valueKey: "pkg_name" },
+          { label: "Mô tả gói", valueKey: "pkg_desc" }
         ]
       };
     }
@@ -257,10 +318,15 @@
     if (/\/workspaces\/[^/]+\/campaigns/.test(p)) {
       return {
         stepBadge: "B2",
-        screenTitle: "Kế hoạch Chiến dịch 4 tuần",
+        screenTitle: "Chiến dịch 4 tuần",
         roleHint: "Manager",
         actions: [
-          { id: "AD_HOC_OUT_OF_SCOPE", label: "Điền việc phát sinh / Chiến dịch", sub: "Tự nhận diện modal hoặc form kế hoạch", primary: true }
+          { id: "AD_HOC_OUT_OF_SCOPE", label: "Điền việc phát sinh ngoài gói", sub: "Bước 2 -> xác nhận -> điền 3 trường", primary: true }
+        ],
+        copyChips: [
+          { label: "Tên phát sinh", valueKey: "out_of_scope_title" },
+          { label: "Mô tả", valueKey: "out_of_scope_desc" },
+          { label: "Tiêu chí", valueKey: "out_of_scope_criteria" }
         ]
       };
     }
@@ -268,7 +334,7 @@
     if (/\/workspaces\/[^/]+\/tasks\/[^/]+\/survey/.test(p)) {
       return {
         stepBadge: "Q&A",
-        screenTitle: "Trình thiết kế Khảo sát",
+        screenTitle: "Thiết kế Khảo sát",
         roleHint: "Creator",
         actions: [
           { id: "AD_HOC_SURVEY", label: "Điền Khảo sát Lab Bán dẫn", sub: "Tiêu đề, lời giới thiệu & câu hỏi", primary: true }
@@ -279,25 +345,47 @@
     if (/\/workspaces\/[^/]+\/tasks/.test(p) && !/\/(event|workshop|press|kol|newsletter|video)/.test(p)) {
       return {
         stepBadge: "B3",
-        screenTitle: "Bảng Công việc & Subtask",
+        screenTitle: "Công việc & Subtask",
         roleHint: "Manager · Creator",
         actions: [
-          { id: "AD_HOC_QUICK_TASK", label: "Điền Tạo nhanh Công việc", sub: "Bài đăng Ảnh, 3 kênh, lịch xe Open Day", primary: true },
-          { id: "B4_SUBTASK_NOTE", label: "Điền ghi chú Subtask", sub: "Tiêu chí nghiệm thu Subtask" }
+          { id: "B4_SUBTASK_NOTE", label: "Điền Mô tả & Tiêu chí Subtask", sub: "Tự mở Subtask Viết content & điền 2 ô", primary: true },
+          { id: "AD_HOC_QUICK_TASK", label: "Điền Tạo nhanh Công việc", sub: "Bài đăng Ảnh, 3 kênh, lịch xe Open Day" }
+        ],
+        copyChips: [
+          { label: "Mô tả Subtask", valueKey: "subtask_desc" },
+          { label: "Tiêu chí Subtask", valueKey: "subtask_criteria" }
         ]
       };
     }
 
     if (/\/workspaces\/[^/]+\/editor/.test(p)) {
+      const isBriefStep = q.includes("step=brief");
+      const editorActions = [
+        { id: "B4_AI_CAPTION_FORM", label: "1. Điền AI Caption", sub: "4 tùy chọn + Chủ đề Workshop", primary: !isBriefStep },
+        { id: "B5_VIOLATION_TEXT", label: "2. Câu vi phạm (B5)", sub: "Kích hoạt cảnh báo an toàn FR 3.6.33" },
+        { id: "B5_CLEAN_V1_FULL", label: "3. Bản sạch v1 + 6 Hashtags", sub: "Định dạng chuẩn + gắn đủ 6 thẻ" },
+        { id: "B8_APPEND_V2", label: "4. Bổ sung Học bổng v2", sub: "Chèn đoạn 50%–70%–100% & OJT trước CTA" }
+      ];
+      if (isBriefStep) {
+        editorActions.unshift({
+          id: "B6_BRIEF_SECTION",
+          label: "0. Điền Brief & Nguồn",
+          sub: "4 ý chính POST.BRIEF + link tuyển sinh",
+          primary: true
+        });
+      }
       return {
         stepBadge: "B4–B8",
-        screenTitle: "Trình soạn thảo hợp nhất",
+        screenTitle: "Trình soạn thảo",
         roleHint: "Creator",
-        actions: [
-          { id: "B4_AI_CAPTION_FORM", label: "1. Điền AI Caption", sub: "4 tùy chọn + Chủ đề Workshop", primary: true },
-          { id: "B5_VIOLATION_TEXT", label: "2. Câu vi phạm (B5)", sub: "Kích hoạt cảnh báo an toàn FR 3.6.33" },
-          { id: "B5_CLEAN_V1_FULL", label: "3. Bản sạch v1 + 6 Hashtags", sub: "Định dạng chuẩn + gắn đủ 6 thẻ" },
-          { id: "B8_APPEND_V2", label: "4. Bổ sung Học bổng v2", sub: "Nối đoạn 50%–70%–100% & OJT" }
+        actions: editorActions,
+        copyChips: [
+          { label: "Chủ đề AI", valueKey: "ai_topic" },
+          { label: "Câu vi phạm", valueKey: "violation_sample" },
+          { label: "Caption v1", valueKey: "caption_v1_clean" },
+          { label: "6 Hashtags", valueKey: "hashtags_joined" },
+          { label: "Đoạn thêm v2", valueKey: "caption_v2_addition" },
+          { label: "Trọn bộ v2", valueKey: "caption_v2_full" }
         ]
       };
     }
@@ -308,7 +396,10 @@
         screenTitle: "Phê duyệt 2 tầng",
         roleHint: "Manager · Client",
         actions: [
-          { id: "B7_CLIENT_RETURN", label: "Điền góp ý Trả lại (v1)", sub: "Yêu cầu bổ sung Học bổng 2027 & OJT", primary: true }
+          { id: "B7_CLIENT_RETURN", label: "Client: Điền góp ý Trả lại (B7)", sub: "Yêu cầu bổ sung Học bổng 2027 & OJT", primary: true }
+        ],
+        copyChips: [
+          { label: "Góp ý Trả lại (B7)", valueKey: "client_reject_note" }
         ]
       };
     }
@@ -316,7 +407,7 @@
     if (/\/agency\/[^/]+\/credit/.test(p)) {
       return {
         stepBadge: "B11",
-        screenTitle: "Ví Tín dụng AI (SePay VietQR)",
+        screenTitle: "Ví Tín dụng AI",
         roleHint: "Owner",
         actions: [
           { id: "B11_CREDIT_TOPUP_10", label: "Điền Nạp 10 Credits (2.000đ)", sub: "Mở Tùy chọn -> điền 10 để sinh VietQR", primary: true }
@@ -327,7 +418,7 @@
     if (/\/agency\/[^/]+\/collaborators/.test(p)) {
       return {
         stepBadge: "Q&A",
-        screenTitle: "Danh bạ Đối tác Báo chí & KOL",
+        screenTitle: "Đối tác Báo chí & KOL",
         roleHint: "Owner",
         actions: [
           { id: "AD_HOC_PARTNER", label: "Điền Báo Tuổi Trẻ Online", sub: "Báo điện tử + 6 thông tin liên hệ", primary: true }

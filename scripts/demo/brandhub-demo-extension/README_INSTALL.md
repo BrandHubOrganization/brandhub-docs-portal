@@ -1,38 +1,60 @@
-# FPTU Campaign Content Kit — Chrome Extension (Manifest V3)
+# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.1.0)
 
-Extension hỗ trợ **điền dữ liệu mẫu 1 chạm ngay trong tab trình duyệt** (không dùng Selenium / không có cảnh báo kiểm thử tự động) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**.
-
----
-
-## 1. Cách cài đặt 1 phút vào Chrome gốc (Lưu vĩnh viễn theo Profile)
-
-1. Chạy `open_clean_chrome_roles_local.bat` (khi test Local) hoặc `open_clean_chrome_roles.bat` (khi chạy Production `https://brandhub.id.vn`) để mở 6 cửa sổ Chrome sạch (`Owner`, `Manager`, `Creator`, `Client`, `Admin`, `Guest`).
-2. Trên cửa sổ cần điền dữ liệu nhanh (**quan trọng nhất là 4 cửa sổ: `Owner`, `Manager`, `Creator`, `Client`**):
-   - Mở địa chỉ `chrome://extensions`
-   - Bật công tắc **`Developer mode`** (*Chế độ dành cho nhà phát triển*) ở góc phải trên.
-   - Nhấn **`Load unpacked`** (*Tải tiện ích đã giải nén*) và chọn thư mục `brandhub-demo-extension` này.
-   - *(Tùy chọn)* Nhấn biểu tượng mảnh ghép trên thanh công cụ Chrome → bấm **Pin (Ghim)** `FPTU Campaign Content Kit`.
-
-> **Lưu ý**: Chỉ cần nạp **1 lần duy nhất**. Lần sau mở lại file `.bat`, Chrome tự động giữ nguyên Extension trong từng Profile mà không cần cài lại.
+Extension hỗ trợ **điền dữ liệu mẫu 1 chạm ngay trong tab trình duyệt** (không dùng Selenium / không có cảnh báo kiểm thử tự động) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**, đồng bộ 100% nội dung với `selenium_demo_monitor.py` và `brandhub_manual_demo_kit.html`.
 
 ---
 
-## 2. Cách dùng đơn giản nhất trên sân khấu
+## 1. Tương thích đa trình duyệt (Multi-Browser)
 
-### Cách A — Bấm nút nổi ngay góc dưới phải trong tab (Nhanh & trực quan nhất)
-- Mỗi khi bạn mở trang có biểu mẫu (`/login`, `/media-packages`, `/editor`, `/task-approvals`, `/credit`, `/campaigns`, `/tasks`, `/survey`, `/collaborators`), góc dưới phải tự hiện đúng **1–4 nút điền của màn hình đó**:
-  - **`/login`**: Bấm `Owner` / `Manager` / `Creator` / `Client` / `Admin` → tự điền Email + Mật khẩu.
-  - **`B1 (/media-packages)`**: Bấm **`Điền Gói Thạc sĩ FPT (85M)`** → tự mở form, điền tên gói, `85.000.000`, `4` tuần, mô tả và tick đủ 5 hạng mục. Bạn chỉ việc bấm **`Lưu gói`**.
+Extension dùng chuẩn **WebExtensions Manifest V3** kèm cơ chế tự nạp cầu nối (`web_accessible_resources`), chạy mượt ngay cả trên các tab đã mở sẵn:
+
+| Trình duyệt | Địa chỉ mở trang Tiện ích | Cách nạp thư mục `brandhub-demo-extension` |
+| :--- | :--- | :--- |
+| **Google Chrome** | `chrome://extensions` | Bật **Developer mode** → **Load unpacked** |
+| **Microsoft Edge** | `edge://extensions` | Bật **Developer mode** (cột trái) → **Load unpacked** |
+| **Brave Browser** | `brave://extensions` | Bật **Developer mode** → **Load unpacked** |
+| **Cốc Cốc / Opera / Vivaldi** | `coccoc://extensions` / `opera://extensions` | Bật **Developer mode** → **Load unpacked** |
+| **Mozilla Firefox (128+)** | `about:debugging#/runtime/this-firefox` | Bấm **Load Temporary Add-on...** → chọn file `manifest.json` |
+
+> **Mẹo chia 6 vai trò trên nhiều trình duyệt hoặc nhiều Profile**:
+> - Bạn có thể dùng `open_clean_chrome_roles.bat` (6 cửa sổ Chrome tách Profile sẵn) **HOẶC** chia mỗi vai trò 1 trình duyệt khác nhau (ví dụ: Chrome = `Owner`, Edge = `Manager`, Brave = `Creator`, Firefox = `Client`) để chuyển cửa sổ bằng `Alt + Tab` cực kỳ trực quan!
+> - Chỉ cần cài trên 4 vai trò có thao tác nhập liệu: **`Owner`, `Manager`, `Creator`, `Client`** (còn `Admin` và `Guest` chỉ xem & bấm duyệt).
+
+---
+
+## 2. Cách dùng nhanh nhất trên sân khấu
+
+### Cách A — Bấm nút nổi ngay góc dưới phải trong tab (Trực quan nhất)
+- Mỗi khi mở màn hình có biểu mẫu, góc dưới phải tự hiện đúng **1–4 nút của màn hình đó**:
+  - **`/login`**: Bấm `Owner` / `Manager` / `Creator` / `Client` / `Admin` để tự điền Email + Mật khẩu (**giữ `Shift` khi bấm** nếu muốn tự động bấm nút *Đăng nhập* luôn).
+  - **`B1 (/media-packages)`**: Bấm **`Điền Gói Thạc sĩ FPT (85M)`** → tự mở form, điền tên gói, `85.000.000`, `4` tuần, mô tả và tick đủ 5 hạng mục.
+  - **`B2 (/campaigns)`**: Bấm **`Điền việc phát sinh ngoài gói`** → tự chuyển sang Bước 2, bấm xác nhận và điền đủ Tên + Mô tả + Tiêu chí nghiệm thu.
+  - **`B3 (/tasks)`**: Bấm **`Điền Mô tả & Tiêu chí Subtask`** (tự mở Subtask *Viết content* và điền đủ 2 ô RichText) hoặc **`Điền Tạo nhanh Công việc`**.
   - **`B4–B8 (/editor)`**:
+    - *(Nếu đang ở Bước 1 Brief)* **`0. Điền Brief & Nguồn`**: Điền 4 ý chính `POST.BRIEF` + link tuyển sinh.
     - **`1. Điền AI Caption`**: Tự mở tab `Trợ lý caption` → chọn 4 mục (`Facebook · Thông báo · Chuyên nghiệp · Vừa`) + điền Chủ đề.
     - **`2. Câu vi phạm (B5)`**: Chèn câu kiểm thử để hiện cảnh báo đỏ PhoBERT `FR 3.6.33`.
-    - **`3. Bản sạch v1 + 6 Hashtags`**: Điền bài `v1` đã định dạng đậm/nghiêng/danh sách + gắn đủ 6 thẻ Hashtags.
-    - **`4. Bổ sung Học bổng v2`**: Nối thêm đoạn Học bổng `50%–70%–100%` & `OJT` xuống cuối bản `v1` (chống nối trùng nếu lỡ bấm 2 lần).
-  - **`B7 (/task-approvals)`**: Bấm **`Điền góp ý Trả lại (v1)`** → tự mở hộp thoại trả lại phần Nội dung và điền góp ý của Ban Tuyển sinh ĐH FPT. *(Lưu ý luồng duyệt 2 tầng: sau khi Client bấm xác nhận Trả lại, sang cửa sổ Manager bấm **Mở lại** để mở khóa cho Creator sửa bản `v2`).*
-  - **`B11 (/credit)`**: Bấm **`Điền Nạp 10 Credits (2.000đ)`** → tự mở `Nạp thêm Credit` → chọn `Tùy chọn` → điền `10` để bấm sinh mã VietQR thật.
-- Các màn hình chỉ xem số liệu (`/dashboard`, `/calendar`, `/admin`) thanh nổi **tự động thu nhỏ** để không vướng biểu đồ.
+    - **`3. Bản sạch v1 + 6 Hashtags`**: Điền bài `v1` định dạng chuẩn + gắn đủ 6 thẻ Hashtags + đồng bộ bản rút gọn cho kênh `Threads`.
+    - **`4. Bổ sung Học bổng v2`**: Chèn đoạn Học bổng `50%–70%–100%` & `OJT` ngay phía trên dòng kêu gọi đăng ký cuối bài (khớp 100% bản mẫu `v2`, không bị nhân đôi nếu bấm 2 lần).
+  - **`B7 (/task-approvals)`**: Ở cửa sổ `Client`, bấm **`Client: Điền góp ý Trả lại (B7)`** → bấm xác nhận **`Trả lại`**. *(Lưu ý đúng nghiệp vụ duyệt 2 tầng: sau khi `Client` trả bài về Agency, ở cửa sổ `Manager` mở `/editor` qua chip `B4–B8 Editor` trong Popup → bấm nút **`Mở lại`** ở góc phải phần Nội dung → xác nhận **`Mở lại`** để mở khóa cho `Creator` sửa bản `v2`).*
+  - **`B11 (/credit)`**: Bấm **`Điền Nạp 10 Credits (2.000đ)`** → tự mở `Nạp thêm Credit` → chọn `Tùy chọn` → điền `10` để bấm sinh mã SePay VietQR thật.
+- Ở các màn hình chỉ xem biểu đồ (`/dashboard`, `/calendar`, `/admin`), thanh nổi **tự động thu gọn** để không che số liệu.
 
 ### Cách B — Phím tắt ẩn hoàn toàn (`Stealth Mode` khi chiếu `Duplicate`)
 - **`Alt + Shift + H`**: Ẩn hoàn toàn nút nổi khỏi màn hình chiếu (bấm lại `Alt + Shift + H` để hiện lại).
 - **`Alt + Shift + F`**: Tự động điền biểu mẫu của màn hình hiện tại **ngay cả khi đã ẩn nút nổi**.
-- **`Alt + 1` / `Alt + 2` / `Alt + 3` / `Alt + 4`**: Kích hoạt tương ứng nút số 1..4 của màn hình hiện tại (rất tiện ở màn `/editor`).
+- **`Alt + 1` .. `Alt + 4`**: Kích hoạt tương ứng nút số 1..4 của màn hình hiện tại.
+
+---
+
+## 3. Reset dữ liệu nháp an toàn trên Production (Chỉ riêng `SE08 Digital Agency`)
+
+Khi tập dượt thử trên Production (`https://brandhub.id.vn`) xong và muốn đưa riêng kịch bản của nhóm `SE08 Digital Agency` về trạng thái sạch ban đầu trước giờ bảo vệ **mà tuyệt đối không chạm vào bất kỳ Agency/User/Gói cước nào của khách hàng thật**, sử dụng script phẫu thuật riêng:
+
+```bash
+# Bước 1: Chạy chế độ kiểm tra trước (Dry-run mặc định, KHÔNG ghi DB)
+python reset_se08_production_safe.py
+
+# Bước 2: Xác nhận reset chỉ riêng SE08 Digital Agency (359a1839-18c7-48e2-8a68-f5f68c3375b6)
+python reset_se08_production_safe.py --apply
+```

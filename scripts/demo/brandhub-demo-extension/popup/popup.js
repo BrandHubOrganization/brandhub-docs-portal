@@ -1,9 +1,11 @@
 /**
- * FPTU Campaign Content Kit — Minimalist Popup Controller
+ * FPTU Campaign Content Kit — Minimalist Popup Controller (v1.1.0 · Multi-Browser)
+ * Compatible with Chrome, Edge, Brave, Opera, Cốc Cốc, Vivaldi, and Firefox 128+.
  */
 (function () {
   "use strict";
 
+  const extApi = typeof browser !== "undefined" ? browser : chrome;
   const PRESETS = window.__BH_DEMO_PRESETS__;
   const viewRoot = document.getElementById("view-root");
   const envBadge = document.getElementById("env-badge");
@@ -51,32 +53,48 @@
     }
   }
 
-  function sendTabMessageWithFallback(tabId, msg) {
+  function tabsSendMessage(tabId, msg) {
     return new Promise(function (resolve) {
-      chrome.tabs.sendMessage(tabId, msg, function (res) {
-        if (!chrome.runtime.lastError && res) {
-          resolve(res);
-          return;
-        }
-        // Fallback: inject scripts if tab was already open before extension loaded
-        chrome.runtime.sendMessage({ type: "ENSURE_TAB_SCRIPTS", tabId: tabId }, function () {
-          setTimeout(function () {
-            chrome.tabs.sendMessage(tabId, msg, function (res2) {
-              resolve(res2 || { ok: false, error: "Hãy tải lại tab (F5) một lần." });
-            });
-          }, 180);
+      try {
+        extApi.tabs.sendMessage(tabId, msg, function (res) {
+          if (extApi.runtime.lastError) {
+            resolve(null);
+            return;
+          }
+          resolve(res || null);
         });
-      });
+      } catch (_) {
+        resolve(null);
+      }
     });
+  }
+
+  async function sendTabMessageWithFallback(tabId, msg) {
+    const first = await tabsSendMessage(tabId, msg);
+    if (first) return first;
+
+    await new Promise(function (resolve) {
+      try {
+        extApi.runtime.sendMessage({ type: "ENSURE_TAB_SCRIPTS", tabId: tabId }, function () {
+          void extApi.runtime.lastError;
+          setTimeout(resolve, 220);
+        });
+      } catch (_) {
+        resolve();
+      }
+    });
+
+    const second = await tabsSendMessage(tabId, msg);
+    return second || { ok: false, error: "Hãy tải lại tab (F5) một lần." };
   }
 
   function saveSettings(patch) {
     settings = Object.assign({}, settings, patch || {});
-    chrome.storage.local.set({ bh_kit_settings: settings });
+    try {
+      extApi.storage.local.set({ bh_kit_settings: settings });
+    } catch (_) {}
     if (currentTabObj && currentTabObj.id && isSupportedOrigin) {
-      chrome.tabs.sendMessage(currentTabObj.id, { type: "UPDATE_SETTINGS", settings: settings }, function () {
-        void chrome.runtime.lastError;
-      });
+      tabsSendMessage(currentTabObj.id, { type: "UPDATE_SETTINGS", settings: settings });
     }
   }
 
@@ -94,12 +112,12 @@
     } catch (_) {}
   }
 
-  async function runPresetOnActiveTab(presetId, targetRouteIfOffPage) {
+  async function runPresetOnActiveTab(presetId, targetRouteIfOffPage, extraOpts) {
     if (!currentTabObj || !currentTabObj.id) return;
 
     if (!isSupportedOrigin && targetRouteIfOffPage) {
       const dest = baseOrigin + PRESETS.resolveRoute(targetRouteIfOffPage, resolvedIds);
-      chrome.tabs.create({ url: dest });
+      extApi.tabs.create({ url: dest });
       return;
     }
 
@@ -107,7 +125,8 @@
     render();
     const res = await sendTabMessageWithFallback(currentTabObj.id, {
       type: "TRIGGER_PRESET",
-      presetId: presetId
+      presetId: presetId,
+      extraOpts: extraOpts || {}
     });
     if (res && res.ok) {
       feedback = { id: presetId, ok: true, text: "✓ " + (res.label || "Đã điền") };
@@ -120,9 +139,9 @@
   function openOrNavigateRoute(routeTemplate, inNewTab) {
     const fullUrl = baseOrigin + PRESETS.resolveRoute(routeTemplate, resolvedIds);
     if (inNewTab || !currentTabObj || !currentTabObj.id || !isSupportedOrigin) {
-      chrome.tabs.create({ url: fullUrl });
+      extApi.tabs.create({ url: fullUrl });
     } else {
-      chrome.tabs.update(currentTabObj.id, { url: fullUrl });
+      extApi.tabs.update(currentTabObj.id, { url: fullUrl });
       window.close();
     }
   }
@@ -131,8 +150,8 @@
     if (!isSupportedOrigin) {
       viewRoot.innerHTML = `
         <div class="section-card">
-          <p class="card-title">Tab hiện tại không phải trang BrandHub</p>
-          <p class="card-sub">Chọn môi trường bên dưới để mở thẳng trang bắt đầu kịch bản:</p>
+          <p class="card-title">Tab hiện tại chưa mở trang BrandHub</p>
+          <p class="card-sub">Chọn môi trường bên dưới để mở trang bắt đầu kịch bản:</p>
           <div class="env-switch-row">
             <button type="button" class="btn btn-primary" data-open-origin="http://localhost:3000">Mở Local (:3000)</button>
             <button type="button" class="btn" data-open-origin="https://brandhub.id.vn">Mở Production</button>
@@ -140,16 +159,17 @@
         </div>
         <div class="section-card">
           <div class="card-head">
-            <p class="card-title">Tài khoản 5 vai trò (Copy Email nhanh)</p>
+            <p class="card-title">Copy nhanh Email 5 vai trò</p>
             <span class="badge-neutral">MK: ${esc(settings.password || "Password123")}</span>
           </div>
           <div class="role-grid">
             ${PRESETS.ROLES.filter((r) => r.email)
-              .map(
-                (r) => `<button type="button" class="role-btn" data-copy-email="${esc(r.email)}" data-role-name="${esc(r.role)}">
-                  ${esc(feedback.id === "em_" + r.role ? "✓ " + r.role : r.role)}
-                </button>`
-              )
+              .map(function (r) {
+                const done = feedback.id === "em_" + r.role;
+                return `<button type="button" class="role-btn ${done ? "done" : ""}" data-copy-email="${esc(r.email)}" data-role-name="${esc(r.role)}">
+                  ${esc(done ? "✓ " + r.role : r.role)}
+                </button>`;
+              })
               .join("")}
           </div>
         </div>
@@ -158,7 +178,7 @@
         btn.addEventListener("click", function () {
           const orig = btn.getAttribute("data-open-origin");
           baseOrigin = orig;
-          chrome.tabs.create({ url: orig + "/login" });
+          extApi.tabs.create({ url: orig + "/login" });
         });
       });
       viewRoot.querySelectorAll("[data-copy-email]").forEach(function (btn) {
@@ -190,10 +210,25 @@
         .join("");
     } else {
       actionsBlock = `
-        <p class="card-sub">Màn hình này chỉ trình bày dữ liệu trực quan, không có ô cần nhập tay.</p>
+        <p class="card-sub">Màn hình này trình bày dữ liệu trực quan, không có ô cần nhập tay.</p>
         <button type="button" class="btn" id="btn-go-create">Chuyển qua tab Tạo mới tại chỗ →</button>
       `;
     }
+
+    const copyChipsHtml =
+      ctx.copyChips && ctx.copyChips.length
+        ? `<div class="chip-row">` +
+          ctx.copyChips
+            .map(function (cf) {
+              const cid = "cur_cp_" + cf.valueKey;
+              const copied = feedback.id === cid;
+              return `<button type="button" class="copy-chip ${copied ? "done" : ""}" data-cur-copy="${esc(cf.valueKey)}" data-cid="${esc(cid)}" data-clabel="${esc(cf.label)}">
+                ${esc(copied ? "✓ " + cf.label : "Copy " + cf.label)}
+              </button>`;
+            })
+            .join("") +
+          `</div>`
+        : "";
 
     const alertHtml =
       feedback.text && !feedback.ok
@@ -208,6 +243,7 @@
         </div>
         <p class="card-sub">Vai trò: ${esc(ctx.roleHint)} · Chỉ điền sẵn dữ liệu, bạn chủ động bấm Lưu / Nộp.</p>
         ${actionsBlock}
+        ${copyChipsHtml}
         ${alertHtml}
       </div>
 
@@ -229,13 +265,21 @@
       </div>
 
       <div class="notice">
-        Phím tắt nhanh trên trang: <strong>Alt+Shift+F</strong> (tự điền) · <strong>Alt+Shift+H</strong> (ẩn/hiện nút trong tab).
+        Phím tắt: <strong>Alt+Shift+F</strong> (tự điền) · <strong>Alt+Shift+H</strong> (ẩn/hiện nút nổi).
       </div>
     `;
 
     viewRoot.querySelectorAll("[data-run]").forEach(function (btn) {
+      btn.addEventListener("click", function (ev) {
+        const id = btn.getAttribute("data-run");
+        runPresetOnActiveTab(id, null, { autoSubmit: Boolean(id && id.startsWith("LOGIN_") && ev && ev.shiftKey) });
+      });
+    });
+
+    viewRoot.querySelectorAll("[data-cur-copy]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        runPresetOnActiveTab(btn.getAttribute("data-run"));
+        const key = btn.getAttribute("data-cur-copy");
+        copyText(PRESETS.TEXTS[key] || "", btn.getAttribute("data-cid"), btn.getAttribute("data-clabel"));
       });
     });
 
@@ -312,7 +356,7 @@
     });
 
     viewRoot.innerHTML = `
-      <input type="search" id="qa-search" class="search-input" placeholder="Tìm nhanh màn hình Q&A hoặc vai trò (Creator, Admin...)" value="${esc(qaQuery)}" aria-label="Tìm màn hình Q&A" />
+      <input type="search" id="qa-search" class="search-input" placeholder="Tìm màn hình Q&A hoặc vai trò..." value="${esc(qaQuery)}" aria-label="Tìm màn hình Q&A" />
       <div class="qa-list">
         ${filtered
           .map(function (q) {
@@ -351,8 +395,8 @@
       pwdInput.value = settings.password || "Password123";
     }
 
-    envBadge.textContent = baseOrigin.includes("brandhub.id.vn") ? "Prod brandhub.id.vn" : "Local :3000";
-    stepBadge.textContent = isSupportedOrigin && screenContext ? screenContext.stepBadge + " · " + screenContext.screenTitle : "Chưa mở tab BrandHub";
+    envBadge.textContent = baseOrigin.includes("brandhub.id.vn") ? "Prod" : "Local :3000";
+    stepBadge.textContent = isSupportedOrigin && screenContext ? screenContext.stepBadge + " · " + screenContext.screenTitle : "Chưa mở BrandHub";
 
     if (activeTabName === "current") renderCurrentTab();
     else if (activeTabName === "create") renderCreateTab();
@@ -395,14 +439,13 @@
     }, 1400);
   });
 
-  // Boot: read stored settings + inspect active tab
-  chrome.storage.local.get(["bh_kit_settings"], function (stored) {
+  extApi.storage.local.get(["bh_kit_settings"], function (stored) {
     if (stored && stored.bh_kit_settings) {
       settings = Object.assign({}, settings, stored.bh_kit_settings);
       resolvedIds = Object.assign({}, PRESETS.DEFAULT_IDS, settings.customIds || {});
     }
 
-    chrome.tabs.query({ active: true, currentWindow: true }, async function (tabs) {
+    extApi.tabs.query({ active: true, currentWindow: true }, async function (tabs) {
       currentTabObj = (tabs && tabs[0]) || null;
       if (currentTabObj && currentTabObj.url && isBrandHubUrl(currentTabObj.url)) {
         isSupportedOrigin = true;

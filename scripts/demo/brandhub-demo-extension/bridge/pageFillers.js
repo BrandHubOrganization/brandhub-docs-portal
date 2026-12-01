@@ -1,7 +1,8 @@
 /**
- * FPTU Campaign Content Kit — MAIN World Page Bridge
+ * FPTU Campaign Content Kit — MAIN World Page Bridge (v1.1.0)
  * Runs directly in the page's MAIN execution world so React 19 _valueTracker,
- * TipTap/ProseMirror (pm.editor), Radix Popovers, and <SelectMenu> work natively.
+ * TipTap/ProseMirror (pm.editor), Radix Popovers, and <SelectMenu> work natively
+ * across Chrome, Edge, Brave, Opera, Cốc Cốc, Vivaldi, and Firefox 128+.
  */
 (function () {
   "use strict";
@@ -10,6 +11,7 @@
   window.__BH_KIT_BRIDGE_READY__ = true;
 
   const CAPTION_SEC = "section[aria-labelledby='section-POST.CAPTION']";
+  const BRIEF_SEC = "section[aria-labelledby='section-POST.BRIEF']";
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const isVisible = (el) => !!(el && el.getClientRects && el.getClientRects().length > 0);
@@ -156,9 +158,12 @@
 
   function setProseMirrorHtml(pmEl, htmlContent, plainFallback) {
     if (!pmEl) return false;
+    if (pmEl.getAttribute("contenteditable") === "false" || pmEl.getAttribute("aria-readonly") === "true" || pmEl.closest("[inert]")) {
+      return false;
+    }
     pmEl.scrollIntoView({ block: "center" });
     if (pmEl.editor && pmEl.editor.commands) {
-      pmEl.editor.commands.setContent(htmlContent);
+      pmEl.editor.commands.setContent(htmlContent, true);
       pulseTarget(pmEl);
       return true;
     }
@@ -246,27 +251,57 @@
     return false;
   }
 
-  async function unlockCaptionIfNeeded() {
-    const sec = document.querySelector(CAPTION_SEC);
+  async function waitForEditorLoaded(sectionSelector) {
+    const hasTaskParam = /[?&]taskId=/.test(window.location.search || "");
+    const deadline = Date.now() + 16000;
+    while (Date.now() < deadline) {
+      const loadingBanner = Array.from(document.querySelectorAll("[role='status'], p, div")).some(
+        (el) =>
+          el.childElementCount === 0 &&
+          isVisible(el) &&
+          /Đang tải bài viết và trạng thái công việc|Loading post and task/i.test(el.innerText || "")
+      );
+      if (!loadingBanner) {
+        if (!hasTaskParam || !sectionSelector) return true;
+        const sec = document.querySelector(sectionSelector);
+        if (sec && isVisible(sec)) return true;
+      }
+      await sleep(160);
+    }
+    return !sectionSelector || !!document.querySelector(sectionSelector);
+  }
+
+  async function unlockSectionIfNeeded(sectionSelector) {
+    const sec = document.querySelector(sectionSelector || CAPTION_SEC);
     if (!sec) return;
-    const reopenBtn = findButtonByText(["Chỉnh sửa lại", "Sửa lại", "Mở khóa", "Edit again", "Reopen"], sec, false);
+    const reopenBtn = findButtonByText(["Mở lại", "Chỉnh sửa lại", "Sửa lại", "Mở khóa", "Edit again", "Reopen"], sec, false);
     if (reopenBtn) {
       reopenBtn.click();
-      await sleep(350);
+      await sleep(280);
+      const dlg = Array.from(document.querySelectorAll("[data-slot='dialog-content']")).filter(isVisible).pop();
+      if (dlg && /Mở lại phần|Reopen section/i.test(dlg.innerText || "")) {
+        const confirmBtn = Array.from(dlg.querySelectorAll("[data-slot='dialog-footer'] button, button")).find(
+          (b) => isVisible(b) && !b.disabled && b.getAttribute("data-slot") !== "dialog-close" && /Mở lại|Reopen/i.test((b.innerText || "").trim())
+        );
+        if (confirmBtn) {
+          confirmBtn.click();
+          await sleep(600);
+        }
+      }
     }
   }
 
   async function writeEditorCaption(htmlContent, plainContent, appendMode, typewriter) {
-    await waitForSelector(CAPTION_SEC, 6000);
     await ensureEditorStep("caption");
-    await unlockCaptionIfNeeded();
+    await waitForEditorLoaded(CAPTION_SEC);
+    await unlockSectionIfNeeded(CAPTION_SEC);
     const secInit = document.querySelector(CAPTION_SEC);
     const conflictReloadBtn = secInit ? secInit.querySelector("[role='alert'] button") : null;
     if (conflictReloadBtn && isVisible(conflictReloadBtn)) {
       conflictReloadBtn.click();
       await sleep(450);
     }
-    await waitForSelector(CAPTION_SEC + " .ProseMirror, [data-tour='postEditor.caption'] textarea", 4000);
+    await waitForSelector(CAPTION_SEC + " .ProseMirror, [data-tour='postEditor.caption'] .ProseMirror, [data-tour='postEditor.caption'] textarea", 6000);
     const sec = document.querySelector(CAPTION_SEC) || document;
     const pm = sec.querySelector(".ProseMirror");
     if (pm && isVisible(pm)) {
@@ -274,7 +309,6 @@
         ? appendProseMirrorHtml(pm, htmlContent, plainContent)
         : setProseMirrorHtml(pm, htmlContent, plainContent);
     }
-    // DocsCaptionEditor fallback (textarea or contenteditable)
     const docsArea = sec.querySelector("[data-tour='postEditor.caption'] textarea") || sec.querySelector("textarea");
     if (docsArea && isVisible(docsArea)) {
       const nextVal = appendMode && docsArea.value.trim() ? docsArea.value.trim() + "\n\n" + plainContent : plainContent;
@@ -302,7 +336,6 @@
     threadsBtn.click();
     await sleep(160);
 
-    // If Threads is still inheriting common caption (readOnly), click the create-custom-caption button
     await sleep(80);
     const createCustomBtn = Array.from(capWrap.querySelectorAll("button")).find(
       (b) =>
@@ -332,55 +365,80 @@
     await sleep(140);
   }
 
-  function countHashtagChips(sec) {
-    const scope = document.querySelector("[data-tour='postEditor.hashtags']") || sec || document;
-    const m = (scope.innerText || "").match(/\((\d+)\)/);
-    if (m) return parseInt(m[1], 10);
-    return Array.from(scope.querySelectorAll("span, div")).filter((e) => e.childElementCount <= 1 && /^#[A-Za-z0-9_]+$/.test((e.innerText || "").trim())).length;
+  function getSelectedHashtagsLower() {
+    const scope = document.querySelector("[data-tour='postEditor.hashtags']");
+    if (!scope) return [];
+    // Exclude HashtagCollectionPicker [role='region'] and AI suggestions so we ONLY read active HashtagTagList chips
+    return Array.from(scope.querySelectorAll("span"))
+      .filter((chip) => {
+        if (!isVisible(chip) || chip.closest("[role='region']")) return false;
+        const hasRemoveBtn = !!chip.querySelector("button");
+        const firstSpan = chip.querySelector(":scope > span");
+        return hasRemoveBtn && firstSpan && /^#[A-Za-z0-9_]+$/.test((firstSpan.innerText || "").trim());
+      })
+      .map((chip) => (chip.querySelector(":scope > span").innerText || "").trim().toLowerCase());
+  }
+
+  function countHashtagChips() {
+    return getSelectedHashtagsLower().length;
   }
 
   async function fillEditorHashtags(tags) {
     const sec = document.querySelector(CAPTION_SEC) || document;
-    const clearBtn = findButtonByText(["Xoá tất cả", "Xóa tất cả", "Clear all"], sec, false);
-    if (clearBtn) {
-      clearBtn.click();
-      await sleep(220);
-    }
-    let inp =
-      document.querySelector("[data-tour='postEditor.hashtags'] input") ||
-      sec.querySelector("input[placeholder^='Nhập hashtag'], input[placeholder*='hashtag']");
-    if (!inp) return 0;
+    const hashScope = document.querySelector("[data-tour='postEditor.hashtags']") || sec;
 
-    let added = 0;
+    // Only clear if existing chips contain non-target tags; otherwise keep already-selected canonical tags!
+    const targetLower = (tags || []).map((t) => "#" + String(t).replace(/^#+/, "").trim().toLowerCase()).filter((t) => t.length > 1);
+    const currentLower = getSelectedHashtagsLower();
+    const hasForeignTag = currentLower.some((c) => !targetLower.includes(c));
+    if (hasForeignTag) {
+      const clearBtn = findButtonByText(["Xoá tất cả", "Xóa tất cả", "Clear all"], hashScope, false);
+      if (clearBtn) {
+        clearBtn.click();
+        await sleep(200);
+      }
+    }
+
+    const getMainTagInput = () =>
+      Array.from(hashScope.querySelectorAll("input")).find((i) => isVisible(i) && !i.closest("[role='region']"));
+
+    let inp = getMainTagInput();
+    if (!inp) return countHashtagChips();
+
     for (const rawTag of tags || []) {
       const cleanTag = String(rawTag).replace(/^#+/, "").trim();
       if (!cleanTag) continue;
-      if ((sec.innerText || "").toLowerCase().includes("#" + cleanTag.toLowerCase())) {
-        added += 1;
+      const needle = "#" + cleanTag.toLowerCase();
+      if (getSelectedHashtagsLower().includes(needle)) {
         continue;
       }
-      const beforeCount = countHashtagChips(sec);
-      inp =
-        document.querySelector("[data-tour='postEditor.hashtags'] input") ||
-        sec.querySelector("input[placeholder^='Nhập hashtag'], input[placeholder*='hashtag']") ||
-        inp;
+      const beforeCount = countHashtagChips();
+      inp = getMainTagInput() || inp;
       inp.scrollIntoView({ block: "nearest" });
       inp.focus();
-      // Single input event per tag to avoid hitting Gateway 100 req/min rate limit on /hashtags?q=
       setNativeValueSync(inp, cleanTag);
-      await sleep(110);
+
+      // Wait briefly for collection query to finish loading so existing tags apply on Enter without opening AddHashtagDialog
+      const loadEnd = Date.now() + 900;
+      await sleep(120);
+      while (Date.now() < loadEnd) {
+        const picker = hashScope.querySelector("[role='region']");
+        const loading = picker && picker.querySelector("[role='status']") && /đang tải|loading/i.test(picker.innerText || "");
+        if (!loading) break;
+        await sleep(80);
+      }
+
       inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", bubbles: true, cancelable: true }));
 
-      // Wait up to 2.5s for either chip count to increase OR "Thêm hashtag" dialog to appear
       const waitEnd = Date.now() + 2500;
       let saveDialogBtn = null;
-      while (Date.now() < waitEnd && countHashtagChips(sec) <= beforeCount) {
+      while (Date.now() < waitEnd && countHashtagChips() <= beforeCount) {
         const cand = document.querySelector("[role='dialog'] form button[type='submit']");
         if (cand && isVisible(cand)) {
           saveDialogBtn = cand;
           break;
         }
-        await sleep(100);
+        await sleep(90);
       }
       if (saveDialogBtn) {
         saveDialogBtn.click();
@@ -389,18 +447,19 @@
           await sleep(100);
         }
       }
-      added += 1;
     }
 
-    // Close any lingering hashtag dialog or expanded collection drawer so "Nộp phần" is unobstructed
     document.querySelectorAll("[role='dialog'] [data-slot='dialog-close']").forEach((btn) => {
       if (isVisible(btn)) btn.click();
     });
-    const colBtn = sec.querySelector("button[aria-expanded='true']");
-    if (colBtn && /bộ sưu tập|collection/i.test(colBtn.innerText || "")) {
-      colBtn.click();
+    const colRegion = hashScope.querySelector("[role='region']");
+    if (colRegion && isVisible(colRegion)) {
+      const colToggle = Array.from(hashScope.querySelectorAll("button")).find(
+        (b) => isVisible(b) && !b.closest("[role='region']") && /bộ sưu tập|collection/i.test(b.innerText || "")
+      );
+      if (colToggle) colToggle.click();
     }
-    return countHashtagChips(sec) || added;
+    return countHashtagChips();
   }
 
   function captureLiveIds() {
@@ -467,20 +526,26 @@
       if (submitBtn) {
         submitBtn.focus();
         pulseTarget(submitBtn);
+        if (cfg.autoSubmit) {
+          await sleep(60);
+          submitBtn.click();
+          return { ok: true, label: "Đang đăng nhập " + roleObj.role };
+        }
       }
       return { ok: true, label: "Đã điền " + roleObj.role };
     }
 
     // 2. B1 — CREATE MEDIA PACKAGE
     if (presetId === "B1_CREATE_PACKAGE") {
+      await waitForSelector("main", 6000);
       let nameInput = document.querySelector("#package-field-name");
       if (!nameInput || !isVisible(nameInput)) {
         const createBtn =
-          document.querySelector("[data-package-create]") ||
+          (await waitForSelector("[data-package-create]", 4000)) ||
           findButtonByText(["Tạo gói", "Thêm gói", "Create package"], document, false);
         if (createBtn) {
           createBtn.click();
-          nameInput = await waitForSelector("#package-field-name", 4500);
+          nameInput = await waitForSelector("#package-field-name", 5500);
         }
       }
       if (!nameInput) {
@@ -537,16 +602,53 @@
       return { ok: true, label: "Đã điền Gói 85M" };
     }
 
-    // 3. B4 — AI CAPTION DIALOG (4 SelectMenu + Topic)
+    // 3. B4 (Step 1) — POST.BRIEF SECTION
+    if (presetId === "B6_BRIEF_SECTION") {
+      await waitForSelector("[data-tour='postEditor.steps'], " + BRIEF_SEC, 8000);
+      await ensureEditorStep("brief");
+      await waitForEditorLoaded(BRIEF_SEC);
+      const sec = await waitForSelector(BRIEF_SEC, 8000);
+      if (!sec) {
+        return { ok: false, error: "Không tìm thấy phần Brief & Nghiên cứu (POST.BRIEF)." };
+      }
+      await unlockSectionIfNeeded(BRIEF_SEC);
+      await waitForSelector(BRIEF_SEC + " .ProseMirror, " + BRIEF_SEC + " textarea", 3500);
+      const pm = sec.querySelector(".ProseMirror");
+      const area = sec.querySelector("textarea");
+      const notes = texts.brief_notes || "";
+      if (pm && isVisible(pm)) {
+        setProseMirrorHtml(pm, plainToParagraphHtml(notes), notes);
+      } else if (area && isVisible(area)) {
+        await setReactValue(area, notes, typewriter);
+      }
+      const urlInp = sec.querySelector("input[type='url'], input[placeholder*='https://']");
+      if (urlInp && isVisible(urlInp)) {
+        await setReactValue(urlInp, texts.brief_source_url || "https://tuyensinh.fpt.edu.vn", false);
+      }
+      return { ok: true, label: "Đã điền Brief & Nguồn" };
+    }
+
+    // 4. B4 — AI CAPTION DIALOG (4 SelectMenu + Topic)
     if (presetId === "B4_AI_CAPTION_FORM") {
       const openDlgs = Array.from(document.querySelectorAll("[data-slot='dialog-content']")).filter(isVisible);
       if (!openDlgs.length) {
         try {
           localStorage.setItem("bh.postEditorRail.open", "1");
         } catch (_) {}
-        await waitForSelector("[data-tour='postEditor.steps'], " + CAPTION_SEC, 7000);
+        await waitForSelector("[data-tour='postEditor.steps'], " + CAPTION_SEC, 8000);
         await ensureEditorStep("caption");
-        await unlockCaptionIfNeeded();
+        await waitForEditorLoaded(CAPTION_SEC);
+        await unlockSectionIfNeeded(CAPTION_SEC);
+
+        const quickAiBtn = findButtonByText(["Soạn với AI", "Quick AI"], document, false);
+        if (quickAiBtn && !findButtonByText(["AI tạo 3 phương án caption", "Generate 3 caption options"], document, false)) {
+          quickAiBtn.click();
+          const waitQuickEnd = Date.now() + 2200;
+          while (Date.now() < waitQuickEnd) {
+            if (findButtonByText(["AI tạo 3 phương án caption", "Generate 3 caption options"], document, false)) break;
+            await sleep(150);
+          }
+        }
 
         let aiTrigger = null;
         const railDeadline = Date.now() + 8000;
@@ -566,21 +668,16 @@
           }
 
           const activeRail = rails[rails.length - 1];
-          const radios = Array.from(activeRail.querySelectorAll("[data-tour='postEditor.railTabs'] [role='radio'], [role='radio'], button")).filter(isVisible);
-          const aiTab =
+          const radios = Array.from(activeRail.querySelectorAll("[role='radio']")).filter(isVisible);
+          const targetRadio =
             radios.find((b) =>
-              b.getAttribute("aria-checked") !== "true" &&
               /Trợ lý caption|Trợ lý AI|Caption helper|Caption assistant|AI Assist/i.test(
                 (b.innerText || "") + " " + (b.getAttribute("aria-label") || "") + " " + (b.getAttribute("title") || "")
               )
-            ) ||
-            (radios.filter((r) => r.getAttribute("role") === "radio")[1] &&
-            radios.filter((r) => r.getAttribute("role") === "radio")[1].getAttribute("aria-checked") !== "true"
-              ? radios.filter((r) => r.getAttribute("role") === "radio")[1]
-              : null);
-          if (aiTab) {
-            aiTab.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, button: 0, pointerType: "mouse" }));
-            aiTab.click();
+            ) || radios[1];
+          if (targetRadio && targetRadio.getAttribute("aria-checked") !== "true") {
+            targetRadio.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, button: 0, pointerType: "mouse" }));
+            targetRadio.click();
           }
           await sleep(250);
         }
@@ -632,7 +729,7 @@
       return { ok: true, label: "Đã điền AI Caption" };
     }
 
-    // 4. B5 — COMMUNITY VIOLATION SAMPLE (FR 3.6.33)
+    // 5. B5 — COMMUNITY VIOLATION SAMPLE (FR 3.6.33)
     if (presetId === "B5_VIOLATION_TEXT") {
       const openDlgClose = document.querySelector("[data-slot='dialog-content'] [data-slot='dialog-close']");
       if (openDlgClose && isVisible(openDlgClose)) {
@@ -645,16 +742,16 @@
       return { ok: true, label: "Đã chèn câu vi phạm" };
     }
 
-    // 5. B5 — CLEAN CAPTION V1 + 6 HASHTAGS
+    // 6. B5 — CLEAN CAPTION V1 + 6 HASHTAGS
     if (presetId === "B5_CLEAN_V1_FULL") {
       const openDlgClose = document.querySelector("[data-slot='dialog-content'] [data-slot='dialog-close']");
       if (openDlgClose && isVisible(openDlgClose)) {
         openDlgClose.click();
         await sleep(180);
       }
-      await waitForSelector(CAPTION_SEC, 6000);
       await ensureEditorStep("caption");
-      await unlockCaptionIfNeeded();
+      await waitForEditorLoaded(CAPTION_SEC);
+      await unlockSectionIfNeeded(CAPTION_SEC);
       await syncThreadsShortCaption(texts.threads_v1_short || "");
       const v1Html = texts.caption_v1_html || plainToParagraphHtml(texts.caption_v1_clean || "");
       const ok = await writeEditorCaption(v1Html, texts.caption_v1_clean || "", false, typewriter);
@@ -669,7 +766,7 @@
       return { ok: true, label: "Đã điền v1 + " + tagCount + " Hashtags" };
     }
 
-    // 6. B7 — CLIENT RETURN NOTE (SectionReturnDialog over ApprovalDetailModal Sheet)
+    // 7. B7 — CLIENT RETURN NOTE (SectionReturnDialog over ApprovalDetailModal Sheet)
     if (presetId === "B7_CLIENT_RETURN") {
       await waitForSelector("section[data-section-key='POST.CAPTION'], [data-slot='dialog-content']", 6000);
       let dlg = Array.from(document.querySelectorAll("[data-slot='dialog-content']")).filter(isVisible).pop();
@@ -684,7 +781,7 @@
       }
       const area = dlg ? dlg.querySelector("textarea") : null;
       if (!area) {
-        return { ok: false, error: "Hãy mở phần Nội dung cần trả lại trước." };
+        return { ok: false, error: "Chỉ vai trò Client ở bước B7 mới có nút Trả lại phần Nội dung." };
       }
       await setReactValue(area, texts.client_reject_note || "", typewriter);
       const confirmBtn = findButtonByText(["Trả lại", "Xác nhận", "Gửi"], dlg, false);
@@ -692,24 +789,48 @@
       return { ok: true, label: "Đã điền góp ý Trả lại" };
     }
 
-    // 7. B8 — APPEND SCHOLARSHIP & OJT V2
-    if (presetId === "B8_APPEND_V2") {
-      await waitForSelector(CAPTION_SEC, 6000);
+    // 8. B8 — SCHOLARSHIP & OJT V2 (Inserts right before CTA line to match brandhub_manual_demo_kit.html 100%)
+    if (presetId === "B8_APPEND_V2" || presetId === "B8_REPLACE_V2_FULL") {
       await ensureEditorStep("caption");
-      await unlockCaptionIfNeeded();
+      await waitForEditorLoaded(CAPTION_SEC);
+      await unlockSectionIfNeeded(CAPTION_SEC);
       await syncThreadsShortCaption(texts.threads_v2_short || "");
+
       const sec = document.querySelector(CAPTION_SEC) || document;
       const pm = sec.querySelector(".ProseMirror");
       const currentText = pm ? (pm.innerText || "").trim() : "";
+      const ctaPlain = texts.cta_line_plain || "Đăng ký tư vấn và nộp hồ sơ trực tuyến tại: https://tuyensinh.fpt.edu.vn";
 
-      if (currentText.length < 40 || currentText.includes("50%, 70% và 100%") || currentText.includes("On-the-Job Training")) {
-        const baseHtml = texts.caption_v1_html || plainToParagraphHtml(texts.caption_v1_clean || "");
-        await writeEditorCaption(baseHtml, texts.caption_v1_clean || "", false, false);
-        await sleep(80);
+      let ok = false;
+      if (
+        presetId === "B8_REPLACE_V2_FULL" ||
+        currentText.length < 40 ||
+        currentText.includes("50%, 70% và 100%") ||
+        currentText.includes("On-the-Job Training") ||
+        currentText.includes("Hệ sinh thái học tập thực tiễn đang chờ đón tân sinh viên khóa K23")
+      ) {
+        const fullHtml = texts.caption_v2_full_html || plainToParagraphHtml(texts.caption_v2_full || "");
+        ok = await writeEditorCaption(fullHtml, texts.caption_v2_full || "", false, typewriter);
+      } else if (pm && pm.editor && typeof pm.editor.getHTML === "function" && pm.editor.getHTML().includes("https://tuyensinh.fpt.edu.vn")) {
+        const curHtml = pm.editor.getHTML();
+        const ctaIdx = curHtml.lastIndexOf("<p>Đăng ký tư vấn");
+        if (ctaIdx > 0) {
+          const mergedHtml = curHtml.slice(0, ctaIdx) + (texts.caption_v2_addition_html || "") + curHtml.slice(ctaIdx);
+          ok = setProseMirrorHtml(pm, mergedHtml, texts.caption_v2_full || "");
+        } else {
+          ok = await writeEditorCaption(texts.caption_v2_addition_html || "", texts.caption_v2_addition || "", true, typewriter);
+        }
+      } else {
+        const addHtml = texts.caption_v2_addition_html || plainToParagraphHtml(texts.caption_v2_addition || "");
+        ok = await writeEditorCaption(addHtml, texts.caption_v2_addition || "", true, typewriter);
+        if (ok && ctaPlain && !currentText.includes("tuyensinh.fpt.edu.vn")) {
+          await writeEditorCaption("<p>" + ctaPlain + "</p>", ctaPlain, true, false);
+        }
       }
-      const addHtml = texts.caption_v2_addition_html || plainToParagraphHtml(texts.caption_v2_addition || "");
-      const ok = await writeEditorCaption(addHtml, texts.caption_v2_addition || "", true, typewriter);
-      if (!ok) return { ok: false, error: "Không tìm thấy ô Nội dung để nối bản v2." };
+
+      if (!ok) {
+        return { ok: false, error: "Hãy nhờ Manager bấm Mở lại bài viết sau khi Client trả lại để mở khóa ô sửa." };
+      }
 
       if (countHashtagChips(sec) < 3) {
         await fillEditorHashtags(texts.hashtags || []);
@@ -719,19 +840,25 @@
         submitBtn.scrollIntoView({ block: "nearest" });
         pulseTarget(submitBtn);
       }
-      return { ok: true, label: "Đã bổ sung bản v2" };
+      return { ok: true, label: "Đã hoàn thiện bản v2" };
     }
 
-    // 8. B11 — SEPAY VIETQR CREDIT TOPUP (10 CREDITS = 2.000 VND)
+    // 9. B11 — SEPAY VIETQR CREDIT TOPUP (10 CREDITS = 2.000 VND)
     if (presetId === "B11_CREDIT_TOPUP_10") {
       let dlg = Array.from(document.querySelectorAll("[data-slot='dialog-content'], [role='dialog'][aria-modal='true']")).filter(isVisible).pop();
       if (!dlg) {
-        const trigger =
-          document.querySelector("[data-tour='credit.topUp']") ||
-          findButtonByText(["Nạp thêm", "Top up"], document, false);
+        await waitForSelector("[data-tour='credit.topUp'], main button", 6000);
+        let trigger = null;
+        const trigEnd = Date.now() + 5000;
+        while (Date.now() < trigEnd && !trigger) {
+          trigger =
+            document.querySelector("[data-tour='credit.topUp']") ||
+            findButtonByText(["Nạp thêm", "Top up"], document, false);
+          if (!trigger) await sleep(180);
+        }
         if (trigger) {
           trigger.click();
-          await waitForSelector("[data-slot='dialog-content'], [role='dialog'][aria-modal='true']", 3500);
+          await waitForSelector("[data-slot='dialog-content'], [role='dialog'][aria-modal='true']", 4000);
           dlg = Array.from(document.querySelectorAll("[data-slot='dialog-content'], [role='dialog'][aria-modal='true']")).filter(isVisible).pop();
         }
       }
@@ -758,29 +885,104 @@
       return { ok: true, label: "Đã điền 10 Credits (2.000đ)" };
     }
 
-    // 9. AD-HOC: OUT OF SCOPE TASK OR CAMPAIGN PLAN (/campaigns)
+    // 10. B2 / AD-HOC: OUT OF SCOPE TASK (2-Step Confirm + 2 ProseMirror Editors) OR CAMPAIGN PLAN
     if (presetId === "AD_HOC_OUT_OF_SCOPE") {
-      let oosName = document.querySelector("#oos-task-name");
-      if (!oosName || !isVisible(oosName)) {
-        const addOosBtn = findButtonByText(["Thêm công việc phát sinh", "phát sinh ngoài gói", "Out-of-scope"], document, false);
+      const getOosDialogState = () => {
+        const nameEl = document.getElementById("oos-task-name");
+        if (nameEl && isVisible(nameEl)) return "form";
+        const confirmDlg = Array.from(document.querySelectorAll("[data-slot='dialog-content'], [role='dialog']")).find(
+          (d) => isVisible(d) && d.getAttribute("data-state") !== "closed" && /Out of Scope|ngoài phạm vi|Có, tiếp tục|Yes, continue/i.test(d.innerText || "")
+        );
+        if (confirmDlg) return "confirm";
+        return "closed";
+      };
+
+      let state = getOosDialogState();
+      if (state === "closed" && /\/campaigns/.test(window.location.pathname || "")) {
+        await waitForSelector("[data-tour='campaign.stepper'] > div > button", 8000);
+        const stepBtns = Array.from(document.querySelectorAll("[data-tour='campaign.stepper'] > div > button")).filter(isVisible);
+        const curStep = (document.querySelector(".ct-workspace") && document.querySelector(".ct-workspace").getAttribute("data-step")) || "";
+        if (curStep !== "tasks" && stepBtns.length >= 2) {
+          stepBtns[1].click();
+          const swEnd = Date.now() + 4000;
+          while (Date.now() < swEnd) {
+            const st = (document.querySelector(".ct-workspace") && document.querySelector(".ct-workspace").getAttribute("data-step")) || "";
+            if (st === "tasks") break;
+            await sleep(150);
+          }
+        }
+        let addOosBtn = null;
+        const findBtnEnd = Date.now() + 6000;
+        while (Date.now() < findBtnEnd && !addOosBtn) {
+          document.querySelectorAll(".ct-scroll").forEach((sc) => {
+            sc.scrollTop = sc.scrollHeight;
+            sc.dispatchEvent(new Event("scroll", { bubbles: true }));
+          });
+          const tlScope = document.querySelector("[data-tour='campaign.timeline']") || document;
+          addOosBtn = Array.from(tlScope.querySelectorAll("button")).find((b) => {
+            if (!isVisible(b) || b.disabled) return false;
+            const t = (b.innerText || "").trim();
+            if (/công việc con|subtask/i.test(t)) return false;
+            return /Thêm công việc lớn|việc phát sinh|ngoài gói|Add parent task|Add major task|Out-of-scope/i.test(t);
+          });
+          if (!addOosBtn) await sleep(220);
+        }
         if (addOosBtn) {
+          addOosBtn.scrollIntoView({ block: "center" });
           addOosBtn.click();
-          oosName = await waitForSelector("#oos-task-name", 2500);
+          const waitConfirmEnd = Date.now() + 3500;
+          while (Date.now() < waitConfirmEnd && getOosDialogState() === "closed") {
+            await sleep(120);
+          }
+          state = getOosDialogState();
         }
       }
+
+      if (state === "confirm") {
+        const confirmDlg = Array.from(document.querySelectorAll("[data-slot='dialog-content'], [role='dialog']"))
+          .filter((d) => isVisible(d) && /Out of Scope|ngoài phạm vi|Có, tiếp tục|Yes, continue/i.test(d.innerText || ""))
+          .pop();
+        if (confirmDlg) {
+          const yesBtn = findButtonByText(["Có, tiếp tục", "Yes, continue", "Tiếp tục", "Continue"], confirmDlg, false);
+          if (yesBtn) {
+            yesBtn.click();
+            await waitForSelector("#oos-task-name", 4000);
+            state = getOosDialogState();
+          }
+        }
+      }
+
+      const oosName = document.getElementById("oos-task-name");
       if (oosName && isVisible(oosName)) {
-        await setReactValue(oosName, texts.oos_name || "", typewriter);
+        const titleVal = texts.out_of_scope_title || texts.oos_name || "";
+        await setReactValue(oosName, titleVal, typewriter);
+
         const today = new Date();
         const due = new Date(today.getTime() + 5 * 86400000);
         const fmt = (d) => d.toISOString().slice(0, 10);
-        const startEl = document.querySelector("#oos-task-start");
-        const dueEl = document.querySelector("#oos-task-due");
-        if (startEl) setNativeValueSync(startEl, fmt(today));
-        if (dueEl) setNativeValueSync(dueEl, fmt(due));
-        const dlg = oosName.closest("[role='dialog']") || document;
-        const area = dlg.querySelector("textarea");
-        if (area) await setReactValue(area, texts.oos_desc || "", typewriter);
-        return { ok: true, label: "Đã điền việc phát sinh" };
+        const startEl = document.getElementById("oos-task-start");
+        const dueEl = document.getElementById("oos-task-due");
+        if (startEl && !startEl.value) setNativeValueSync(startEl, fmt(today));
+        if (dueEl && !dueEl.value) setNativeValueSync(dueEl, fmt(due));
+
+        const dlg = oosName.closest("[data-slot='dialog-content'], [role='dialog']") || document;
+        const pmDeadline = Date.now() + 2500;
+        while (Date.now() < pmDeadline && dlg.querySelectorAll(".ProseMirror").length < 2) {
+          await sleep(120);
+        }
+        const pms = Array.from(dlg.querySelectorAll(".ProseMirror")).filter(isVisible);
+        const descVal = texts.out_of_scope_desc || texts.oos_desc || "";
+        const critVal = texts.out_of_scope_criteria || "";
+        if (pms[0] && descVal) setProseMirrorHtml(pms[0], plainToParagraphHtml(descVal), descVal);
+        if (pms[1] && critVal) setProseMirrorHtml(pms[1], plainToParagraphHtml(critVal), critVal);
+        if (!pms.length) {
+          const areas = Array.from(dlg.querySelectorAll("textarea")).filter(isVisible);
+          if (areas[0] && descVal) await setReactValue(areas[0], descVal, typewriter);
+          if (areas[1] && critVal) await setReactValue(areas[1], critVal, typewriter);
+        }
+        const subBtn = dlg.querySelector("button[type='submit']");
+        if (subBtn) pulseTarget(subBtn);
+        return { ok: true, label: "Đã điền 3 trường phát sinh" };
       }
 
       // Fallback: Campaign Plan Form
@@ -793,10 +995,10 @@
         if (area && isVisible(area)) await setReactValue(area, texts.campaign_strategy || "", typewriter);
         return { ok: true, label: "Đã điền Kế hoạch Chiến dịch" };
       }
-      return { ok: false, error: "Hãy mở hộp Việc phát sinh hoặc Chỉnh sửa kế hoạch trước." };
+      return { ok: false, error: "Hãy mở trang Chiến dịch (/campaigns) ở quyền Manager." };
     }
 
-    // 10. AD-HOC: QUICK CREATE TASK (/tasks)
+    // 11. AD-HOC: QUICK CREATE TASK (/tasks)
     if (presetId === "AD_HOC_QUICK_TASK") {
       await waitForSelector("main", 5000);
       let qName = document.querySelector("#quick-task-name");
@@ -810,7 +1012,7 @@
         }
       }
       if (!qName || !isVisible(qName)) {
-        return { ok: false, error: "Không mở được hộp Tạo nhanh công việc." };
+        return { ok: false, error: "Không mở được hộp Tạo nhanh công việc (cần vai trò Manager)." };
       }
       await setReactValue(qName, texts.quick_task_name || "", typewriter);
       const qDesc = document.querySelector("#quick-task-desc") || (qName.closest("[role='dialog']") && qName.closest("[role='dialog']").querySelector("textarea"));
@@ -831,22 +1033,70 @@
       return { ok: true, label: "Đã điền Công việc mới" };
     }
 
-    // 11. SUBTASK NOTE (/tasks)
+    // 12. B3 — SUBTASK DESCRIPTION & CRITERIA (2 ProseMirror Editors on /tasks)
     if (presetId === "B4_SUBTASK_NOTE") {
+      const getSubtaskPms = () =>
+        Array.from(document.querySelectorAll("[id^='subtask-description-'] .ProseMirror, [id^='subtask-criteria-'] .ProseMirror")).filter(
+          (el, idx, arr) => isVisible(el) && arr.indexOf(el) === idx
+        );
+
+      let pms = getSubtaskPms();
+      if (pms.length < 2) {
+        await waitForSelector(
+          "[id^='subtask-description-'] .ProseMirror, button[title*='Viết content'], button[title*='Biên tập'], main button",
+          6000
+        );
+        pms = getSubtaskPms();
+      }
+      if (pms.length < 2) {
+        if (!document.querySelector("button[title*='Viết content'], button[title*='Biên tập'], button[title*='Nghiên cứu']")) {
+          const taskRow = Array.from(document.querySelectorAll("main *")).find(
+            (el) => el.childElementCount === 0 && isVisible(el) && /\[Tuần 3 - Bài trọng điểm\]|Điểm nhấn Chuỗi Workshop THPT/.test(el.innerText || "")
+          );
+          if (taskRow) {
+            taskRow.scrollIntoView({ block: "center" });
+            taskRow.click();
+          }
+          await waitForSelector("button[title*='Viết content'], button[title*='Biên tập'], button[title*='Nghiên cứu']", 5000);
+        }
+        const subBtn = Array.from(document.querySelectorAll("button[title], [role='dialog'] button")).find((b) => {
+          if (!isVisible(b)) return false;
+          const t = ((b.getAttribute("title") || "") + " " + (b.innerText || "")).trim();
+          return /Viết content|Biên tập|Nghiên cứu/i.test(t);
+        });
+        if (subBtn) {
+          subBtn.scrollIntoView({ block: "center" });
+          subBtn.click();
+          const waitPm = Date.now() + 4000;
+          while (Date.now() < waitPm && getSubtaskPms().length < 2) {
+            await sleep(140);
+          }
+          pms = getSubtaskPms();
+        }
+      }
+
+      const descTxt = texts.subtask_desc || texts.subtask_note || "";
+      const critTxt = texts.subtask_criteria || texts.subtask_note || "";
+      if (pms.length >= 1) {
+        setProseMirrorHtml(pms[0], plainToParagraphHtml(descTxt), descTxt);
+        if (pms[1]) {
+          await sleep(80);
+          setProseMirrorHtml(pms[1], plainToParagraphHtml(critTxt), critTxt);
+          return { ok: true, label: "Đã điền 2 ô Subtask" };
+        }
+        return { ok: true, label: "Đã điền Mô tả Subtask" };
+      }
+
       const areas = Array.from(document.querySelectorAll("[role='dialog'] textarea, main textarea")).filter(isVisible);
       if (areas[0]) {
-        await setReactValue(areas[0], texts.subtask_note || "", typewriter);
-        return { ok: true, label: "Đã điền ghi chú Subtask" };
+        await setReactValue(areas[0], descTxt, typewriter);
+        if (areas[1]) await setReactValue(areas[1], critTxt, typewriter);
+        return { ok: true, label: "Đã điền Subtask" };
       }
-      const pm = document.querySelector("[role='dialog'] .ProseMirror, main .ProseMirror");
-      if (pm && isVisible(pm)) {
-        setProseMirrorHtml(pm, plainToParagraphHtml(texts.subtask_note || ""), texts.subtask_note || "");
-        return { ok: true, label: "Đã điền ghi chú Subtask" };
-      }
-      return { ok: false, error: "Hãy mở chi tiết Subtask có ô ghi chú trước." };
+      return { ok: false, error: "Hãy mở công việc và bấm vào Subtask (cần vai trò Manager để sửa)." };
     }
 
-    // 12. AD-HOC: SURVEY EDITOR (/tasks/:id/survey)
+    // 13. AD-HOC: SURVEY EDITOR (/tasks/:id/survey)
     if (presetId === "AD_HOC_SURVEY") {
       await waitForSelector("[data-tour='surveyEditor.surveyHeader'] input, main input, main textarea", 6000);
       const headerInput =
@@ -866,14 +1116,20 @@
       return { ok: true, label: "Đã điền Khảo sát" };
     }
 
-    // 13. AD-HOC: PARTNER / COLLABORATOR FORM (/agency/:id/collaborators)
+    // 14. AD-HOC: PARTNER / COLLABORATOR FORM (/agency/:id/collaborators)
     if (presetId === "AD_HOC_PARTNER") {
       let notesEl = document.querySelector("#partner-notes");
       if (!notesEl || !isVisible(notesEl)) {
-        const addBtn = findButtonByText(["Thêm đối tác", "Tạo đối tác", "Add partner", "Add collaborator"], document, false);
+        await waitForSelector("main button", 6000);
+        let addBtn = null;
+        const addEnd = Date.now() + 5000;
+        while (Date.now() < addEnd && !addBtn) {
+          addBtn = findButtonByText(["Thêm đối tác", "Tạo đối tác", "Add partner", "Add collaborator"], document, false);
+          if (!addBtn) await sleep(180);
+        }
         if (addBtn) {
           addBtn.click();
-          notesEl = await waitForSelector("#partner-notes", 3000);
+          notesEl = await waitForSelector("#partner-notes", 4000);
         }
       }
       const scope = (notesEl && notesEl.closest("form, [role='dialog']")) || document.querySelector("[role='dialog'] form, main form");
@@ -902,6 +1158,7 @@
     // SMART AUTO-DETECT (Alt+Shift+F)
     if (presetId === "SMART_AUTO") {
       const p = window.location.pathname || "";
+      const q = window.location.search || "";
       if (document.querySelector("#oos-task-name") && isVisible(document.querySelector("#oos-task-name"))) {
         return executePreset("AD_HOC_OUT_OF_SCOPE", cfg);
       }
@@ -912,6 +1169,7 @@
       if (p.includes("/editor")) {
         const dlg = Array.from(document.querySelectorAll("[data-slot='dialog-content']")).filter(isVisible).pop();
         if (dlg && dlg.querySelector("form textarea")) return executePreset("B4_AI_CAPTION_FORM", cfg);
+        if (q.includes("step=brief")) return executePreset("B6_BRIEF_SECTION", cfg);
         return executePreset("B5_CLEAN_V1_FULL", cfg);
       }
       if (p.includes("/task-approvals")) return executePreset("B7_CLIENT_RETURN", cfg);
@@ -919,28 +1177,34 @@
       if (p.includes("/collaborators")) return executePreset("AD_HOC_PARTNER", cfg);
       if (p.includes("/survey")) return executePreset("AD_HOC_SURVEY", cfg);
       if (p.includes("/campaigns")) return executePreset("AD_HOC_OUT_OF_SCOPE", cfg);
-      if (p.includes("/tasks")) return executePreset("AD_HOC_QUICK_TASK", cfg);
+      if (p.includes("/tasks")) return executePreset("B4_SUBTASK_NOTE", cfg);
       return { ok: false, error: "Màn hình này không có biểu mẫu cần điền." };
     }
 
     return { ok: false, error: "Chưa hỗ trợ mã thao tác: " + presetId };
   }
 
-  // Expose direct API for fallback scripting calls
   window.__BH_CONTENT_KIT__ = {
     executePreset: executePreset,
     captureLiveIds: captureLiveIds
   };
 
-  // Listen to ISOLATED content script requests via CustomEvent
   window.addEventListener("__bh_kit_cmd__", async function (ev) {
     const detail = (ev && ev.detail) || {};
     const reqId = detail.reqId;
     const cmd = detail.cmd;
     try {
       let result;
-      if (cmd === "CAPTURE_IDS") {
-        result = { ok: true, ids: captureLiveIds(), origin: window.location.origin, pathname: window.location.pathname, search: window.location.search };
+      if (cmd === "PING") {
+        result = { ok: true, ready: true };
+      } else if (cmd === "CAPTURE_IDS") {
+        result = {
+          ok: true,
+          ids: captureLiveIds(),
+          origin: window.location.origin,
+          pathname: window.location.pathname,
+          search: window.location.search
+        };
       } else if (cmd === "RUN_PRESET") {
         result = await executePreset(detail.presetId, detail.payload);
       } else {
