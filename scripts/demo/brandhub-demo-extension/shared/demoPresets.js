@@ -1,5 +1,5 @@
 /**
- * FPTU Campaign Content Kit — Canonical Demo Dataset & Screen Context Rules (v1.1.1)
+ * FPTU Campaign Content Kit — Canonical Demo Dataset, B1–B12 Roadmap & Context Rules (v1.2.0)
  * 100% Parity with selenium_demo_monitor.py & brandhub_manual_demo_kit.html.
  * Strictly aligned with BrandHub 6 Canonical Roles (Guest, Owner, Manager, Creator, Client, Admin),
  * 4 Social Platforms (Facebook, Instagram, TikTok, Threads), and SePay (VietQR).
@@ -271,6 +271,37 @@
     { label: "Bảng giá Tín dụng AI (/admin/credit-prices)", role: "Admin", route: "/admin/credit-prices" }
   ];
 
+  /**
+   * Lộ trình chuẩn 12 bước (B1 -> B12) khớp 100% với selenium_demo_monitor.py
+   */
+  const DEMO_FLOW_STEPS = [
+    { code: "B1", role: "Owner", title: "Danh mục 7 Gói & Tạo gói 85M", hint: "Điền Gói Thạc sĩ FPT -> Lưu gói", route: "/agency/{agency_id}/media-packages" },
+    { code: "B2", role: "Manager", title: "Chiến dịch 4 tuần & Việc phát sinh", hint: "3 bước Brief, Timeline 19 mục, 6 Đối tác", route: "/workspaces/{workspace_id}/campaigns" },
+    { code: "B3", role: "Manager", title: "20 Công việc & 5 Subtask Tuần 3", hint: "Mở [Tuần 3 - Bài trọng điểm] & Subtask", route: "/workspaces/{workspace_id}/tasks" },
+    { code: "B4", role: "Creator", title: "Soạn thảo & AI tạo 3 phương án", hint: "Điền AI Caption -> Tạo & chèn vào bài", route: "/workspaces/{workspace_id}/editor?taskId={task_id}&step=caption" },
+    { code: "B5", role: "Creator", title: "Kiểm duyệt vi phạm & Nộp bản v1", hint: "Câu vi phạm -> Bản sạch v1 + 6 thẻ -> Nộp", route: "/workspaces/{workspace_id}/editor?taskId={task_id}&step=caption" },
+    { code: "B6", role: "Manager", title: "Duyệt nội bộ phần Nội dung (v1)", hint: "Cửa sổ Manager bấm Duyệt phần v1", route: "/workspaces/{workspace_id}/task-approvals?task={task_id}" },
+    { code: "B7", role: "Client", title: "Client góp ý Học bổng & Trả lại", hint: "Client Trả lại -> Manager bấm Mở khóa v2", route: "/workspaces/{workspace_id}/task-approvals?task={task_id}" },
+    { code: "B8", role: "Creator", title: "Bổ sung Học bổng 50%–100% & OJT (v2)", hint: "Bấm số 4 Bổ sung v2 -> Nộp lại & xem Diff", route: "/workspaces/{workspace_id}/editor?taskId={task_id}&step=caption" },
+    { code: "B9", role: "Client", title: "Manager & Client duyệt chốt bản v2", hint: "Manager duyệt v2 -> Client duyệt chốt", route: "/workspaces/{workspace_id}/task-approvals?task={task_id}" },
+    { code: "B10", role: "Creator", title: "Đăng ngay đa nền tảng & Lịch 4 tuần", hint: "Facebook · Instagram · Threads -> Lịch", route: "/workspaces/{workspace_id}/posts/{post_id}" },
+    { code: "B11", role: "Owner", title: "Nạp 10 Credits (2.000đ) SePay VietQR", hint: "Sinh mã VietQR thật & quét thanh toán", route: "/agency/{agency_id}/credit" },
+    { code: "B12", role: "Admin", title: "Doanh thu toàn cục & Kiểm duyệt", hint: "Xem Doanh thu & Hàng đợi kiểm duyệt", route: "/admin?view=revenue" }
+  ];
+
+  function inferFlowStepCode(pathname) {
+    const p = String(pathname || "");
+    if (/\/agency\/[^/]+\/media-packages/.test(p) || /\/workspaces\/[^/]+\/media-package/.test(p)) return "B1";
+    if (/\/workspaces\/[^/]+\/campaigns/.test(p)) return "B2";
+    if (/\/workspaces\/[^/]+\/tasks/.test(p) && !/\/survey/.test(p)) return "B3";
+    if (/\/workspaces\/[^/]+\/editor/.test(p)) return "B4";
+    if (/\/workspaces\/[^/]+\/task-approvals/.test(p)) return "B6";
+    if (/\/workspaces\/[^/]+\/(posts|calendar|dashboard|social-accounts)/.test(p)) return "B10";
+    if (/\/agency\/[^/]+\/credit/.test(p) || /\/subscription/.test(p)) return "B11";
+    if (p.startsWith("/admin")) return "B12";
+    return "";
+  }
+
   function resolveRoute(template, customIds) {
     const ids = Object.assign({}, DEFAULT_IDS, customIds || {});
     return String(template || "").replace(/\{([a-z_]+)\}/g, function (_, key) {
@@ -441,6 +472,8 @@
     TEXTS: TEXTS,
     AD_HOC_PACKS: AD_HOC_PACKS,
     QA_LINKS: QA_LINKS,
+    DEMO_FLOW_STEPS: DEMO_FLOW_STEPS,
+    inferFlowStepCode: inferFlowStepCode,
     resolveRoute: resolveRoute,
     matchScreenContext: matchScreenContext
   };

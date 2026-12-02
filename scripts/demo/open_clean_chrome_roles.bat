@@ -55,6 +55,11 @@ timeout /t 1 /nobreak >nul
 set "KIT_DIR=%~dp0"
 set "KIT_URL=file:///%KIT_DIR:\=/%brandhub_manual_demo_kit.html?url=%APP_URL%"
 
+:: Tu dong bat ngam Local DB Helper (:3998) neu chua chay de nut Reset/Seed trong Extension hoat dong ngay
+if exist "%KIT_DIR%demo_extension_helper.py" (
+    powershell -NoProfile -Command "if (-not (Get-NetTCPConnection -LocalPort 3998 -State Listen -ErrorAction SilentlyContinue)) { Start-Process python -ArgumentList '-X','utf8','%KIT_DIR%demo_extension_helper.py' -WindowStyle Minimized }" >nul 2>&1
+)
+
 start "" "%CHROME_EXE%" --user-data-dir="%PROFILE_ROOT%\03_Creator" --no-first-run --no-default-browser-check --new-window "%APP_URL%/workspaces/%WS_ID%/editor?taskId=%TASK_ID%&step=caption" "%APP_URL%/workspaces/%WS_ID%/tasks" "%APP_URL%/workspaces/%WS_ID%/posts/d7e00000-0000-4000-8000-000000000401" "%APP_URL%/workspaces/%WS_ID%/calendar" "%APP_URL%/workspaces/%WS_ID%/dashboard"
 timeout /t 1 /nobreak >nul
 

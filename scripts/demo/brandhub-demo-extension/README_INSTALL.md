@@ -1,14 +1,16 @@
-# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.1.1)
+# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.2.0)
 
-Extension hỗ trợ **điền dữ liệu mẫu 1 chạm ngay trong tab trình duyệt** (không dùng Selenium / không có cảnh báo kiểm thử tự động) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**, đồng bộ 100% nội dung với `selenium_demo_monitor.py` và `brandhub_manual_demo_kit.html`.
+Extension hỗ trợ **điền dữ liệu mẫu 1 chạm**, **lộ trình `B1 → B12`** và **nút `Reset về B1` / `Nạp dữ liệu mẫu SE08 (Seed 6 bước)` ngay trong Popup** (giống hệt `selenium_demo_monitor.py` nhưng **0% Selenium / không có cảnh báo kiểm thử tự động**) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**.
 
 ---
 
 ## 1. Tương thích đa trình duyệt & Mở nhanh 1 chạm (0 bước cài tay)
 
-- **Cách nhanh nhất (Khuyên dùng — 0 bước cài thủ công)**:
+- **Cách nhanh nhất (Khuyên dùng — tự bật luôn cả Extension lẫn DB Helper `:3998`)**:
   - Nhấp đúp **`open_clean_edge_roles_with_extension.bat`** (Production `https://brandhub.id.vn`) hoặc **`open_clean_edge_roles_local.bat`** (Local `http://localhost:3000`).
-  - Script tự động mở **6 cửa sổ Microsoft Edge / Brave sạch cho 6 vai trò** và **tự nạp sẵn Extension vào cả 6 cửa sổ ngay lập tức** (không cần vào trang quản lý tiện ích!).
+  - Script tự động:
+    1. Bật ngầm cầu nối `demo_extension_helper.py` (`127.0.0.1:3998`) để nút **Reset / Nạp mẫu** trong Extension sẵn sàng ngay.
+    2. Mở **6 cửa sổ Microsoft Edge / Brave sạch cho 6 vai trò** và **tự nạp sẵn Extension vào cả 6 cửa sổ** (không cần vào trang quản lý tiện ích!).
 - **Cài thủ công trên bất kỳ trình duyệt nào**:
 
 | Trình duyệt | Địa chỉ mở trang Tiện ích | Cách nạp thư mục `brandhub-demo-extension` |
@@ -52,14 +54,11 @@ Extension hỗ trợ **điền dữ liệu mẫu 1 chạm ngay trong tab trình 
 
 ---
 
-## 3. Reset dữ liệu nháp an toàn trên Production (Chỉ riêng `SE08 Digital Agency`)
+## 3. Nút Reset & Nạp dữ liệu mẫu SE08 ngay trong Popup Extension (Tab `Dữ liệu`)
 
-Khi tập dượt thử trên Production (`https://brandhub.id.vn`) xong và muốn đưa riêng kịch bản của nhóm `SE08 Digital Agency` về trạng thái sạch ban đầu trước giờ bảo vệ **mà tuyệt đối không chạm vào bất kỳ Agency/User/Gói cước nào của khách hàng thật**, sử dụng script phẫu thuật riêng:
+Bấm vào biểu tượng Extension **BH** trên thanh công cụ trình duyệt → chọn tab **`Dữ liệu`**:
+1. **`1. Kiểm tra trạng thái SE08 (Dry-run)`**: Đọc trạng thái `TASK_1`, `POST.CAPTION`, số gói/việc nháp và số lượng Agency ngoài `SE08` đang được khóa bảo vệ (không ghi DB).
+2. **`2. Reset kịch bản SE08 về B1 (1.5 giây)`**: Xóa sạch dữ liệu nháp tập dượt bên trong riêng `SE08 Digital Agency`, khôi phục `TASK_1` về `DRAFT`, bảo toàn 100% khách hàng thật & OAuth `v2`, đồng thời **tự động tải lại toàn bộ tab BrandHub đang mở** giống hệt `selenium_demo_monitor.py`.
+3. **`3. Nạp bộ dữ liệu mẫu SE08 (Seed 6 bước)`**: Chạy `prepare_demo_data_template.py --apply --production-safe` (0 lệnh `ALTER TABLE`, kiểm chứng vân tay bảo vệ khách hàng khác) kèm thanh tiến trình trực tiếp `Bước 1/6 → 6/6` để khởi tạo đủ 7 gói, Chiến dịch 4 tuần, 20 công việc và Key Visuals.
 
-```bash
-# Bước 1: Chạy chế độ kiểm tra trước (Dry-run mặc định, KHÔNG ghi DB)
-python reset_se08_production_safe.py
-
-# Bước 2: Xác nhận reset chỉ riêng SE08 Digital Agency (359a1839-18c7-48e2-8a68-f5f68c3375b6)
-python reset_se08_production_safe.py --apply
-```
+*(Nếu bạn mở trình duyệt thủ công không qua file `.bat`, chỉ cần nhấp đúp `start_extension_db_helper.bat` hoặc chạy `python demo_extension_helper.py` để bật cầu nối cục bộ `127.0.0.1:3998`).*

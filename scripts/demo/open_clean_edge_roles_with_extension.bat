@@ -51,15 +51,21 @@ if not exist "%EXT_DIR%\manifest.json" (
 echo ================================================================================
 echo   KHOI DONG 6 CUA SO %BROWSER_NAME% SACH + EXTENSION DIEN NHANH 1 CHAM
 echo   Dia chi he thong : %APP_URL%
-echo   Extension        : FPTU Campaign Content Kit (v1.1.1 - Nap tu dong!)
+echo   Extension        : FPTU Campaign Content Kit (v1.2.0 - Nap tu dong + Reset/Seed!)
+echo   DB Helper (:3998): Tu dong bat ngam cho tab "Du lieu" (Reset B1 / Seed 6 buoc)
 echo   Mat khau chung   : Password123
 echo   - Cua so 1 (Owner)   : letritrung2605@gmail.com         (Le Tri Trung)
 echo   - Cua so 2 (Manager) : nguyenthanhloc20092004@gmail.com (Nguyen Thanh Loc)
 echo   - Cua so 3 (Creator) : chontem123@gmail.com             (Nguyen Chon Phuoc)
 echo   - Cua so 4 (Client)  : winhtuan@gmail.com               (Ban Tuyen sinh DH FPT)
 echo   - Cua so 5 (Admin)   : admin@brandhub.com               (Quan tri vien BrandHub)
-echo   - Cua so 6 (Guest)   : Trang bao gia & Khao sat cong khai
+echo   - Cua so 6 (Guest)   : Trang bao gia ^& Khao sat cong khai
 echo ================================================================================
+
+:: Tu dong bat ngam Local DB Helper (:3998) neu chua chay de nut Reset/Seed trong Extension hoat dong ngay
+if exist "%KIT_DIR%demo_extension_helper.py" (
+    powershell -NoProfile -Command "if (-not (Get-NetTCPConnection -LocalPort 3998 -State Listen -ErrorAction SilentlyContinue)) { Start-Process python -ArgumentList '-X','utf8','%KIT_DIR%demo_extension_helper.py' -WindowStyle Minimized }" >nul 2>&1
+)
 
 :: Mo theo thu tu nguoc de Cua so 1 (Owner - B1) nam tren cung san sang bat dau
 start "" "%BROWSER_EXE%" --user-data-dir="%PROFILE_ROOT%\06_Guest" --load-extension="%EXT_DIR%" --no-first-run --no-default-browser-check --new-window "%APP_URL%/" "%APP_URL%/packages/share/goi-tuyen-sinh-dh-fpt-2027" "%APP_URL%/public/surveys/khao-sat-chon-nganh-fptu-2027" "%APP_URL%/academy"

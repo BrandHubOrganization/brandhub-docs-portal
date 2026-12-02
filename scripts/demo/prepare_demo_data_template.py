@@ -1541,17 +1541,33 @@ def build_sql_preview_text(bundle: dict[str, Any]) -> str:
     )
 
 
-def apply_postgres(pg_uri: str, bundle: dict[str, Any]) -> dict[str, str]:
+def apply_postgres(pg_uri: str, bundle: dict[str, Any], production_safe: bool = False) -> dict[str, str]:
     try:
         import psycopg2
     except ImportError as exc:
         raise RuntimeError("Cần cài đặt psycopg2-binary: pip install psycopg2-binary") from exc
+
+    def _ext_fp(cur_obj: Any) -> tuple[Any, ...]:
+        cur_obj.execute(
+            "SELECT COUNT(*), COALESCE(MD5(STRING_AGG(id::text || ':' || COALESCE(updated_at::text, ''), '|' ORDER BY id)), 'empty') "
+            "FROM agencies WHERE id <> %s::uuid;",
+            (AGENCY_ID,),
+        )
+        ag_fp = cur_obj.fetchone()
+        cur_obj.execute(
+            "SELECT COUNT(*), COALESCE(MD5(STRING_AGG(id::text || ':' || COALESCE(updated_at::text, ''), '|' ORDER BY id)), 'empty') "
+            "FROM workspaces WHERE agency_id <> %s::uuid;",
+            (AGENCY_ID,),
+        )
+        ws_fp = cur_obj.fetchone()
+        return (ag_fp, ws_fp)
 
     resolved_ids = dict(PG_USER_IDS)
     conn = psycopg2.connect(pg_uri)
     try:
         with conn:
             with conn.cursor() as cur:
+                fp_before = _ext_fp(cur) if production_safe else None
                 # 1. Cập nhật thông tin chuẩn cho 7 tài khoản (hỗ trợ cả DB có sẵn Gmail thật lẫn DB @demo.brandhub.test hoặc DB mới hoàn toàn)
                 # avatar_url là varchar(255) nên dùng đường dẫn tĩnh /demo-assets/..., KHÔNG nhúng data URI base64 (sẽ vượt 255 ký tự).
                 for key, acc in DEMO_ACCOUNTS.items():
@@ -2950,39 +2966,40 @@ def apply_postgres(pg_uri: str, bundle: dict[str, Any]) -> dict[str, str]:
                             (java_name_uuid_from_bytes(f"ws-member:{cw_id}:{m_uid}"), cw_id, m_uid, m_role, owner_id),
                         )
 
-                # 19. Đồng bộ Gói cước STUDIO (0đ / 99k / 299k - tối đa 3 thành viên) & AGENCY (BASIC 0đ / PLUS 990.000 VNĐ/tháng / ENTERPRISE 3.990.000 VNĐ/tháng khớp Migration SQL & Slide 10), Doanh thu SePay (SEEPAY), Hóa đơn & Sổ cái AI Credit chuẩn xác 100%
-                cur.execute("ALTER TABLE IF EXISTS storage_addon_subscriptions ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT now();")
-                cur.execute("ALTER TABLE agencies ADD COLUMN IF NOT EXISTS company_type VARCHAR(20) NOT NULL DEFAULT 'AGENCY';")
-                cur.execute("ALTER TABLE agencies DROP CONSTRAINT IF EXISTS chk_agencies_company_type;")
-                cur.execute("ALTER TABLE agencies ADD CONSTRAINT chk_agencies_company_type CHECK (company_type IN ('AGENCY', 'PERSONAL'));")
-                cur.execute("ALTER TABLE billing_plan_versions DROP CONSTRAINT IF EXISTS billing_plan_versions_code_check;")
-                cur.execute(
-                    "ALTER TABLE billing_plan_versions ADD CONSTRAINT billing_plan_versions_code_check "
-                    "CHECK (code IN ('PERSONAL', 'BASIC', 'PLUS', 'ENTERPRISE', 'STUDIO_FREE', 'STUDIO_PLUS', 'STUDIO_PRO'));"
-                )
-                cur.execute(
-                    """
-                    INSERT INTO billing_plan_versions (
-                        id, code, version, display_name, price_monthly, currency,
-                        max_active_workspaces, max_internal_members, max_clients,
-                        storage_limit_bytes, monthly_ai_credits, max_concurrent_ai_jobs,
-                        version_retention_days, trash_retention_days, activity_retention_days, features, is_sellable
-                    ) VALUES (
-                        %s::uuid, 'STUDIO_FREE', 1, 'Studio Free', 0, 'VND',
-                        1, 1, 0, 2147483648, 100, 1, 7, 7, 30,
-                        '{"product_line":"STUDIO","newsletter_email_quota":0,"support_level":"STANDARD_TICKET","early_renewal":"NONE","downgrade_allowed":false}'::jsonb,
-                        TRUE
-                    ) ON CONFLICT (code, version) DO NOTHING;
-                    """,
-                    (java_name_uuid_from_bytes("sellable-plan-ver:STUDIO_FREE"),),
-                )
+                # 19. Đồng bộ Gói cước STUDIO & AGENCY, Doanh thu SePay (SEEPAY), Hóa đơn & Sổ cái AI Credit chuẩn xác 100%
                 sepay_merchant = load_default_sepay_merchant()
-                for p_code, p_disp, p_price, p_ws, p_mem, p_cli, p_store, p_cred, p_conc, p_ver_ret, p_trash_ret, p_act_ret, p_feat, c3, c6, c12 in [
+                if not production_safe:
+                    cur.execute("ALTER TABLE IF EXISTS storage_addon_subscriptions ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT now();")
+                    cur.execute("ALTER TABLE agencies ADD COLUMN IF NOT EXISTS company_type VARCHAR(20) NOT NULL DEFAULT 'AGENCY';")
+                    cur.execute("ALTER TABLE agencies DROP CONSTRAINT IF EXISTS chk_agencies_company_type;")
+                    cur.execute("ALTER TABLE agencies ADD CONSTRAINT chk_agencies_company_type CHECK (company_type IN ('AGENCY', 'PERSONAL'));")
+                    cur.execute("ALTER TABLE billing_plan_versions DROP CONSTRAINT IF EXISTS billing_plan_versions_code_check;")
+                    cur.execute(
+                        "ALTER TABLE billing_plan_versions ADD CONSTRAINT billing_plan_versions_code_check "
+                        "CHECK (code IN ('PERSONAL', 'BASIC', 'PLUS', 'ENTERPRISE', 'STUDIO_FREE', 'STUDIO_PLUS', 'STUDIO_PRO'));"
+                    )
+                    cur.execute(
+                        """
+                        INSERT INTO billing_plan_versions (
+                            id, code, version, display_name, price_monthly, currency,
+                            max_active_workspaces, max_internal_members, max_clients,
+                            storage_limit_bytes, monthly_ai_credits, max_concurrent_ai_jobs,
+                            version_retention_days, trash_retention_days, activity_retention_days, features, is_sellable
+                        ) VALUES (
+                            %s::uuid, 'STUDIO_FREE', 1, 'Studio Free', 0, 'VND',
+                            1, 1, 0, 2147483648, 100, 1, 7, 7, 30,
+                            '{"product_line":"STUDIO","newsletter_email_quota":0,"support_level":"STANDARD_TICKET","early_renewal":"NONE","downgrade_allowed":false}'::jsonb,
+                            TRUE
+                        ) ON CONFLICT (code, version) DO NOTHING;
+                        """,
+                        (java_name_uuid_from_bytes("sellable-plan-ver:STUDIO_FREE"),),
+                    )
+                for p_code, p_disp, p_price, p_ws, p_mem, p_cli, p_store, p_cred, p_conc, p_ver_ret, p_trash_ret, p_act_ret, p_feat, c3, c6, c12 in ([] if production_safe else [
                     ("STUDIO_PLUS", "Studio Plus", 99000, 3, 1, 0, 5368709120, 900, 1, 30, 30, 90, '{"product_line":"STUDIO","newsletter_email_quota":0,"support_level":"STANDARD_TICKET","early_renewal":"AGENCY_PLUS_RENEWAL","downgrade_allowed":false}', 279000, 529000, 949000),
                     ("STUDIO_PRO", "Studio Pro", 299000, 10, 3, 0, 32212254720, 2400, 2, 90, 30, 180, '{"product_line":"STUDIO","newsletter_email_quota":0,"support_level":"STANDARD_TICKET","early_renewal":"AGENCY_PLUS_RENEWAL","downgrade_allowed":false}', 849000, 1599000, 2869000),
                     ("PLUS", "Plus", 990000, 10, 15, 50, 100000000000, 5000, 3, 90, 30, 180, '{"product_line":"AGENCY","newsletter_email_quota":10000,"support_level":"PRIORITY","early_renewal":"AGENCY_PLUS_RENEWAL","downgrade_allowed":false}', 2790000, 5290000, 9490000),
                     ("ENTERPRISE", "Enterprise Agency", 3990000, 50, 50, 200, 500000000000, 25000, 10, 365, 90, 365, '{"product_line":"AGENCY","newsletter_email_quota":100000,"support_level":"DEDICATED","early_renewal":"NONE","downgrade_allowed":false}', 11390000, 21490000, 38290000),
-                ]:
+                ]):
                     cur.execute(
                         "SELECT id, version, price_monthly, storage_limit_bytes, max_internal_members, monthly_ai_credits FROM billing_plan_versions WHERE code = %s AND is_sellable = TRUE AND price_monthly IS NOT NULL AND price_monthly > 0 ORDER BY version DESC LIMIT 1;",
                         (p_code,),
@@ -3655,6 +3672,12 @@ def apply_postgres(pg_uri: str, bundle: dict[str, Any]) -> dict[str, str]:
                         "UPDATE workspace_credit_usage SET used = %s WHERE agency_id = %s::uuid AND workspace_id = %s::uuid AND period_id = %s::uuid;",
                         (total_seeded_used, AGENCY_ID, WORKSPACE_ID, actual_usage_period_id),
                     )
+
+                if production_safe and fp_before is not None:
+                    fp_after = _ext_fp(cur)
+                    if fp_before != fp_after:
+                        conn.rollback()
+                        raise RuntimeError(f"PHÁT HIỆN SAI LỆCH VÂN TAY NGOÀI SE08 KHI SEED: {fp_before} != {fp_after}")
 
         print("[OK] Đã đồng bộ PostgreSQL thành công (SE08 Digital Agency, 7 Gói đa ngành, Chiến dịch ĐH FPT 2027 4 tuần).")
     finally:
@@ -6657,6 +6680,7 @@ def main() -> None:
     default_redis_url = load_default_redis_url()
     parser = argparse.ArgumentParser(description="Prepare BrandHub FPT University 2027 4-Week Live Demo Data")
     parser.add_argument("--apply", action="store_true", help="Thực thi trực tiếp vào PostgreSQL, MongoDB và Redis")
+    parser.add_argument("--production-safe", action="store_true", help="Không chạy DDL (ALTER TABLE) và kiểm chứng vân tay bảo vệ các Agency ngoài SE08")
     parser.add_argument("--clean", action="store_true", help="Xóa sạch toàn bộ dữ liệu mẫu và dữ liệu phát sinh sau khi demo")
     parser.add_argument("--pg-uri", default=default_pg_uri, help="PostgreSQL connection URI")
     parser.add_argument("--mongo-uri", default=default_mongo_uri, help="MongoDB connection URI")
@@ -6703,15 +6727,16 @@ def main() -> None:
         return
 
     _stage(2, 6, "Nạp PostgreSQL (agency, gói, chiến dịch, công việc)")
-    resolved_ids = apply_postgres(args.pg_uri, pg_bundle)
+    resolved_ids = apply_postgres(args.pg_uri, pg_bundle, production_safe=bool(args.production_safe))
     _stage(3, 6, "Dựng dữ liệu MongoDB (bài đăng, tài liệu, chat)")
     live_mongo_bundle = build_mongo_bundle(resolved_ids, now)
     _stage(4, 6, "Nạp MongoDB")
     apply_mongo(args.mongo_uri, args.mongo_db, live_mongo_bundle, resolved_ids["CLIENT"])
     _stage(5, 6, "Đồng bộ DB phụ local (nếu có)")
-    _try_secondary_local_env_targets(
-        args.pg_uri, args.mongo_uri, args.mongo_db, pg_bundle, now, clean_mode=False
-    )
+    if not args.production_safe:
+        _try_secondary_local_env_targets(
+            args.pg_uri, args.mongo_uri, args.mongo_db, pg_bundle, now, clean_mode=False
+        )
     _stage(6, 6, "Nạp xu hướng Redis")
     apply_redis_trends(args.redis_url, now)
 

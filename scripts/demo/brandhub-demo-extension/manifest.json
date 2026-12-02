@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "FPTU Campaign Content Kit",
   "short_name": "Content Kit",
-  "version": "1.1.1",
-  "description": "Bộ dữ liệu mẫu 1 chạm cho kịch bản chiến dịch Tuyển sinh Đại học FPT 2027 (SE08 Digital Agency) trên Local & Production.",
+  "version": "1.2.0",
+  "description": "Bộ dữ liệu mẫu 1 chạm, lộ trình B1–B12 & Reset/Seed an toàn cho chiến dịch Tuyển sinh ĐH FPT 2027 (SE08 Digital Agency).",
   "permissions": [
     "activeTab",
     "scripting",
@@ -14,7 +14,9 @@
     "https://brandhub.id.vn/*",
     "https://*.brandhub.id.vn/*",
     "http://localhost:3000/*",
-    "http://127.0.0.1:3000/*"
+    "http://127.0.0.1:3000/*",
+    "http://127.0.0.1:3998/*",
+    "http://localhost:3998/*"
   ],
   "browser_specific_settings": {
     "gecko": {

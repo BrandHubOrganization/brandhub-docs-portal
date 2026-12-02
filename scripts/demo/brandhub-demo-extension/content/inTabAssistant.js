@@ -17,7 +17,8 @@
     showInTabPill: true,
     typewriter: false,
     password: "Password123",
-    customIds: {}
+    customIds: {},
+    completedSteps: []
   };
 
   // Tab-local expanded state so minimizing one role window does NOT collapse other role windows
@@ -150,6 +151,7 @@
     clearTimeout(statusTimer);
     if (res && res.ok) {
       statusState = { actionId: presetId, ok: true, text: res.label || "Đã điền" };
+      markCurrentFlowDone(presetId);
     } else {
       statusState = {
         actionId: presetId,
@@ -462,6 +464,44 @@
       color: var(--ok-text);
       font-weight: 600;
     }
+    .flow-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 9px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .flow-next-txt {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .flow-next-txt strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .flow-jump-btn {
+      height: 20px;
+      padding: 0 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .flow-jump-btn:hover {
+      background: var(--bg-hover);
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -495,6 +535,43 @@
 
   function getContext() {
     return PRESETS.matchScreenContext(window.location.pathname, window.location.search);
+  }
+
+  function markCurrentFlowDone(presetId) {
+    const mapByPreset = {
+      B1_CREATE_PACKAGE: "B1",
+      AD_HOC_OUT_OF_SCOPE: "B2",
+      B4_SUBTASK_NOTE: "B3",
+      B4_AI_CAPTION_FORM: "B4",
+      B5_CLEAN_V1_FULL: "B5",
+      B7_CLIENT_RETURN: "B7",
+      B7_MANAGER_UNLOCK_V2: "B7",
+      B8_APPEND_V2: "B8",
+      B11_CREDIT_TOPUP_10: "B11"
+    };
+    const code = mapByPreset[presetId] || (PRESETS.inferFlowStepCode && PRESETS.inferFlowStepCode(window.location.pathname)) || "";
+    if (!code) return;
+    const list = Array.isArray(settings.completedSteps) ? settings.completedSteps.slice() : [];
+    if (!list.includes(code)) {
+      list.push(code);
+      settings.completedSteps = list;
+      saveSettings();
+    }
+  }
+
+  function getNextFlowHint() {
+    const steps = PRESETS.DEMO_FLOW_STEPS || [];
+    if (!steps.length) return null;
+    const curCode = (PRESETS.inferFlowStepCode && PRESETS.inferFlowStepCode(window.location.pathname)) || "";
+    if (!curCode) return null;
+    const done = Array.isArray(settings.completedSteps) ? settings.completedSteps : [];
+    let curIdx = steps.findIndex((s) => s.code === curCode);
+    if (curCode === "B4" && done.includes("B7")) curIdx = 7; // B8 on /editor
+    else if (curCode === "B4" && done.includes("B4")) curIdx = 4; // B5 on /editor
+    else if (curCode === "B6" && done.includes("B8")) curIdx = 8; // B9 on /task-approvals
+    else if (curCode === "B6" && done.includes("B6")) curIdx = 6; // B7 on /task-approvals
+    if (curIdx < 0 || curIdx >= steps.length - 1) return null;
+    return { current: steps[curIdx], next: steps[curIdx + 1] };
   }
 
   function render() {
@@ -577,6 +654,20 @@
           ? `<div class="status-note ok" role="status">${esc(statusState.text === "Đang điền..." ? "Đang mở khóa sửa v2..." : "✓ " + statusState.text)}</div>`
           : "";
 
+    const flowHint = !isLogin ? getNextFlowHint() : null;
+    const flowFootHtml = flowHint
+      ? `
+        <div class="flow-foot">
+          <span class="flow-next-txt" title="${esc(flowHint.next.title + " (" + flowHint.next.role + ")")}">
+            Tiếp: <strong>${esc(flowHint.next.code)} · ${esc(flowHint.next.role)}</strong>
+          </span>
+          <button type="button" class="flow-jump-btn" id="bh-next-step-btn" title="Mở màn hình ${esc(flowHint.next.code)} (Giữ Shift để mở ngay tại tab này nếu khác vai trò)" aria-label="Chuyển tới bước ${esc(flowHint.next.code)}">
+            ${esc(flowHint.current.role === flowHint.next.role ? "Mở " + flowHint.next.code + " →" : "Xem " + flowHint.next.code)}
+          </button>
+        </div>
+      `
+      : "";
+
     rootWrap.innerHTML = `
       <div class="panel" role="region" aria-label="Bảng điền nhanh FPTU Content Kit">
         <div class="panel-head" id="bh-drag-handle">
@@ -593,8 +684,32 @@
           ${actionsHtml}
           ${noteHtml}
         </div>
+        ${flowFootHtml}
       </div>
     `;
+
+    const nextStepBtn = shadow.getElementById("bh-next-step-btn");
+    if (nextStepBtn && flowHint) {
+      nextStepBtn.addEventListener("click", function (ev) {
+        const sameRole = flowHint.current.role === flowHint.next.role;
+        if (sameRole || (ev && ev.shiftKey)) {
+          const ids = Object.assign({}, PRESETS.DEFAULT_IDS, settings.customIds || {});
+          window.location.assign(PRESETS.resolveRoute(flowHint.next.route, ids));
+        } else {
+          clearTimeout(statusTimer);
+          statusState = {
+            actionId: "__FLOW_HINT__",
+            ok: true,
+            text: "Qua cửa sổ " + flowHint.next.role + " (" + flowHint.next.code + ")"
+          };
+          render();
+          statusTimer = setTimeout(function () {
+            statusState = { actionId: "", ok: true, text: "" };
+            render();
+          }, 2600);
+        }
+      });
+    }
 
     shadow.querySelectorAll("[data-act]").forEach(function (btn) {
       btn.addEventListener("click", function (ev) {
