@@ -299,17 +299,19 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
             ]
             all_extra_task_ids = sorted(set(extra_pg_tasks + extra_mongo_tasks))
 
-            extra_mongo_posts = [
-                str(d["_id"])
+            raw_extra_posts = [
+                d["_id"]
                 for d in db.posts.find({"workspace_id": WORKSPACE_ID, "_id": {"$nin": seeded_post_ids}}, {"_id": 1})
             ]
-            extra_materials = [
-                str(d["_id"])
+            extra_mongo_posts = [str(x) for x in raw_extra_posts]
+            raw_extra_materials = [
+                d["_id"]
                 for d in db.materials.find(
                     {"workspace_id": WORKSPACE_ID, "_id": {"$not": {"$regex": "^d7e00000-0000-4000-8000-"}}},
                     {"_id": 1},
                 )
             ]
+            extra_materials = [str(x) for x in raw_extra_materials]
             extra_video_projects = db.video_projects.count_documents(
                 {"$or": [{"workspaceId": WORKSPACE_ID}, {"workspace_id": WORKSPACE_ID}, {"_id": {"$regex": f"^{WORKSPACE_ID}:"}}]}
             )
@@ -563,16 +565,16 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
             db.posts.delete_many({"workspace_id": WORKSPACE_ID, "task_id": {"$in": all_extra_task_ids}})
             db.tasks.delete_many({"workspaceId": WORKSPACE_ID, "_id": {"$in": all_extra_task_ids}})
 
-        if extra_mongo_posts:
-            db.posts.delete_many({"workspace_id": WORKSPACE_ID, "_id": {"$in": extra_mongo_posts}})
+        if raw_extra_posts:
+            db.posts.delete_many({"workspace_id": WORKSPACE_ID, "_id": {"$in": raw_extra_posts}})
             db.post_versions.delete_many({"workspace_id": WORKSPACE_ID, "post_id": {"$in": extra_mongo_posts}})
             db.publish_logs.delete_many({"workspace_id": WORKSPACE_ID, "post_id": {"$in": extra_mongo_posts}})
 
         # Dọn các file cảnh quay / video xuất bản tập dượt & dự án Video Space nháp trong WORKSPACE_ID (bảo toàn 15 file gốc d7e00000-...)
-        if extra_materials:
+        if raw_extra_materials:
             db.material_references.delete_many({"workspace_id": WORKSPACE_ID, "material_id": {"$in": extra_materials}})
             db.material_versions.delete_many({"workspace_id": WORKSPACE_ID, "material_id": {"$in": extra_materials}})
-            db.materials.delete_many({"workspace_id": WORKSPACE_ID, "_id": {"$in": extra_materials}})
+            db.materials.delete_many({"workspace_id": WORKSPACE_ID, "_id": {"$in": raw_extra_materials}})
         db.video_projects.delete_many(
             {"$or": [{"workspaceId": WORKSPACE_ID}, {"workspace_id": WORKSPACE_ID}, {"_id": {"$regex": f"^{WORKSPACE_ID}:"}}]}
         )
@@ -714,17 +716,33 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
         db.post_versions.delete_many({"workspace_id": WORKSPACE_ID, "post_id": POST_1_ID, "version": {"$gt": 1}})
         db.publish_logs.delete_many({"workspace_id": WORKSPACE_ID, "post_id": POST_1_ID})
 
-        # Khôi phục VIDEO_TASK_ID (Task Video ngắn mở màn & kết màn 20 phút: tải cảnh quay -> Auto-Edit hiệu ứng -> Đăng FB/IG/TikTok)
-        vid_post_ids_to_unlock = [
-            str(d["_id"]) for d in db.posts.find({"workspace_id": WORKSPACE_ID, "task_id": VIDEO_TASK_ID}, {"_id": 1})
+        # Khôi phục VIDEO_TASK_ID (Task Video ngắn mở màn & kết màn 20 phút: tải cảnh quay -> Auto-Edit hiệu ứng -> Đăng FB/IG thực)
+        raw_vid_post_ids = [
+            d["_id"] for d in db.posts.find({"workspace_id": WORKSPACE_ID, "task_id": VIDEO_TASK_ID}, {"_id": 1})
         ]
+        vid_post_ids_to_unlock = [str(x) for x in raw_vid_post_ids]
+        real_social_docs = list(
+            db.social_accounts.find(
+                {"workspace_id": WORKSPACE_ID, "encrypted_token": {"$regex": r"^v2:"}},
+                {"platform": 1, "status": 1},
+            )
+        )
+        connected_real_video = [
+            p for p in ("FACEBOOK", "INSTAGRAM", "TIKTOK")
+            if any(
+                str(d.get("platform", "")).strip().upper() == p
+                and str(d.get("status", "")).strip().upper() not in ("DISCONNECTED", "EXPIRED")
+                for d in real_social_docs
+            )
+        ]
+        target_video_plats = connected_real_video or ["FACEBOOK", "INSTAGRAM"]
         if vid_task_doc:
             v_subtasks = []
             for st in vid_task_doc.get("subtasks", []):
                 st_c = dict(st)
                 if creator_uid:
                     st_c["assigneeId"] = creator_uid
-                if st_c.get("subtaskRole") == "VIDEO_SCRIPT":
+                if st_c.get("subtaskRole") in ("VIDEO_SCRIPT", "VIDEO_PUBLISH"):
                     st_c["status"] = "FINISHED"
                 else:
                     st_c["status"] = "IN_PROGRESS"
@@ -732,13 +750,8 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                 v_subtasks.append(st_c)
 
             v_meta = dict(vid_task_doc.get("typeMetadata") or {})
-            v_meta["targetPlatforms"] = ["FACEBOOK", "INSTAGRAM", "TIKTOK", "THREADS"]
-            v_meta["platformPlacements"] = {
-                "FACEBOOK": ["REELS"],
-                "INSTAGRAM": ["REELS"],
-                "TIKTOK": ["REELS"],
-                "THREADS": ["FEED"],
-            }
+            v_meta["targetPlatforms"] = target_video_plats
+            v_meta["platformPlacements"] = {p: ["REELS"] for p in target_video_plats}
             v_set: dict[str, Any] = {
                 "name": CANONICAL_VIDEO_TASK_NAME,
                 "status": "IN_PROGRESS",
@@ -776,7 +789,7 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                 ],
             }
             for v_key, v_vis, v_stat, v_cnt in [
-                ("VIDEO.SCRIPT", "OUTPUT", "INTERNAL_APPROVED", vid_script_content),
+                ("VIDEO.SCRIPT", "OUTPUT", "CLIENT_APPROVED", vid_script_content),
                 ("VIDEO.SHOOT", "INTERNAL", "DRAFT", {}),
                 ("VIDEO.EDIT", "OUTPUT", "DRAFT", {}),
                 ("VIDEO.CAPTION", "OUTPUT", "DRAFT", {}),
@@ -822,10 +835,10 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
             db.task_section_events.delete_many({"taskId": VIDEO_TASK_ID})
             db.task_approvals.delete_many({"taskId": VIDEO_TASK_ID})
             db.task_notification_outbox.delete_many({"$or": [{"taskId": VIDEO_TASK_ID}, {"task_id": VIDEO_TASK_ID}]})
-            if vid_post_ids_to_unlock:
+            if raw_vid_post_ids:
                 db.post_versions.delete_many({"workspace_id": WORKSPACE_ID, "post_id": {"$in": vid_post_ids_to_unlock}})
                 db.publish_logs.delete_many({"workspace_id": WORKSPACE_ID, "post_id": {"$in": vid_post_ids_to_unlock}})
-                db.posts.delete_many({"workspace_id": WORKSPACE_ID, "_id": {"$in": vid_post_ids_to_unlock}})
+                db.posts.delete_many({"workspace_id": WORKSPACE_ID, "_id": {"$in": raw_vid_post_ids}})
 
         # Khôi phục trạng thái 3 bài đăng kiểm duyệt Admin (B12) trong WORKSPACE_ID
         for mp_id, mp_stat in [

@@ -4305,7 +4305,7 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
                 (
                     "VIDEO.SCRIPT",
                     "OUTPUT",
-                    "CLIENT_APPROVED" if t_status == "FINISHED" else "INTERNAL_APPROVED",
+                    "CLIENT_APPROVED" if (t_status == "FINISHED" or is_live_video_demo) else "INTERNAL_APPROVED",
                     {
                         "idea": f"<p>{s['description']}</p><p>Nhịp dựng nhanh 15-30 giây dọc 9:16 bắt mắt học sinh THPT khóa 2k9.</p>",
                         "scenes": demo_scenes,
