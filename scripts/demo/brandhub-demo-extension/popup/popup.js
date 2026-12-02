@@ -122,16 +122,17 @@
   async function reloadAllBrandHubTabs() {
     return new Promise(function (resolve) {
       try {
-        extApi.tabs.query({}, function (tabs) {
+        extApi.tabs.query({}, async function (tabs) {
           let count = 0;
-          (tabs || []).forEach(function (t) {
+          for (const t of tabs || []) {
             if (t && t.id && isBrandHubUrl(t.url)) {
               try {
+                await tabsSendMessage(t.id, { type: "CLEAR_LOCAL_DEMO_CACHE" });
                 extApi.tabs.reload(t.id);
                 count++;
               } catch (_) {}
             }
-          });
+          }
           resolve(count);
         });
       } catch (_) {
@@ -418,6 +419,7 @@
           <span class="muted-code">Cùng tab</span>
         </div>
         <div class="chip-row">
+          <button type="button" class="copy-chip" data-nav="/workspaces/{workspace_id}/editor?taskId={video_task_id}&step=production">B0 Task Video</button>
           <button type="button" class="copy-chip" data-nav="/agency/{agency_id}/media-packages">B1 Gói (Owner)</button>
           <button type="button" class="copy-chip" data-nav="/workspaces/{workspace_id}/campaigns">B2 Chiến dịch</button>
           <button type="button" class="copy-chip" data-nav="/workspaces/{workspace_id}/tasks">B3 Công việc</button>
@@ -659,12 +661,12 @@
       ? `
         <div class="stat-grid">
           <div class="stat-cell">
-            <span class="stat-label">TASK_1</span>
-            <span class="stat-val">${esc(a.task_status)}</span>
+            <span class="stat-label">POST (B5)</span>
+            <span class="stat-val">${esc(a.caption_status)}</span>
           </div>
           <div class="stat-cell">
-            <span class="stat-label">POST.CAPTION</span>
-            <span class="stat-val">${esc(a.caption_status)}</span>
+            <span class="stat-label">VIDEO (B0)</span>
+            <span class="stat-val">${esc(a.video_shoot_status || "DRAFT")}</span>
           </div>
           <div class="stat-cell">
             <span class="stat-label">Nháp cần dọn</span>

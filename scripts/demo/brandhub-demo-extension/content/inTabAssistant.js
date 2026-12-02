@@ -829,6 +829,21 @@
         return true;
       }
 
+      if (msg.type === "CLEAR_LOCAL_DEMO_CACHE") {
+        try {
+          const toDelete = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k.startsWith("bh-edit-video:") || k.startsWith("bh.studioQueuedAsset:"))) {
+              toDelete.push(k);
+            }
+          }
+          toDelete.forEach((k) => localStorage.removeItem(k));
+        } catch (_) {}
+        sendResponse({ ok: true });
+        return false;
+      }
+
       if (msg.type === "UPDATE_SETTINGS") {
         if (msg.settings && msg.settings.showInTabPill) {
           tabPillExpanded = true;

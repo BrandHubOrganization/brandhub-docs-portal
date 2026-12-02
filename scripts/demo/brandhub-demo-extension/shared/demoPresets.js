@@ -154,6 +154,16 @@
       "- Học bổng Nguyễn Văn Đạo 2027: 50%, 70% & 100% học phí toàn khóa cho K23.\n" +
       "- Học kỳ doanh nghiệp OJT từ học kỳ 6 tại FPT Software & FPT Smart Cloud.\n" +
       "Đăng ký tại: https://tuyensinh.fpt.edu.vn",
+    video_auto_edit_prompt:
+      "Dựng video Reels 9:16 sôi động 15 giây cho Đại học FPT Tuyển sinh 2027: ghép mượt các cảnh quay thực tế, thêm hiệu ứng chuyển cảnh năng lượng, chữ tiêu đề nổi bật 'Trải nghiệm Lab Bán dẫn & Học bổng ĐH FPT 2027' màu cam FPT và nhạc nền trẻ trung.",
+    video_caption_clean:
+      "【RECAP WORKSHOP THPT: TRẢI NGHIỆM VR LAB BÁN DẪN & HỌC BỔNG ĐH FPT 2027】\n\n" +
+      "Không khí thực tế cực kỳ hào hứng khi các bạn học sinh lớp 12 trực tiếp đeo kính VR khám phá khuôn viên 5 cơ sở, điều khiển cánh tay Robotics và tìm hiểu chương trình Học bổng Nguyễn Văn Đạo 2027 (50% - 70% - 100% học phí) cùng kỳ thực tập doanh nghiệp OJT từ học kỳ 6!\n\n" +
+      CTA_LINE_PLAIN,
+    video_caption_html:
+      "<p><strong>【RECAP WORKSHOP THPT: TRẢI NGHIỆM VR LAB BÁN DẪN &amp; HỌC BỔNG ĐH FPT 2027】</strong></p>" +
+      "<p>Không khí thực tế cực kỳ hào hứng khi các bạn học sinh lớp 12 trực tiếp đeo kính VR khám phá khuôn viên 5 cơ sở, điều khiển cánh tay Robotics và tìm hiểu chương trình <strong>Học bổng Nguyễn Văn Đạo 2027 (50% - 70% - 100% học phí)</strong> cùng kỳ thực tập doanh nghiệp OJT từ học kỳ 6!</p>" +
+      CTA_LINE_HTML,
     credit_topup_qty: "10",
 
     // Ad-hoc Creation Packs (khi Hội đồng yêu cầu tạo mới tại chỗ)
@@ -272,9 +282,10 @@
   ];
 
   /**
-   * Lộ trình chuẩn 12 bước (B1 -> B12) khớp 100% với selenium_demo_monitor.py
+   * Lộ trình chuẩn 2 máy (B0 Video Async Kickoff -> B1..B12 -> Show Video Published)
    */
   const DEMO_FLOW_STEPS = [
+    { code: "B0", role: "Creator", title: "Mở màn: Tải cảnh Video & chạy Auto-Edit ngầm", hint: "Tải clip vào Cảnh 1-2 -> Đưa vào Timeline -> Gửi lệnh dựng hiệu ứng", route: "/workspaces/{workspace_id}/editor?taskId={video_task_id}&step=production" },
     { code: "B1", role: "Owner", title: "Danh mục 7 Gói & Tạo gói 85M", hint: "Điền Gói Thạc sĩ FPT -> Lưu gói", route: "/agency/{agency_id}/media-packages" },
     { code: "B2", role: "Manager", title: "Chiến dịch 4 tuần & Việc phát sinh", hint: "3 bước Brief, Timeline 19 mục, 6 Đối tác", route: "/workspaces/{workspace_id}/campaigns" },
     { code: "B3", role: "Manager", title: "20 Công việc & 5 Subtask Tuần 3", hint: "Mở [Tuần 3 - Bài trọng điểm] & Subtask", route: "/workspaces/{workspace_id}/tasks" },
@@ -389,7 +400,39 @@
       };
     }
 
+    if (/\/workspaces\/[^/]+\/tasks\/[^/]+\/video/.test(p) || (/\/workspaces\/[^/]+\/studio/.test(p) && q.includes("media=video"))) {
+      return {
+        stepBadge: "B0 · Video",
+        screenTitle: "Dựng Video tự động",
+        roleHint: "Creator",
+        actions: [
+          { id: "VIDEO_AUTO_EDIT_PROMPT", label: "Điền lệnh Auto-Edit Hiệu ứng", sub: "Chèn câu lệnh dựng Reels 9:16 + chữ cam FPT", primary: true }
+        ],
+        copyChips: [
+          { label: "Lệnh Auto-Edit", valueKey: "video_auto_edit_prompt" },
+          { label: "Caption Video", valueKey: "video_caption_clean" }
+        ]
+      };
+    }
+
     if (/\/workspaces\/[^/]+\/editor/.test(p)) {
+      const isVideoTask = q.includes(DEFAULT_IDS.video_task_id);
+      if (isVideoTask) {
+        return {
+          stepBadge: "B0 · Video",
+          screenTitle: "Task Video Đa nền tảng",
+          roleHint: "Creator",
+          actions: [
+            { id: "VIDEO_AUTO_EDIT_PROMPT", label: "1. Điền lệnh Auto-Edit Hiệu ứng", sub: "Điền câu lệnh dựng hiệu ứng trong Video Space", primary: true },
+            { id: "VIDEO_CAPTION_FULL", label: "2. Điền Caption Video + 6 Hashtags", sub: "Điền VIDEO.CAPTION + gắn đủ 6 thẻ chiến dịch" }
+          ],
+          copyChips: [
+            { label: "Lệnh Auto-Edit", valueKey: "video_auto_edit_prompt" },
+            { label: "Caption Video", valueKey: "video_caption_clean" },
+            { label: "6 Hashtags", valueKey: "hashtags_joined" }
+          ]
+        };
+      }
       const isBriefStep = q.includes("step=brief");
       const editorActions = [
         { id: "B4_AI_CAPTION_FORM", label: "1. Điền AI Caption", sub: "4 tùy chọn + Chủ đề Workshop", primary: !isBriefStep },

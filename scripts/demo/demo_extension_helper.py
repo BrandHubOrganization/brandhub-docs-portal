@@ -139,16 +139,26 @@ def parse_audit_output(stdout_text: str) -> dict[str, Any]:
         if m:
             summary[key] = int(m.group(1))
 
-    m_stat = re.search(r"task=([A-Z_]+)\s*\|\s*caption=([A-Z_]+)\s*\|\s*post=([A-Z_]+)", stdout_text)
+    m_vid_art = re.search(r"Cảnh quay & Dự án Video nháp.*?:\s*(\d+)\s*file\s*/\s*(\d+)\s*project", stdout_text)
+    summary["extra_materials"] = int(m_vid_art.group(1)) if m_vid_art else 0
+    summary["extra_video_projects"] = int(m_vid_art.group(2)) if m_vid_art else 0
+
+    m_stat = re.search(r"Trạng thái TASK_1 hiện tại.*?task=([A-Z_]+)\s*\|\s*caption=([A-Z_]+)\s*\|\s*post=([A-Z_]+)", stdout_text)
     if m_stat:
         summary["task_status"] = m_stat.group(1)
         summary["caption_status"] = m_stat.group(2)
         summary["post_status"] = m_stat.group(3)
 
+    m_vstat = re.search(r"Trạng thái VIDEO_TASK hiện tại.*?task=([A-Z_]+)\s*\|\s*shoot=([A-Z_]+)", stdout_text)
+    summary["video_task_status"] = m_vstat.group(1) if m_vstat else "IN_PROGRESS"
+    summary["video_shoot_status"] = m_vstat.group(2) if m_vstat else "DRAFT"
+
     summary["total_draft_artifacts"] = (
         summary["extra_packages"]
         + summary["extra_tasks"]
         + summary["extra_posts"]
+        + summary["extra_materials"]
+        + summary["extra_video_projects"]
         + summary["extra_collabs"]
         + summary["pending_orders"]
     )

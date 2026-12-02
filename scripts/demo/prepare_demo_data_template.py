@@ -1265,7 +1265,7 @@ def build_4week_plan_specs(now: datetime) -> list[dict[str, Any]]:
             "deliverable_id": DELIV_VIDEO_ID,
             "type": "SHORT_VIDEO",
             "name": "[Tuần 3 - Reels/TikTok #3] Video Recap không khí học sinh THPT hào hứng thử nghiệm VR & Robotics tại Workshop",
-            "assignee_key": "CREATOR_2",
+            "assignee_key": "CREATOR",
             "status": "IN_PROGRESS",
             "due": dt(4, 20),
             "visual_key": "week3_openday_kol",
@@ -4281,31 +4281,45 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
                     }
                 )
         elif s["type"] == "SHORT_VIDEO":
+            is_live_video_demo = t_id == "31a69211-9cec-30f0-b3f0-4e01ac3315a1"
             v_sec_stat = (
                 "CLIENT_APPROVED"
                 if t_status == "FINISHED"
-                else ("INTERNAL_APPROVED" if t_status in ("IN_PROGRESS", "IN_REVIEW") else "DRAFT")
+                else ("DRAFT" if is_live_video_demo else ("INTERNAL_APPROVED" if t_status in ("IN_PROGRESS", "IN_REVIEW") else "DRAFT"))
+            )
+            demo_scenes = (
+                [
+                    "Cảnh 1 (0-6s): Quay trực tiếp hiện trường tư vấn & trải nghiệm không gian công nghệ Đại học FPT 2027",
+                    "Cảnh 2 (6-15s): Điểm nhấn thực hành phòng Lab Vi mạch bán dẫn, Robotics & Học bổng Nguyễn Văn Đạo 2027",
+                ]
+                if is_live_video_demo
+                else [
+                    "Cảnh 1 (0-4s): Góc máy flycam cổng Trường Đại học FPT buổi sáng nắng vàng",
+                    "Cảnh 2 (4-15s): Sinh viên thực hành trực tiếp tại phòng Lab Vi mạch bán dẫn & AI",
+                    "Cảnh 3 (15-28s): Nhịp sống thư viện xanh, sân tập Vovinam và hơn 40 CLB sinh viên",
+                    "Cảnh 4 (28-38s): Chia sẻ ngắn về học kỳ thực tập doanh nghiệp OJT từ học kỳ 6",
+                    "Cảnh 5 (38-45s): Thông tin Học bổng Nguyễn Văn Đạo 2027 & lời mời đăng ký tại bio",
+                ]
             )
             vid_sections = [
                 (
                     "VIDEO.SCRIPT",
                     "OUTPUT",
-                    v_sec_stat if t_status != "TODO" else "INTERNAL_APPROVED",
+                    "CLIENT_APPROVED" if t_status == "FINISHED" else "INTERNAL_APPROVED",
                     {
-                        "idea": f"<p>{s['description']}</p><p>Nhịp dựng nhanh 45 giây dọc 9:16 bắt mắt học sinh THPT khóa 2k9.</p>",
-                        "scenes": [
-                            "Cảnh 1 (0-4s): Góc máy flycam cổng Trường Đại học FPT buổi sáng nắng vàng",
-                            "Cảnh 2 (4-15s): Sinh viên thực hành trực tiếp tại phòng Lab Vi mạch bán dẫn & AI",
-                            "Cảnh 3 (15-28s): Nhịp sống thư viện xanh, sân tập Vovinam và hơn 40 CLB sinh viên",
-                            "Cảnh 4 (28-38s): Chia sẻ ngắn về học kỳ thực tập doanh nghiệp OJT từ học kỳ 6",
-                            "Cảnh 5 (38-45s): Thông tin Học bổng Nguyễn Văn Đạo 2027 & lời mời đăng ký tại bio",
-                        ],
+                        "idea": f"<p>{s['description']}</p><p>Nhịp dựng nhanh 15-30 giây dọc 9:16 bắt mắt học sinh THPT khóa 2k9.</p>",
+                        "scenes": demo_scenes,
                     },
                 ),
-                ("VIDEO.SHOOT", "INTERNAL", "INTERNAL_APPROVED", {"rawFootageNote": "Đã quay 4K 60fps tại Campus Đà Nẵng & Hòa Lạc"}),
+                (
+                    "VIDEO.SHOOT",
+                    "INTERNAL",
+                    "DRAFT" if is_live_video_demo else "INTERNAL_APPROVED",
+                    {} if is_live_video_demo else {"rawFootageNote": "Đã quay 4K 60fps tại Campus Đà Nẵng & Hòa Lạc"},
+                ),
                 ("VIDEO.EDIT", "OUTPUT", v_sec_stat, {}),
                 ("VIDEO.CAPTION", "OUTPUT", v_sec_stat, {}),
-                ("VIDEO.CHANNELS", "OUTPUT", v_sec_stat, {}),
+                ("VIDEO.CHANNELS", "OUTPUT", "CLIENT_APPROVED" if is_live_video_demo else v_sec_stat, {}),
             ]
             for s_key, vis, s_stat, s_content in vid_sections:
                 task_sections.append(

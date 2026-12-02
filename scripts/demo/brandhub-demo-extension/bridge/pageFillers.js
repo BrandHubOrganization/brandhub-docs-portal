@@ -32,6 +32,7 @@
   })();
 
   const CAPTION_SEC = "section[aria-labelledby='section-POST.CAPTION']";
+  const VIDEO_CAPTION_SEC = "section[aria-labelledby='section-VIDEO.CAPTION']";
   const BRIEF_SEC = "section[aria-labelledby='section-POST.BRIEF']";
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -828,6 +829,65 @@
         pulseTarget(submitBtn);
       }
       return { ok: true, label: "Đã điền v1 + " + tagCount + " Hashtags" };
+    }
+
+    // 6b. B0 — VIDEO SPACE AUTO-EDIT PROMPT (Same-origin iframe + main document + clipboard)
+    if (presetId === "VIDEO_AUTO_EDIT_PROMPT") {
+      const promptText = texts.video_auto_edit_prompt || "";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(promptText);
+        }
+      } catch (_) {}
+
+      const docsToSearch = [document];
+      document.querySelectorAll("iframe").forEach((ifr) => {
+        try {
+          if (ifr.contentDocument) docsToSearch.push(ifr.contentDocument);
+        } catch (_) {}
+      });
+
+      for (const docItem of docsToSearch) {
+        const candidates = Array.from(docItem.querySelectorAll("textarea, input[type='text'], [contenteditable='true']")).filter(
+          (el) => el.getClientRects && el.getClientRects().length > 0 && !el.readOnly && !el.disabled
+        );
+        const chatBox =
+          candidates.find((el) => /mô tả|yêu cầu|chỉnh sửa|hiệu ứng|instruction|prompt|describe|edit/i.test((el.getAttribute("placeholder") || "") + " " + (el.getAttribute("aria-label") || ""))) ||
+          (docItem !== document ? candidates[candidates.length - 1] : null);
+        if (chatBox) {
+          setNativeValueSync(chatBox, promptText);
+          chatBox.focus();
+          return { ok: true, label: "Đã điền & copy lệnh Auto-Edit" };
+        }
+      }
+      return { ok: true, label: "Đã copy lệnh Auto-Edit (Ctrl+V)" };
+    }
+
+    // 6c. B0 — SHORT VIDEO CAPTION + 6 HASHTAGS (VIDEO.CAPTION)
+    if (presetId === "VIDEO_CAPTION_FULL") {
+      await ensureEditorStep("caption");
+      const activeCapSec = document.querySelector(VIDEO_CAPTION_SEC) ? VIDEO_CAPTION_SEC : CAPTION_SEC;
+      await waitForEditorLoaded(activeCapSec);
+      await unlockSectionIfNeeded(activeCapSec);
+      await syncThreadsShortCaption(texts.threads_v2_short || "");
+      const sec = document.querySelector(activeCapSec) || document;
+      const pm = sec.querySelector(".ProseMirror");
+      const htmlVal = texts.video_caption_html || plainToParagraphHtml(texts.video_caption_clean || "");
+      let ok = false;
+      if (pm && isVisible(pm)) {
+        ok = setProseMirrorHtml(pm, htmlVal, texts.video_caption_clean || "");
+      } else {
+        const area = sec.querySelector("textarea");
+        if (area && isVisible(area)) ok = await setReactValue(area, texts.video_caption_clean || "", typewriter);
+      }
+      if (!ok) return { ok: false, error: "Chưa tìm thấy ô Nội dung Video (VIDEO.CAPTION)." };
+      const tagCount = await fillEditorHashtags(texts.hashtags || []);
+      const submitBtn = findButtonByText(["Nộp phần", "Nộp lại"], sec, true);
+      if (submitBtn) {
+        submitBtn.scrollIntoView({ block: "nearest" });
+        pulseTarget(submitBtn);
+      }
+      return { ok: true, label: "Đã điền Video + " + tagCount + " Hashtags" };
     }
 
     // 7. B7 — CLIENT RETURN NOTE (SectionReturnDialog over ApprovalDetailModal Sheet)

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FPTU Campaign Content Kit",
   "short_name": "Content Kit",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Bộ dữ liệu mẫu 1 chạm, lộ trình B1–B12 & Reset/Seed an toàn cho chiến dịch Tuyển sinh ĐH FPT 2027 (SE08 Digital Agency).",
   "permissions": [
     "activeTab",

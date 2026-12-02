@@ -1,16 +1,17 @@
-# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.2.0)
+# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.3.0)
 
-Extension hỗ trợ **điền dữ liệu mẫu 1 chạm**, **lộ trình `B1 → B12`** và **nút `Reset về B1` / `Nạp dữ liệu mẫu SE08 (Seed 6 bước)` ngay trong Popup** (giống hệt `selenium_demo_monitor.py` nhưng **0% Selenium / không có cảnh báo kiểm thử tự động**) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**.
+Extension hỗ trợ **điền dữ liệu mẫu 1 chạm (cả luồng Video ngắn `B0` lẫn Bài đăng ảnh `B1 → B12`)**, **lộ trình 2 máy** và **nút `Reset về B1` / `Nạp dữ liệu mẫu SE08 (Seed 6 bước)` dọn sạch 100% trên Production** (0% Selenium / không có cảnh báo kiểm thử tự động) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**.
 
 ---
 
-## 1. Tương thích đa trình duyệt & Mở nhanh 1 chạm (0 bước cài tay)
+## 1. Khởi chạy 1 chạm cho Thuyết trình 2 Máy hoặc 1 Máy (0 bước cài tay)
 
-- **Cách nhanh nhất (Khuyên dùng — tự bật luôn cả Extension lẫn DB Helper `:3998`)**:
-  - Nhấp đúp **`open_clean_edge_roles_with_extension.bat`** (Production `https://brandhub.id.vn`) hoặc **`open_clean_edge_roles_local.bat`** (Local `http://localhost:3000`).
-  - Script tự động:
-    1. Bật ngầm cầu nối `demo_extension_helper.py` (`127.0.0.1:3998`) để nút **Reset / Nạp mẫu** trong Extension sẵn sàng ngay.
-    2. Mở **6 cửa sổ Microsoft Edge / Brave sạch cho 6 vai trò** và **tự nạp sẵn Extension vào cả 6 cửa sổ** (không cần vào trang quản lý tiện ích!).
+- **Thuyết trình Song song 2 Máy (20–25 phút — Khuyên dùng)**:
+  - **Máy A (Màn hình Trái — `Manager` · `Owner` · `Admin`)**: Nhấp đúp **`open_dual_machine_A_roles.bat`** *(hoặc `open_dual_machine_A_local.bat`)* — tự bật luôn cả `demo_extension_helper.py` (`:3998`) để nút Reset hoạt động ngay.
+  - **Máy B (Màn hình Phải — `Creator` · `Client` · `Guest`)**: Nhấp đúp **`open_dual_machine_B_roles.bat`** *(hoặc `open_dual_machine_B_local.bat`)* — mở sẵn cửa sổ `Creator` ngay tại **Task Video `B0`** để quay/tải cảnh mở màn.
+  - Xem kịch bản đạo diễn từng phút tại: **`DUAL_MACHINE_DEMO_DIRECTOR_SCRIPT_25M.md`**.
+- **Thuyết trình 1 Máy (6 vai trò trên 1 máy)**:
+  - Nhấp đúp **`open_clean_edge_roles_with_extension.bat`** (Production) hoặc **`open_clean_edge_roles_local.bat`** (Local).
 - **Cài thủ công trên bất kỳ trình duyệt nào**:
 
 | Trình duyệt | Địa chỉ mở trang Tiện ích | Cách nạp thư mục `brandhub-demo-extension` |
