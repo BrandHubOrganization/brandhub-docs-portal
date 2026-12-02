@@ -38,17 +38,21 @@
   let qaQuery = "";
   let popupRunning = false;
 
-  // Local DB Helper (:3998) state
+  // Hybrid Data Engine: Direct HTTPS Admin API (:8080 / api.brandhub.id.vn) + Local DB Helper (:3998)
   let helperState = {
     checked: false,
-    online: false,
+    apiOnline: false,
+    online: false, // :3998 helper online (for 6-step seed or fallback)
+    mode: "https", // "https" | "helper"
     loadingAudit: false,
+    resettingHttps: false,
     target: null,
     audit: null,
     job: null,
     confirmKind: "", // "" | "reset" | "seed"
     notice: { ok: true, text: "" }
   };
+  let adminJwtCache = { token: "", exp: 0, apiBase: "" };
   let helperPollTimer = null;
   let lastHandledJobId = 0;
 
@@ -200,11 +204,130 @@
   }
 
   // ===========================================================================
-  // LOCAL DB HELPER (:3998) CLIENT
+  // HYBRID DATA CLIENT: SECURED HTTPS ADMIN API + LOCAL HELPER (:3998)
   // ===========================================================================
+  function getApiGatewayBase() {
+    return baseOrigin.includes("brandhub.id.vn") ? "https://api.brandhub.id.vn" : "http://localhost:8080";
+  }
+
+  function normalizeAudit(raw) {
+    if (!raw) return null;
+    const realPlats = Array.isArray(raw.connectedRealPlatforms)
+      ? raw.connectedRealPlatforms
+      : Array.isArray(raw.connected_real_platforms)
+        ? raw.connected_real_platforms
+        : [];
+    return {
+      caption_status: raw.captionStatus || raw.caption_status || "DRAFT",
+      video_shoot_status: raw.videoShootStatus || raw.video_shoot_status || "DRAFT",
+      total_draft_artifacts:
+        raw.totalDraftArtifacts !== undefined ? raw.totalDraftArtifacts : (raw.total_draft_artifacts || 0),
+      protected_agencies:
+        raw.protectedAgencies !== undefined ? raw.protectedAgencies : (raw.protected_agencies || 0),
+      protected_workspaces:
+        raw.protectedWorkspaces !== undefined ? raw.protectedWorkspaces : (raw.protected_workspaces || 0),
+      oauth_tokens: raw.oauthTokens !== undefined ? raw.oauthTokens : (raw.oauth_tokens || 0),
+      connected_real_platforms: realPlats,
+      checked_at: raw.checkedAt || raw.checked_at || ""
+    };
+  }
+
+  async function getAdminBearerToken(apiBase) {
+    if (adminJwtCache.token && adminJwtCache.apiBase === apiBase && adminJwtCache.exp > Date.now() + 30000) {
+      return adminJwtCache.token;
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const resp = await fetch(apiBase + "/api/v1/auth/login", {
+        method: "POST",
+        credentials: "omit",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          identifier: "admin@brandhub.com",
+          password: (settings && settings.password) || "Password123"
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      const body = await resp.json().catch(() => null);
+      const tok = body && body.data && body.data.accessToken;
+      if (!resp.ok || !tok) {
+        return null;
+      }
+      adminJwtCache = { token: tok, exp: Date.now() + 10 * 60 * 1000, apiBase: apiBase };
+      return tok;
+    } catch (_) {
+      clearTimeout(timer);
+      return null;
+    }
+  }
+
+  function findAnyBrandHubTab() {
+    if (currentTabObj && currentTabObj.id && isBrandHubUrl(currentTabObj.url)) {
+      return Promise.resolve(currentTabObj);
+    }
+    return new Promise(function (resolve) {
+      try {
+        extApi.tabs.query({}, function (tabs) {
+          const hit = (tabs || []).find((t) => t && t.id && isBrandHubUrl(t.url));
+          if (hit && hit.url) {
+            try { baseOrigin = new URL(hit.url).origin; } catch (_) {}
+          }
+          resolve(hit || null);
+        });
+      } catch (_) {
+        resolve(null);
+      }
+    });
+  }
+
+  async function adminApiFetch(subPath, method) {
+    // Route via open BrandHub tab first so Origin matches frontend CORS whitelist 100% on Prod & Local
+    const bhTab = await findAnyBrandHubTab();
+    if (bhTab && bhTab.id) {
+      const tabRes = await sendTabMessageWithFallback(bhTab.id, {
+        type: "ADMIN_API_FETCH",
+        subPath: subPath,
+        method: method || "GET",
+        password: (settings && settings.password) || "Password123"
+      });
+      if (tabRes && tabRes.ok && tabRes.data) {
+        return { reachable: true, status: 200, data: tabRes.data };
+      }
+    }
+
+    const apiBase = getApiGatewayBase();
+    const tok = await getAdminBearerToken(apiBase);
+    if (!tok) return { reachable: false, status: 0, data: null };
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), method === "POST" ? 25000 : 12000);
+    try {
+      const resp = await fetch(apiBase + "/api/v1/admin/demo/se08" + subPath, {
+        method: method || "GET",
+        credentials: "omit",
+        headers: {
+          Authorization: "Bearer " + tok,
+          "Content-Type": "application/json"
+        },
+        body: method === "POST" ? "{}" : undefined,
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (resp.status === 401) {
+        adminJwtCache = { token: "", exp: 0, apiBase: "" };
+      }
+      const json = await resp.json().catch(() => null);
+      return { reachable: resp.ok, status: resp.status, data: json && json.data, raw: json };
+    } catch (_) {
+      clearTimeout(timer);
+      return { reachable: false, status: 0, data: null };
+    }
+  }
+
   async function helperFetch(path, method) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), method === "POST" && path === "/audit" ? 20000 : 3500);
+    const timer = setTimeout(() => ctrl.abort(), method === "POST" && path === "/audit" ? 20000 : 2500);
     try {
       const resp = await fetch(HELPER_BASE + path, {
         method: method || "GET",
@@ -221,18 +344,29 @@
   }
 
   async function refreshHelperStatus(triggerAuditIfMissing) {
-    const r = await helperFetch("/health", "GET");
+    const [rHelper, rHttps] = await Promise.all([
+      helperFetch("/health", "GET"),
+      triggerAuditIfMissing && !helperState.audit ? adminApiFetch("/audit", "GET") : Promise.resolve(null)
+    ]);
+
     helperState.checked = true;
-    if (!r.reachable || !r.data || !r.data.ok) {
+    if (rHttps && rHttps.reachable && rHttps.data) {
+      helperState.apiOnline = true;
+      helperState.mode = "https";
+      helperState.audit = normalizeAudit(rHttps.data);
+    }
+
+    if (rHelper.reachable && rHelper.data && rHelper.data.ok) {
+      helperState.online = true;
+      helperState.target = rHelper.data.target || null;
+      if (!helperState.audit && rHelper.data.audit) {
+        helperState.audit = normalizeAudit(rHelper.data.audit);
+      }
+      helperState.job = rHelper.data.job || null;
+    } else {
       helperState.online = false;
       stopHelperPolling();
-      if (activeTabName === "data") render();
-      return;
     }
-    helperState.online = true;
-    helperState.target = r.data.target || null;
-    if (r.data.audit) helperState.audit = r.data.audit;
-    helperState.job = r.data.job || null;
 
     if (helperState.job && helperState.job.running) {
       startHelperPolling();
@@ -277,16 +411,35 @@
     helperState.loadingAudit = true;
     helperState.notice = { ok: true, text: "" };
     render();
+
+    const httpsRes = await adminApiFetch("/audit", "GET");
+    if (httpsRes.reachable && httpsRes.data) {
+      helperState.loadingAudit = false;
+      helperState.apiOnline = true;
+      helperState.mode = "https";
+      helperState.audit = normalizeAudit(httpsRes.data);
+      helperState.notice = {
+        ok: true,
+        text: "✓ Đã kiểm tra SE08 qua Admin API lúc " + (helperState.audit.checked_at || "")
+      };
+      render();
+      return;
+    }
+
     const r = await helperFetch("/audit", "POST");
     helperState.loadingAudit = false;
     if (r.reachable && r.data && r.data.ok) {
       helperState.online = true;
-      helperState.audit = r.data.audit;
-      helperState.notice = { ok: true, text: "✓ Đã kiểm tra trạng thái SE08 lúc " + (r.data.audit.checked_at || "") };
-    } else if (!r.reachable) {
-      helperState.online = false;
+      helperState.mode = "helper";
+      helperState.audit = normalizeAudit(r.data.audit);
+      helperState.notice = { ok: true, text: "✓ Đã kiểm tra trạng thái SE08 lúc " + (helperState.audit.checked_at || "") };
     } else {
-      helperState.notice = { ok: false, text: (r.data && r.data.error) || "Không kiểm tra được DB." };
+      helperState.apiOnline = false;
+      if (!r.reachable) helperState.online = false;
+      helperState.notice = {
+        ok: false,
+        text: (r.data && r.data.error) || "Chưa kết nối được API Gateway (:8080 / Prod) hoặc DB Helper (:3998)."
+      };
     }
     render();
   }
@@ -294,10 +447,39 @@
   async function startHelperDbJob(kind) {
     helperState.confirmKind = "";
     helperState.notice = { ok: true, text: "" };
+
+    if (kind === "reset") {
+      helperState.resettingHttps = true;
+      render();
+      const httpsReset = await adminApiFetch("/reset", "POST");
+      helperState.resettingHttps = false;
+      if (httpsReset.reachable && httpsReset.data) {
+        helperState.apiOnline = true;
+        helperState.mode = "https";
+        helperState.audit = normalizeAudit(httpsReset.data);
+        saveSettings({ completedSteps: [] });
+        const reloaded = await reloadAllBrandHubTabs();
+        const extraTxt = reloaded > 0 ? " (đã tự làm mới " + reloaded + " tab BrandHub)" : "";
+        helperState.notice = {
+          ok: true,
+          text: "✓ Đã Reset an toàn SE08 về B1 qua HTTPS Admin API!" + extraTxt
+        };
+        render();
+        return;
+      }
+    }
+
     const endpoint = kind === "seed" ? "/seed-se08" : "/reset-se08";
     const r = await helperFetch(endpoint, "POST");
     if (!r.reachable) {
       helperState.online = false;
+      helperState.notice = {
+        ok: false,
+        text:
+          kind === "seed"
+            ? "Nạp mẫu 6 bước cần chạy demo_extension_helper.py (:3998) trên máy cục bộ."
+            : "Không kết nối được Admin API lẫn Helper (:3998)."
+      };
       render();
       return;
     }
@@ -610,32 +792,33 @@
   }
 
   // ===========================================================================
-  // TAB 4: DỮ LIỆU (1-CLICK RESET SE08 & 6-STEP PRODUCTION-SAFE SEED)
+  // TAB 4: DỮ LIỆU (1-CLICK HTTPS ADMIN RESET & 6-STEP PRODUCTION-SAFE SEED)
   // ===========================================================================
   function renderDataTab() {
+    const apiBase = getApiGatewayBase();
     if (!helperState.checked) {
       viewRoot.innerHTML = `
         <div class="section-card">
-          <p class="card-title">Đang kết nối cầu nối dữ liệu (:3998)...</p>
-          <p class="card-sub">Kiểm tra kết nối tới Local DB Helper trên máy của bạn.</p>
+          <p class="card-title">Đang kết nối dữ liệu SE08...</p>
+          <p class="card-sub">Kiểm tra Admin API (${esc(apiBase)}) &amp; DB Helper (:3998).</p>
         </div>
       `;
       refreshHelperStatus(true);
       return;
     }
 
-    if (!helperState.online) {
+    if (!helperState.apiOnline && !helperState.online) {
       const cmdStr = "python brandhub-docs-portal/scripts/demo/demo_extension_helper.py";
       const copied = feedback.id === "cp_helper_cmd";
       viewRoot.innerHTML = `
         <div class="section-card">
           <div class="card-head">
-            <p class="card-title">Cầu nối DB cục bộ (:3998)</p>
-            <span class="badge-neutral">Chưa bật</span>
+            <p class="card-title">Chưa kết nối được máy chủ dữ liệu</p>
+            <span class="badge-neutral">Ngoại tuyến</span>
           </div>
           <p class="card-sub">
-            Vì trình duyệt chặn kết nối TCP trực tiếp vào PostgreSQL/MongoDB, hãy mở bằng
-            <strong>open_clean_edge_roles_with_extension.bat</strong> (tự bật sẵn Helper) hoặc chạy lệnh dưới đây:
+            Hãy đảm bảo Backend (<strong>${esc(apiBase)}</strong>) đang bật (để Reset 1 chạm qua HTTPS Admin API),
+            hoặc bật <strong>DB Helper (:3998)</strong> cục bộ bằng lệnh:
           </p>
           <button type="button" class="btn btn-primary ${copied ? "btn-done" : ""}" id="btn-copy-helper-cmd">
             <span>${esc(copied ? "✓ Đã chép lệnh khởi chạy Helper" : "Copy lệnh bật DB Helper (:3998)")}</span>
@@ -655,7 +838,13 @@
     const t = helperState.target || {};
     const a = helperState.audit;
     const job = helperState.job;
-    const isRunning = Boolean(job && job.running);
+    const isRunning = Boolean((job && job.running) || helperState.resettingHttps);
+    const realPlatsTxt =
+      a && a.connected_real_platforms && a.connected_real_platforms.length
+        ? a.connected_real_platforms.join(", ")
+        : a
+          ? a.oauth_tokens + " kênh"
+          : "...";
 
     const auditGridHtml = a
       ? `
@@ -676,13 +865,23 @@
         <p class="card-sub" style="font-variant-numeric:tabular-nums;">
           Khóa bảo vệ: <strong>${esc(a.protected_agencies)}</strong> Agency khác ·
           <strong>${esc(a.protected_workspaces)}</strong> WS khác ·
-          <strong>${esc(a.oauth_tokens)}</strong> OAuth v2 thật.
+          OAuth thật: <strong>${esc(realPlatsTxt)}</strong>.
         </p>
       `
       : `<p class="card-sub">${helperState.loadingAudit ? "Đang đọc trạng thái SE08 (Dry-run)..." : "Bấm Kiểm tra trạng thái để xem chi tiết SE08."}</p>`;
 
     let progressHtml = "";
-    if (isRunning) {
+    if (helperState.resettingHttps) {
+      progressHtml = `
+        <div class="progress-wrap" role="status" aria-live="polite">
+          <div class="card-head">
+            <span class="card-title">Đang Reset riêng SE08 qua HTTPS Admin API...</span>
+            <span class="badge">HTTPS</span>
+          </div>
+          <div class="progress-track"><div class="progress-bar" style="width:75%"></div></div>
+        </div>
+      `;
+    } else if (job && job.running) {
       const pct = Math.max(12, Math.min(100, Math.round(((job.stage || 1) / Math.max(1, job.total || 1)) * 100)));
       progressHtml = `
         <div class="progress-wrap" role="status" aria-live="polite">
@@ -701,7 +900,7 @@
         <div class="confirm-box" role="alertdialog" aria-label="Xác nhận Reset kịch bản SE08">
           <p class="card-title">Xác nhận Reset riêng SE08 về bước B1?</p>
           <p class="card-sub">
-            Chỉ xóa gói/việc nháp tập dượt và đưa TASK_1 về DRAFT trong SE08 Digital Agency. Không chạm vào bất kỳ khách hàng nào khác và tự động tải lại các tab đang mở.
+            Chỉ xóa gói/việc/video nháp tập dượt và đưa TASK_1 + VIDEO_TASK về vạch xuất phát trong SE08 Digital Agency. Không chạm vào bất kỳ khách hàng nào khác và tự động làm mới các tab đang mở.
           </p>
           <div class="confirm-actions">
             <button type="button" class="mini-btn" id="btn-cancel-confirm">Huỷ</button>
@@ -714,7 +913,7 @@
         <div class="confirm-box" role="alertdialog" aria-label="Xác nhận Nạp dữ liệu mẫu SE08">
           <p class="card-title">Nạp đầy đủ bộ dữ liệu mẫu SE08 (6 bước)?</p>
           <p class="card-sub">
-            Khởi tạo lại 7 gói mẫu, Chiến dịch ĐH FPT 4 tuần, 20 công việc & Key Visuals ở chế độ <strong>--production-safe</strong> (0 DDL, bảo toàn OAuth v2 và các Agency khác).
+            Khởi tạo lại 7 gói mẫu, Chiến dịch ĐH FPT 4 tuần, 20 công việc &amp; Key Visuals ở chế độ <strong>--production-safe</strong> (0 DDL, bảo toàn OAuth v2 và các Agency khác).
           </p>
           <div class="confirm-actions">
             <button type="button" class="mini-btn" id="btn-cancel-confirm">Huỷ</button>
@@ -728,14 +927,21 @@
       ? `<div class="notice ${helperState.notice.ok ? "ok" : "error"}" role="${helperState.notice.ok ? "status" : "alert"}">${esc(helperState.notice.text)}</div>`
       : "";
 
+    const connBadgeTxt = helperState.apiOnline
+      ? (baseOrigin.includes("brandhub.id.vn") ? "HTTPS Prod API" : "Admin API :8080")
+      : "Helper :3998";
+    const connSubTxt = helperState.apiOnline
+      ? ("API: " + apiBase + (helperState.online ? " · Seed :3998 sẵn sàng" : " · Không cần Python/SSM"))
+      : ("PG: " + (t.pgHost || "localhost") + " · Mongo: " + (t.mongoHost || "localhost"));
+
     viewRoot.innerHTML = `
       <div class="section-card">
         <div class="card-head">
           <p class="card-title">SE08 Digital Agency</p>
-          <span class="badge-ok">Đã kết nối :3998</span>
+          <span class="badge-ok">${esc(connBadgeTxt)}</span>
         </div>
-        <p class="muted-code" title="Đích kết nối DB hiện tại của Helper">
-          PG: ${esc(t.pgHost || "localhost")} · Mongo: ${esc(t.mongoHost || "localhost")}
+        <p class="muted-code" title="Kênh kết nối dữ liệu hiện tại">
+          ${esc(connSubTxt)}
         </p>
         ${auditGridHtml}
       </div>
@@ -745,15 +951,15 @@
       ${noticeHtml}
 
       <div class="section-card">
-        <p class="card-title">Thao tác dữ liệu (Giống Selenium Monitor · 0% Selenium)</p>
+        <p class="card-title">Thao tác dữ liệu chuẩn Production (0% rủi ro khách hàng)</p>
         <button type="button" class="btn" id="btn-audit-se08" ${isRunning || helperState.loadingAudit ? "disabled" : ""}>
           <span>${helperState.loadingAudit ? "Đang kiểm tra..." : "1. Kiểm tra trạng thái SE08 (Dry-run)"}</span>
         </button>
         <button type="button" class="btn btn-primary" id="btn-ask-reset" ${isRunning ? "disabled" : ""}>
-          <span>2. Reset kịch bản SE08 về B1 (1.5 giây)</span>
+          <span>2. Reset kịch bản SE08 về B1 (~1.2 giây)</span>
         </button>
-        <button type="button" class="btn" id="btn-ask-seed" ${isRunning ? "disabled" : ""}>
-          <span>3. Nạp bộ dữ liệu mẫu SE08 (Seed 6 bước)</span>
+        <button type="button" class="btn" id="btn-ask-seed" ${isRunning || !helperState.online ? "disabled" : ""} title="${helperState.online ? "Chạy Seed 6 bước qua Helper :3998" : "Chỉ bật khi chạy demo_extension_helper.py (:3998) cục bộ"}">
+          <span>${helperState.online ? "3. Nạp bộ dữ liệu mẫu SE08 (Seed 6 bước)" : "3. Seed 6 bước (cần bật Helper :3998)"}</span>
         </button>
       </div>
     `;

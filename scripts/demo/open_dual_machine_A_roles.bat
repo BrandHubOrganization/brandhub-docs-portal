@@ -8,7 +8,7 @@ setlocal
 ::   - Cua so A1 (Manager) : nguyenthanhloc20092004@gmail.com (Dieu phoi B0, B2, B3, B6, B9)
 ::   - Cua so A2 (Owner)   : letritrung2605@gmail.com         (Goi 185M B1 & SePay VietQR B11)
 ::   - Cua so A3 (Admin)   : admin@brandhub.com               (Doanh thu & Kiem duyet B12)
-:: Tu dong nap san Extension v1.3.0 + bat ngam DB Helper (:3998) de Reset/Seed 1 cham!
+:: Tu dong nap san Extension v1.4.0 (Ho tro HTTPS Admin Reset + DB Helper :3998)!
 :: ==============================================================================
 
 set "APP_URL=%~1"
@@ -44,7 +44,7 @@ if exist "%KIT_DIR%demo_extension_helper.py" (
 echo ================================================================================
 echo   [MAY A - MAN HINH TRAI] KHOI DONG 3 VAI TRO: Manager · Owner · Admin
 echo   He thong  : %APP_URL%
-echo   Extension : FPTU Campaign Content Kit (v1.3.0 + DB Helper :3998)
+echo   Extension : FPTU Campaign Content Kit (v1.4.0 · HTTPS Admin Reset + Auto-Sync)
 echo ================================================================================
 
 :: Mo Admin -> Owner -> Manager (de Manager nam tren cung phoi hop Mo man B0 cung Creator tren May B!)

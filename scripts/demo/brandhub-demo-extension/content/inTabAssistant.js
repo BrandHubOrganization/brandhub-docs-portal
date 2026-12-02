@@ -30,6 +30,17 @@
   let dragOffset = null;
   let bridgeVerified = false;
   let bridgeInjectPromise = null;
+  let autoPilotState = null;
+
+  try {
+    autoPilotState = JSON.parse(sessionStorage.getItem("__bh_video_autopilot_v1__") || "null");
+  } catch (_) {}
+
+  window.addEventListener("__bh_autopilot_status__", function (ev) {
+    const d = (ev && ev.detail) || null;
+    autoPilotState = d && d.active ? d : null;
+    render();
+  });
 
   // Bridge communication with MAIN world pageFillers.js
   let reqSeq = 0;
@@ -464,6 +475,35 @@
       color: var(--ok-text);
       font-weight: 600;
     }
+    .autopilot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .autopilot-bar.done {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .autopilot-bar.error {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+    .autopilot-txt {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .flow-foot {
       display: flex;
       align-items: center;
@@ -589,10 +629,13 @@
     const hasActions = ctx.actions && ctx.actions.length > 0;
 
     if (!hasActions || !tabPillExpanded) {
-      const countTxt = hasActions ? "Điền mẫu" : "Sẵn sàng";
+      const apDone = autoPilotState && autoPilotState.active && autoPilotState.stage === "DONE";
+      const apActive = autoPilotState && autoPilotState.active && !autoPilotState.silentStandby && autoPilotState.stage !== "DONE" && autoPilotState.stage !== "ERROR";
+      const countTxt = apDone ? "✓ Video đã đăng!" : apActive ? "Auto-Pilot đang chạy..." : hasActions ? "Điền mẫu" : "Sẵn sàng";
+      const dotStyle = apDone ? "background:#10b981;" : "";
       rootWrap.innerHTML = `
         <button type="button" class="pill-collapsed" id="bh-expand-pill" aria-label="Mở bảng điền dữ liệu mẫu">
-          <span class="dot"></span>
+          <span class="dot" style="${dotStyle}"></span>
           <span class="badge">${esc(ctx.stepBadge)}</span>
           <span>${esc(countTxt)}</span>
         </button>
@@ -601,7 +644,7 @@
       if (btn) {
         btn.addEventListener("click", function () {
           tabPillExpanded = true;
-          if (!hasActions) {
+          if (!hasActions && !(autoPilotState && autoPilotState.active)) {
             triggerPreset("SMART_AUTO");
           } else {
             render();
@@ -654,6 +697,21 @@
           ? `<div class="status-note ok" role="status">${esc(statusState.text === "Đang điền..." ? "Đang mở khóa sửa v2..." : "✓ " + statusState.text)}</div>`
           : "";
 
+    let autoPilotHtml = "";
+    if (autoPilotState && autoPilotState.active && (!autoPilotState.silentStandby || autoPilotState.stage !== "WAITING_RENDER")) {
+      const apCls = autoPilotState.stage === "DONE" ? "done" : autoPilotState.stage === "ERROR" ? "error" : "";
+      const jumpPostBtn =
+        autoPilotState.postId && (autoPilotState.stage === "DONE" || autoPilotState.stage === "PUBLISHING")
+          ? `<button type="button" class="flow-jump-btn" id="bh-open-vid-post" aria-label="Mở bài Video đã xuất bản">Mở xem ↗</button>`
+          : "";
+      autoPilotHtml = `
+        <div class="autopilot-bar ${apCls}" role="status" title="${esc(autoPilotState.label || "")}">
+          <span class="autopilot-txt">${esc(autoPilotState.label || "Auto-Pilot đang chạy...")}</span>
+          ${jumpPostBtn}
+        </div>
+      `;
+    }
+
     const flowHint = !isLogin ? getNextFlowHint() : null;
     const flowFootHtml = flowHint
       ? `
@@ -676,17 +734,43 @@
             <span class="head-title">${esc(ctx.screenTitle)}</span>
           </div>
           <div class="head-actions">
+            <button type="button" class="icon-btn" id="bh-refresh-btn" title="Đồng bộ êm dữ liệu 2 máy (không F5)" aria-label="Đồng bộ êm dữ liệu 2 máy">↻</button>
             <button type="button" class="icon-btn" id="bh-min-btn" title="Thu gọn" aria-label="Thu gọn bảng điền mẫu">–</button>
             <button type="button" class="icon-btn" id="bh-hide-btn" title="Ẩn (Alt+Shift+H để bật lại)" aria-label="Ẩn bảng điền mẫu">×</button>
           </div>
         </div>
         <div class="panel-body">
           ${actionsHtml}
+          ${autoPilotHtml}
           ${noteHtml}
         </div>
         ${flowFootHtml}
       </div>
     `;
+
+    const openVidPostBtn = shadow.getElementById("bh-open-vid-post");
+    if (openVidPostBtn && autoPilotState && autoPilotState.postId) {
+      openVidPostBtn.addEventListener("click", function () {
+        const ws = autoPilotState.wsId || PRESETS.DEFAULT_IDS.workspace_id;
+        window.location.assign("/workspaces/" + ws + "/posts/" + autoPilotState.postId);
+      });
+    }
+
+    const refreshBtn = shadow.getElementById("bh-refresh-btn");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        callMainBridge("SOFT_REFRESH").then(function () {
+          clearTimeout(statusTimer);
+          statusState = { actionId: "__SYNC__", ok: true, text: "Đã đồng bộ dữ liệu mới nhất" };
+          render();
+          statusTimer = setTimeout(function () {
+            statusState = { actionId: "", ok: true, text: "" };
+            render();
+          }, 1600);
+        });
+      });
+    }
 
     const nextStepBtn = shadow.getElementById("bh-next-step-btn");
     if (nextStepBtn && flowHint) {
@@ -829,6 +913,17 @@
         return true;
       }
 
+      if (msg.type === "ADMIN_API_FETCH") {
+        callMainBridge("ADMIN_API_FETCH", {
+          subPath: msg.subPath,
+          method: msg.method,
+          password: msg.password
+        }).then(function (res) {
+          sendResponse(res || { ok: false });
+        });
+        return true;
+      }
+
       if (msg.type === "CLEAR_LOCAL_DEMO_CACHE") {
         try {
           const toDelete = [];
@@ -839,6 +934,9 @@
             }
           }
           toDelete.forEach((k) => localStorage.removeItem(k));
+          sessionStorage.removeItem("__bh_video_autopilot_v1__");
+          autoPilotState = null;
+          callMainBridge("CLEAR_AUTOPILOT");
         } catch (_) {}
         sendResponse({ ok: true });
         return false;

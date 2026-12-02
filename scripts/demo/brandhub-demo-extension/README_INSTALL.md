@@ -1,14 +1,15 @@
-# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.3.0)
+# FPTU Campaign Content Kit — Multi-Browser Extension (Manifest V3 · v1.4.0)
 
-Extension hỗ trợ **điền dữ liệu mẫu 1 chạm (cả luồng Video ngắn `B0` lẫn Bài đăng ảnh `B1 → B12`)**, **lộ trình 2 máy** và **nút `Reset về B1` / `Nạp dữ liệu mẫu SE08 (Seed 6 bước)` dọn sạch 100% trên Production** (0% Selenium / không có cảnh báo kiểm thử tự động) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**.
+Extension hỗ trợ **điền dữ liệu mẫu 1 chạm**, **Video Auto-Pilot (tự chờ AI dựng hiệu ứng → gắn MP4 → duyệt 2 tầng → xuất bản lên Facebook/Instagram thật)**, **đồng bộ êm 2 máy không cần F5 (`bh:soft-refresh`)** và **nút `Reset về B1` qua HTTPS Admin API / `Seed 6 bước` dọn sạch 100% trên Production** (0% Selenium) trên cả **Local (`http://localhost:3000`)** lẫn **Production (`https://brandhub.id.vn`)**.
 
 ---
 
 ## 1. Khởi chạy 1 chạm cho Thuyết trình 2 Máy hoặc 1 Máy (0 bước cài tay)
 
 - **Thuyết trình Song song 2 Máy (20–25 phút — Khuyên dùng)**:
-  - **Máy A (Màn hình Trái — `Manager` · `Owner` · `Admin`)**: Nhấp đúp **`open_dual_machine_A_roles.bat`** *(hoặc `open_dual_machine_A_local.bat`)* — tự bật luôn cả `demo_extension_helper.py` (`:3998`) để nút Reset hoạt động ngay.
-  - **Máy B (Màn hình Phải — `Creator` · `Client` · `Guest`)**: Nhấp đúp **`open_dual_machine_B_roles.bat`** *(hoặc `open_dual_machine_B_local.bat`)* — mở sẵn cửa sổ `Creator` ngay tại **Task Video `B0`** để quay/tải cảnh mở màn.
+  - **Máy A (Màn hình Trái — `Manager` · `Owner` · `Admin`)**: Nhấp đúp **`open_dual_machine_A_roles.bat`** *(hoặc `open_dual_machine_A_local.bat`)*.
+  - **Máy B (Màn hình Phải — `Creator` · `Client` · `Guest` + `Owner QR`)**: Nhấp đúp **`open_dual_machine_B_roles.bat`** *(hoặc `open_dual_machine_B_local.bat`)* — mở sẵn `Creator` ngay tại **Task Video `B0`** và cửa sổ phụ `Owner` cho màn quét SePay VietQR `2.000đ` song song với `Admin` Doanh thu trên Máy A.
+  - Thư mục **`demo_clips/`** đi kèm sẵn `fptu_canh2_lab_ban_dan_broll.mp4` (Cảnh 2 chuẩn 9:16) và `fptu_canh1_workshop_vr_du_phong.mp4` (dự phòng Cảnh 1).
   - Xem kịch bản đạo diễn từng phút tại: **`DUAL_MACHINE_DEMO_DIRECTOR_SCRIPT_25M.md`**.
 - **Thuyết trình 1 Máy (6 vai trò trên 1 máy)**:
   - Nhấp đúp **`open_clean_edge_roles_with_extension.bat`** (Production) hoặc **`open_clean_edge_roles_local.bat`** (Local).
@@ -55,11 +56,9 @@ Extension hỗ trợ **điền dữ liệu mẫu 1 chạm (cả luồng Video ng
 
 ---
 
-## 3. Nút Reset & Nạp dữ liệu mẫu SE08 ngay trong Popup Extension (Tab `Dữ liệu`)
+## 3. Nút Reset HTTPS Admin API & Nạp dữ liệu mẫu SE08 ngay trong Popup Extension (Tab `Dữ liệu`)
 
 Bấm vào biểu tượng Extension **BH** trên thanh công cụ trình duyệt → chọn tab **`Dữ liệu`**:
-1. **`1. Kiểm tra trạng thái SE08 (Dry-run)`**: Đọc trạng thái `TASK_1`, `POST.CAPTION`, số gói/việc nháp và số lượng Agency ngoài `SE08` đang được khóa bảo vệ (không ghi DB).
-2. **`2. Reset kịch bản SE08 về B1 (1.5 giây)`**: Xóa sạch dữ liệu nháp tập dượt bên trong riêng `SE08 Digital Agency`, khôi phục `TASK_1` về `DRAFT`, bảo toàn 100% khách hàng thật & OAuth `v2`, đồng thời **tự động tải lại toàn bộ tab BrandHub đang mở** giống hệt `selenium_demo_monitor.py`.
-3. **`3. Nạp bộ dữ liệu mẫu SE08 (Seed 6 bước)`**: Chạy `prepare_demo_data_template.py --apply --production-safe` (0 lệnh `ALTER TABLE`, kiểm chứng vân tay bảo vệ khách hàng khác) kèm thanh tiến trình trực tiếp `Bước 1/6 → 6/6` để khởi tạo đủ 7 gói, Chiến dịch 4 tuần, 20 công việc và Key Visuals.
-
-*(Nếu bạn mở trình duyệt thủ công không qua file `.bat`, chỉ cần nhấp đúp `start_extension_db_helper.bat` hoặc chạy `python demo_extension_helper.py` để bật cầu nối cục bộ `127.0.0.1:3998`).*
+1. **`1. Kiểm tra trạng thái SE08 (Dry-run)`**: Gọi thẳng API bảo mật `GET /api/v1/admin/demo/se08/audit` qua HTTPS (`api.brandhub.id.vn` hoặc `localhost:8080`), hiển thị trạng thái `POST`, `VIDEO`, số mục nháp cần dọn, số Agency ngoài `SE08` được khóa bảo vệ và danh sách **kênh OAuth `v2` thật** đang kết nối.
+2. **`2. Reset kịch bản SE08 về B1 (~1.2 giây)`**: Gọi thẳng `POST /api/v1/admin/demo/se08/reset` qua HTTPS mà **không cần cài Python hay mở cổng DB/SSM trên máy thuyết trình**, xóa sạch dữ liệu nháp tập dượt bên trong riêng `SE08 Digital Agency`, đưa cả `TASK_1` và `VIDEO_TASK` về vạch xuất phát, bảo toàn 100% khách hàng thật & OAuth `v2`, đồng thời **tự động làm mới toàn bộ tab BrandHub đang mở**.
+3. **`3. Nạp bộ dữ liệu mẫu SE08 (Seed 6 bước)`**: Khi bật `demo_extension_helper.py` (`:3998`) trên máy cục bộ, chạy `prepare_demo_data_template.py --apply --production-safe` (0 lệnh DDL, bảo toàn khách hàng khác) kèm thanh tiến trình trực tiếp `Bước 1/6 → 6/6`.

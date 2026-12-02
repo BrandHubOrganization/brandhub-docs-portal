@@ -31,6 +31,43 @@
     }
   })();
 
+  // Dual-Machine Zero-Flicker Auto-Sync (A6): invalidates React Query caches silently on window focus
+  let lastSoftRefreshAt = 0;
+  function triggerSoftRefresh(force) {
+    const now = Date.now();
+    if (!force && now - lastSoftRefreshAt < 2500) return false;
+    if (!force) {
+      const ae = document.activeElement;
+      if (
+        ae &&
+        (ae.tagName === "INPUT" ||
+          ae.tagName === "TEXTAREA" ||
+          ae.isContentEditable ||
+          (ae.closest && ae.closest(".ProseMirror, [contenteditable='true']")))
+      ) {
+        return false;
+      }
+      const openModal = document.querySelector("[data-slot='dialog-content'], [role='dialog'][aria-modal='true']");
+      if (openModal && openModal.getClientRects && openModal.getClientRects().length > 0) {
+        return false;
+      }
+    }
+    lastSoftRefreshAt = now;
+    try {
+      window.dispatchEvent(new CustomEvent("bh:soft-refresh"));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  window.addEventListener("focus", function () {
+    triggerSoftRefresh(false);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) triggerSoftRefresh(false);
+  });
+
   const CAPTION_SEC = "section[aria-labelledby='section-POST.CAPTION']";
   const VIDEO_CAPTION_SEC = "section[aria-labelledby='section-VIDEO.CAPTION']";
   const BRIEF_SEC = "section[aria-labelledby='section-POST.BRIEF']";
@@ -857,10 +894,18 @@
         if (chatBox) {
           setNativeValueSync(chatBox, promptText);
           chatBox.focus();
-          return { ok: true, label: "Đã điền & copy lệnh Auto-Edit" };
+          startVideoAutoPilot(cfg, true);
+          return { ok: true, label: "Đã điền lệnh & gác Auto-Pilot" };
         }
       }
-      return { ok: true, label: "Đã copy lệnh Auto-Edit (Ctrl+V)" };
+      startVideoAutoPilot(cfg, true);
+      return { ok: true, label: "Đã copy lệnh & gác Auto-Pilot" };
+    }
+
+    // 6b2. B0 — ZERO-TOUCH VIDEO AUTO-PILOT (Render -> Attach MP4 -> Caption -> 2-Tier Approve -> Publish)
+    if (presetId === "VIDEO_AUTOPILOT_START") {
+      const res = startVideoAutoPilot(cfg, false);
+      return res;
     }
 
     // 6c. B0 — SHORT VIDEO CAPTION + 6 HASHTAGS (VIDEO.CAPTION)
@@ -1336,9 +1381,472 @@
     return { ok: false, error: "Chưa hỗ trợ mã thao tác: " + presetId };
   }
 
+  // ===========================================================================
+  // ZERO-TOUCH VIDEO AUTO-PILOT ENGINE (A2 + A4)
+  // ===========================================================================
+  const AUTOPILOT_STORAGE_KEY = "__bh_video_autopilot_v1__";
+  const ephemeralRoleTokens = new Map();
+  let autoPilotTimer = null;
+  let autoPilotBusy = false;
+  let pageUnloading = false;
+  window.addEventListener("beforeunload", function () {
+    pageUnloading = true;
+  });
+
+  function resolveApiGatewayBase() {
+    const h = window.location.hostname || "";
+    if (h === "localhost" || h === "127.0.0.1") return "http://localhost:8080";
+    return "https://api.brandhub.id.vn";
+  }
+
+  function emitAutoPilotStatus(patch) {
+    try {
+      const prevRaw = sessionStorage.getItem(AUTOPILOT_STORAGE_KEY);
+      const prev = prevRaw ? JSON.parse(prevRaw) : {};
+      const next = Object.assign({}, prev, patch || {}, { updatedAt: Date.now() });
+      sessionStorage.setItem(AUTOPILOT_STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new CustomEvent("__bh_autopilot_status__", { detail: next }));
+    } catch (_) {}
+  }
+
+  function clearAutoPilotState() {
+    if (autoPilotTimer) {
+      clearInterval(autoPilotTimer);
+      autoPilotTimer = null;
+    }
+    autoPilotBusy = false;
+    try {
+      sessionStorage.removeItem(AUTOPILOT_STORAGE_KEY);
+      window.dispatchEvent(new CustomEvent("__bh_autopilot_status__", { detail: { active: false } }));
+    } catch (_) {}
+  }
+
+  async function getEphemeralBearerToken(identifier, password) {
+    const apiBase = resolveApiGatewayBase();
+    const cacheKey = apiBase + "|" + identifier;
+    const cached = ephemeralRoleTokens.get(cacheKey);
+    if (cached && cached.exp > Date.now() + 30000) {
+      return cached.token;
+    }
+    const resp = await fetch(apiBase + "/api/v1/auth/login", {
+      method: "POST",
+      credentials: "omit",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier: identifier, password: password || "Password123" })
+    });
+    const json = await resp.json().catch(() => null);
+    const tok = json && json.data && json.data.accessToken;
+    if (!resp.ok || !tok) {
+      throw new Error("Không đăng nhập ngầm được (" + identifier + "): HTTP " + resp.status);
+    }
+    ephemeralRoleTokens.set(cacheKey, { token: tok, exp: Date.now() + 10 * 60 * 1000 });
+    return tok;
+  }
+
+  async function apiAuthedJson(path, method, token, bodyObj) {
+    const apiBase = resolveApiGatewayBase();
+    const opts = {
+      method: method || "GET",
+      credentials: "omit",
+      headers: {
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json"
+      }
+    };
+    if (bodyObj !== undefined) {
+      opts.body = JSON.stringify(bodyObj);
+    }
+    const resp = await fetch(apiBase + path, opts);
+    const json = await resp.json().catch(() => null);
+    if (!resp.ok) {
+      const msg = (json && json.error && json.error.message) || ("HTTP " + resp.status);
+      throw new Error(msg);
+    }
+    return json ? json.data : null;
+  }
+
+  function findNewestVideoTurn(minCreatedMs) {
+    let newest = null;
+    let newestTs = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith("bh-edit-video:")) continue;
+        const arr = JSON.parse(localStorage.getItem(k) || "[]");
+        if (!Array.isArray(arr)) continue;
+        for (const t of arr) {
+          if (!t || !t.id) continue;
+          const ts = Date.parse(t.created_at || "") || 0;
+          if (minCreatedMs && ts > 0 && ts < minCreatedMs - 180000) continue;
+          if (ts >= newestTs) {
+            newestTs = ts;
+            newest = t;
+          }
+        }
+      }
+    } catch (_) {}
+    return newest;
+  }
+
+  async function resolveCompletedVideoBlob(turn, creatorToken) {
+    const apiBase = resolveApiGatewayBase();
+    const id = String(turn.id || "");
+    if (id.startsWith("de0de000-")) {
+      const elapsed = Date.now() - (Date.parse(turn.created_at || "") || Date.now());
+      if (elapsed < 10500) return null;
+      const demoResp = await fetch(window.location.origin + "/landing/videos/mgmt-creative-planning-42s.mp4", {
+        credentials: "omit"
+      });
+      if (!demoResp.ok) throw new Error("Không tải được video mẫu fallback.");
+      return await demoResp.blob();
+    }
+    const hexId = id.replace(/-/g, "");
+    if (turn.status !== "COMPLETED") {
+      const st = await apiAuthedJson("/api/v1/edit-video/v1/edits/" + hexId, "GET", creatorToken);
+      if (!st || st.status === "QUEUED" || st.status === "RUNNING") return null;
+      if (st.status === "FAILED") {
+        throw new Error(st.error || "Lệnh dựng AI báo lỗi FAILED.");
+      }
+      if (st.status !== "COMPLETED") return null;
+    }
+    const vidResp = await fetch(apiBase + "/api/v1/edit-video/v1/edits/" + hexId + "/video", {
+      method: "GET",
+      credentials: "omit",
+      headers: { Authorization: "Bearer " + creatorToken }
+    });
+    if (!vidResp.ok) return null;
+    return await vidResp.blob();
+  }
+
+  async function uploadRenderedVideoBlob(wsId, blob, creatorToken) {
+    const reqId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : ("ap-" + Date.now());
+    const fileSize = blob.size || 0;
+    const session = await apiAuthedJson(
+      "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/materials/upload-session",
+      "POST",
+      creatorToken,
+      {
+        type: "RAW",
+        purpose: "MATERIAL",
+        visibility: "INTERNAL",
+        context: "LIBRARY",
+        filename: "fptu-recap-workshop-2027-edited.mp4",
+        contentType: "video/mp4",
+        fileSize: fileSize,
+        clientRequestId: reqId
+      }
+    );
+    const putResp = await fetch(session.uploadUrl, {
+      method: "PUT",
+      credentials: "omit",
+      headers: { "Content-Type": "video/mp4" },
+      body: blob
+    });
+    if (!putResp.ok) {
+      throw new Error("Tải MP4 lên S3 thất bại: HTTP " + putResp.status);
+    }
+    return await apiAuthedJson(
+      "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/materials/upload-session/confirm",
+      "POST",
+      creatorToken,
+      { sessionId: session.sessionId }
+    );
+  }
+
+  async function tickVideoAutoPilot() {
+    if (autoPilotBusy) return;
+    let st = null;
+    try {
+      st = JSON.parse(sessionStorage.getItem(AUTOPILOT_STORAGE_KEY) || "null");
+    } catch (_) {}
+    if (!st || !st.active || st.stage === "DONE" || st.stage === "ERROR") {
+      if (autoPilotTimer) {
+        clearInterval(autoPilotTimer);
+        autoPilotTimer = null;
+      }
+      return;
+    }
+
+    autoPilotBusy = true;
+    try {
+      const wsId = st.wsId || "b47477c4-13ad-44ff-8c49-f73f1837461b";
+      const videoTaskId = st.videoTaskId || "31a69211-9cec-30f0-b3f0-4e01ac3315a1";
+      const pwd = st.password || "Password123";
+
+      if (st.stage === "PUBLISHING" && st.postId) {
+        const mgrTok = await getEphemeralBearerToken("nguyenthanhloc20092004@gmail.com", pwd);
+        const pubSt = await apiAuthedJson(
+          "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/posts/" + encodeURIComponent(st.postId) + "/status",
+          "GET",
+          mgrTok
+        );
+        if (pubSt && pubSt.status === "DONE") {
+          emitAutoPilotStatus({
+            stage: "DONE",
+            label: "✓ Auto-Pilot: Video đã đăng công khai!",
+            completedAt: Date.now()
+          });
+          triggerSoftRefresh(true);
+          return;
+        }
+        if (pubSt && pubSt.status === "FAIL") {
+          emitAutoPilotStatus({
+            stage: "ERROR",
+            label: "Đăng MXH báo lỗi: " + (pubSt.failReason || "Kiểm tra kết nối OAuth")
+          });
+          return;
+        }
+        return;
+      }
+
+      const turn = findNewestVideoTurn(st.startedAt);
+      const creatorTok = await getEphemeralBearerToken("chontem123@gmail.com", pwd);
+      const curTaskPost = await apiAuthedJson(
+        "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/post",
+        "GET",
+        creatorTok
+      );
+      const alreadyHasVideo =
+        curTaskPost &&
+        curTaskPost.post &&
+        Array.isArray(curTaskPost.post.media) &&
+        curTaskPost.post.media.some((m) => m && m.mediaType === "VIDEO");
+
+      let mediaPayload = alreadyHasVideo
+        ? curTaskPost.post.media.map((m) => {
+            if (m.materialId) {
+              return { materialId: m.materialId, s3Key: null, externalUrl: null, mediaType: m.mediaType || "VIDEO" };
+            }
+            if (m.s3Key) {
+              return { materialId: null, s3Key: m.s3Key, externalUrl: null, mediaType: m.mediaType || "VIDEO" };
+            }
+            return {
+              materialId: null,
+              s3Key: null,
+              externalUrl: m.externalUrl || m.url || null,
+              mediaType: m.mediaType || "VIDEO"
+            };
+          })
+        : null;
+
+      if (!mediaPayload) {
+        if (!turn) {
+          if (!st.silentStandby) {
+            emitAutoPilotStatus({ label: "Auto-Pilot: Chờ gửi lệnh dựng Video..." });
+          }
+          return;
+        }
+        emitAutoPilotStatus({ silentStandby: false, label: "Auto-Pilot: Đang chờ AI dựng hiệu ứng..." });
+        const blob = await resolveCompletedVideoBlob(turn, creatorTok);
+        if (!blob) return;
+
+        emitAutoPilotStatus({ stage: "ATTACHING", label: "Auto-Pilot: Đang tải & gắn MP4 hoàn chỉnh..." });
+        const mat = await uploadRenderedVideoBlob(wsId, blob, creatorTok);
+        mediaPayload = [
+          {
+            materialId: mat.id || null,
+            s3Key: mat.id ? null : (mat.s3Key || null),
+            externalUrl: mat.id || mat.s3Key ? null : (mat.url || null),
+            mediaType: "VIDEO"
+          }
+        ];
+      }
+
+      // Close VideoSpace dialog cleanly if still open so user sees clean editor state
+      const openCloseBtn = Array.from(document.querySelectorAll("[data-slot='dialog-close']")).find(isVisible);
+      if (openCloseBtn && /\/editor/.test(window.location.pathname || "") && (window.location.search || "").includes(videoTaskId)) {
+        try { openCloseBtn.click(); } catch (_) {}
+      }
+
+      emitAutoPilotStatus({ stage: "SAVING", label: "Auto-Pilot: Đang lưu Caption & 6 Hashtags..." });
+      const latestTp = await apiAuthedJson(
+        "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/post",
+        "GET",
+        creatorTok
+      );
+      let postId = latestTp && latestTp.post ? latestTp.post.id : null;
+      if (!latestTp || !latestTp.post || latestTp.post.status === "DRAFT") {
+        const savedTp = await apiAuthedJson(
+          "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/post",
+          "POST",
+          creatorTok,
+          {
+            expectedRevision: latestTp.taskRevision,
+            expectedPostContentVersion: latestTp.post ? latestTp.post.contentVersion : null,
+            post: {
+              caption:
+                st.videoCaptionHtml ||
+                "<p><strong>【RECAP WORKSHOP THPT: TRẢI NGHIỆM VR LAB BÁN DẪN &amp; HỌC BỔNG ĐH FPT 2027】</strong></p><p>Không khí thực tế cực kỳ hào hứng khi các bạn học sinh lớp 12 trực tiếp đeo kính VR khám phá khuôn viên 5 cơ sở, điều khiển cánh tay Robotics và tìm hiểu chương trình <strong>Học bổng Nguyễn Văn Đạo 2027 (50% - 70% - 100% học phí)</strong> cùng kỳ thực tập doanh nghiệp OJT từ học kỳ 6!</p><p>Đăng ký tư vấn và nộp hồ sơ trực tuyến tại: https://tuyensinh.fpt.edu.vn</p>",
+              hashtags: [
+                "#DaiHocFPT",
+                "#FPTUniversity",
+                "#TuyenSinhFPTU2027",
+                "#WorkshopTHPT2027",
+                "#HocBongNguyenVanDao",
+                "#ViMachBanDan"
+              ],
+              media: mediaPayload,
+              targetPlatforms: null,
+              aiGenerated: true,
+              taskId: videoTaskId,
+              scheduledAt: null,
+              placement: latestTp.post ? latestTp.post.placement : null,
+              platformPlacements: latestTp.post ? latestTp.post.platformPlacements : null
+            }
+          }
+        );
+        postId = savedTp && savedTp.post ? savedTp.post.id : postId;
+      }
+
+      emitAutoPilotStatus({ stage: "APPROVING", postId: postId, label: "Auto-Pilot: Đang duyệt tự động 2 tầng..." });
+      const mgrTok = await getEphemeralBearerToken("nguyenthanhloc20092004@gmail.com", pwd);
+      const secList1 = await apiAuthedJson(
+        "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/sections",
+        "GET",
+        mgrTok
+      );
+      const statusMap1 = {};
+      (secList1 || []).forEach((s) => { statusMap1[s.key] = s.status; });
+
+      for (const sKey of ["VIDEO.SHOOT", "VIDEO.EDIT", "VIDEO.CAPTION"]) {
+        if (statusMap1[sKey] === "DRAFT" || statusMap1[sKey] === "RETURNED") {
+          await apiAuthedJson(
+            "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/sections/" + sKey + "/submit",
+            "POST",
+            creatorTok,
+            {}
+          );
+        }
+      }
+
+      const secList2 = await apiAuthedJson(
+        "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/sections",
+        "GET",
+        mgrTok
+      );
+      for (const s of secList2 || []) {
+        if (s.status === "SUBMITTED") {
+          await apiAuthedJson(
+            "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/sections/" + s.key + "/approve",
+            "POST",
+            mgrTok,
+            {}
+          );
+        }
+      }
+
+      const clientTok = await getEphemeralBearerToken("winhtuan@gmail.com", pwd);
+      const secListClient = await apiAuthedJson(
+        "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/sections",
+        "GET",
+        clientTok
+      );
+      for (const s of secListClient || []) {
+        if (s.status === "INTERNAL_APPROVED") {
+          await apiAuthedJson(
+            "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/sections/" + s.key + "/approve",
+            "POST",
+            clientTok,
+            {}
+          );
+        }
+      }
+
+      if (!postId) {
+        const afterTp = await apiAuthedJson(
+          "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/tasks/" + encodeURIComponent(videoTaskId) + "/post",
+          "GET",
+          mgrTok
+        );
+        postId = afterTp && afterTp.post ? afterTp.post.id : null;
+      }
+      if (!postId) throw new Error("Không tìm thấy mã bài đăng Video sau khi duyệt.");
+
+      emitAutoPilotStatus({ stage: "PUBLISHING", postId: postId, label: "Auto-Pilot: Đang xuất bản lên kênh thật..." });
+      const pubRes = await apiAuthedJson(
+        "/api/v1/workspaces/" + encodeURIComponent(wsId) + "/posts/" + encodeURIComponent(postId) + "/publish",
+        "POST",
+        mgrTok,
+        {}
+      );
+      triggerSoftRefresh(true);
+      if (pubRes && (pubRes.status === "PUBLISHED" || pubRes.status === "DONE")) {
+        emitAutoPilotStatus({
+          stage: "DONE",
+          postId: postId,
+          retryCount: 0,
+          label: "✓ Auto-Pilot: Video đã đăng công khai!",
+          completedAt: Date.now()
+        });
+      }
+    } catch (err) {
+      if (pageUnloading) return;
+      const errMsg = String((err && err.message) || err);
+      const isTransient = /Failed to fetch|NetworkError|Load failed|AbortError|409|CONFLICT/i.test(errMsg);
+      const nextRetry = ((st && st.retryCount) || 0) + 1;
+      if (isTransient && nextRetry < 6) {
+        emitAutoPilotStatus({ retryCount: nextRetry });
+      } else {
+        emitAutoPilotStatus({
+          stage: "ERROR",
+          retryCount: nextRetry,
+          label: "Auto-Pilot dừng: " + errMsg
+        });
+      }
+    } finally {
+      autoPilotBusy = false;
+    }
+  }
+
+  function ensureAutoPilotPolling() {
+    if (!autoPilotTimer) {
+      autoPilotTimer = setInterval(tickVideoAutoPilot, 3500);
+    }
+  }
+
+  function startVideoAutoPilot(cfg, silentStandby) {
+    const liveIds = Object.assign({}, (cfg && cfg.ids) || {}, captureLiveIds());
+    const texts = (cfg && cfg.texts) || {};
+    const existingRaw = sessionStorage.getItem(AUTOPILOT_STORAGE_KEY);
+    const existing = existingRaw ? JSON.parse(existingRaw) : null;
+    if (silentStandby && existing && existing.active && existing.stage !== "ERROR") {
+      ensureAutoPilotPolling();
+      return { ok: true, label: "Auto-Pilot đang chạy ngầm" };
+    }
+    const initLabel = silentStandby
+      ? "Auto-Pilot: Đã gác ngầm chờ AI dựng..."
+      : "Auto-Pilot: Đang canh AI dựng & tự đăng...";
+    emitAutoPilotStatus({
+      active: true,
+      silentStandby: Boolean(silentStandby),
+      startedAt: Date.now(),
+      wsId: liveIds.workspace_id || "b47477c4-13ad-44ff-8c49-f73f1837461b",
+      videoTaskId: liveIds.video_task_id || "31a69211-9cec-30f0-b3f0-4e01ac3315a1",
+      password: (cfg && cfg.password) || "Password123",
+      videoCaptionHtml: texts.video_caption_html || "",
+      stage: "WAITING_RENDER",
+      postId: null,
+      label: initLabel
+    });
+    ensureAutoPilotPolling();
+    setTimeout(tickVideoAutoPilot, 400);
+    return { ok: true, label: "Đã bật Auto-Pilot tự đăng" };
+  }
+
+  // Resume Auto-Pilot automatically across SPA / page navigations on Creator's machine
+  try {
+    const savedAp = JSON.parse(sessionStorage.getItem(AUTOPILOT_STORAGE_KEY) || "null");
+    if (savedAp && savedAp.active && savedAp.stage !== "DONE" && savedAp.stage !== "ERROR") {
+      ensureAutoPilotPolling();
+    }
+  } catch (_) {}
+
   window.__BH_CONTENT_KIT__ = {
     executePreset: executePreset,
-    captureLiveIds: captureLiveIds
+    captureLiveIds: captureLiveIds,
+    triggerSoftRefresh: triggerSoftRefresh,
+    startVideoAutoPilot: startVideoAutoPilot,
+    clearAutoPilotState: clearAutoPilotState
   };
 
   window.addEventListener("__bh_kit_cmd__", async function (ev) {
@@ -1350,13 +1858,32 @@
       if (cmd === "PING") {
         result = { ok: true, ready: true };
       } else if (cmd === "CAPTURE_IDS") {
+        let ap = null;
+        try { ap = JSON.parse(sessionStorage.getItem(AUTOPILOT_STORAGE_KEY) || "null"); } catch (_) {}
         result = {
           ok: true,
           ids: captureLiveIds(),
           origin: window.location.origin,
           pathname: window.location.pathname,
-          search: window.location.search
+          search: window.location.search,
+          autoPilot: ap
         };
+      } else if (cmd === "SOFT_REFRESH") {
+        const did = triggerSoftRefresh(true);
+        result = { ok: true, refreshed: did };
+      } else if (cmd === "ADMIN_API_FETCH") {
+        const adminTok = await getEphemeralBearerToken("admin@brandhub.com", detail.password || "Password123");
+        const adminData = await apiAuthedJson(
+          "/api/v1/admin/demo/se08" + (detail.subPath || "/audit"),
+          detail.method || "GET",
+          adminTok,
+          detail.method === "POST" ? {} : undefined
+        );
+        result = { ok: true, data: adminData, apiBase: resolveApiGatewayBase() };
+      } else if (cmd === "CLEAR_AUTOPILOT") {
+        clearAutoPilotState();
+        ephemeralRoleTokens.clear();
+        result = { ok: true };
       } else if (cmd === "RUN_PRESET") {
         result = await executePreset(detail.presetId, detail.payload);
       } else {

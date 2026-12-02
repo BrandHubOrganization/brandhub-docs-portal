@@ -285,7 +285,7 @@
    * Lộ trình chuẩn 2 máy (B0 Video Async Kickoff -> B1..B12 -> Show Video Published)
    */
   const DEMO_FLOW_STEPS = [
-    { code: "B0", role: "Creator", title: "Mở màn: Tải cảnh Video & chạy Auto-Edit ngầm", hint: "Tải clip vào Cảnh 1-2 -> Đưa vào Timeline -> Gửi lệnh dựng hiệu ứng", route: "/workspaces/{workspace_id}/editor?taskId={video_task_id}&step=production" },
+    { code: "B0", role: "Creator", title: "Mở màn: Tải cảnh Video & bật Auto-Pilot", hint: "Tải Cảnh 1 (QR App) + Cảnh 2 (B-roll) -> Gửi lệnh dựng -> Bật Auto-Pilot tự đăng", route: "/workspaces/{workspace_id}/editor?taskId={video_task_id}&step=production" },
     { code: "B1", role: "Owner", title: "Danh mục 7 Gói & Tạo gói 85M", hint: "Điền Gói Thạc sĩ FPT -> Lưu gói", route: "/agency/{agency_id}/media-packages" },
     { code: "B2", role: "Manager", title: "Chiến dịch 4 tuần & Việc phát sinh", hint: "3 bước Brief, Timeline 19 mục, 6 Đối tác", route: "/workspaces/{workspace_id}/campaigns" },
     { code: "B3", role: "Manager", title: "20 Công việc & 5 Subtask Tuần 3", hint: "Mở [Tuần 3 - Bài trọng điểm] & Subtask", route: "/workspaces/{workspace_id}/tasks" },
@@ -406,7 +406,8 @@
         screenTitle: "Dựng Video tự động",
         roleHint: "Creator",
         actions: [
-          { id: "VIDEO_AUTO_EDIT_PROMPT", label: "Điền lệnh Auto-Edit Hiệu ứng", sub: "Chèn câu lệnh dựng Reels 9:16 + chữ cam FPT", primary: true }
+          { id: "VIDEO_AUTO_EDIT_PROMPT", label: "1. Điền lệnh Auto-Edit Hiệu ứng", sub: "Chèn câu lệnh dựng Reels 9:16 + tự gác Auto-Pilot", primary: true },
+          { id: "VIDEO_AUTOPILOT_START", label: "2. Bật Auto-Pilot: Tự gắn & Đăng", sub: "Chờ AI dựng xong -> gắn Video + duyệt 2 tầng -> Đăng thật" }
         ],
         copyChips: [
           { label: "Lệnh Auto-Edit", valueKey: "video_auto_edit_prompt" },
@@ -424,7 +425,8 @@
           roleHint: "Creator",
           actions: [
             { id: "VIDEO_AUTO_EDIT_PROMPT", label: "1. Điền lệnh Auto-Edit Hiệu ứng", sub: "Điền câu lệnh dựng hiệu ứng trong Video Space", primary: true },
-            { id: "VIDEO_CAPTION_FULL", label: "2. Điền Caption Video + 6 Hashtags", sub: "Điền VIDEO.CAPTION + gắn đủ 6 thẻ chiến dịch" }
+            { id: "VIDEO_AUTOPILOT_START", label: "2. Bật Auto-Pilot: Tự gắn & Đăng", sub: "Tự chờ dựng xong -> gắn MP4 + duyệt 2 tầng -> Đăng thật" },
+            { id: "VIDEO_CAPTION_FULL", label: "3. Điền tay Caption + 6 Hashtags", sub: "Điền VIDEO.CAPTION + gắn đủ 6 thẻ chiến dịch" }
           ],
           copyChips: [
             { label: "Lệnh Auto-Edit", valueKey: "video_auto_edit_prompt" },
