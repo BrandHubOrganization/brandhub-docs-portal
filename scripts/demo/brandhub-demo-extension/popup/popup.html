@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPTU Campaign Content Kit</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand-left">
+        <span class="brand-mark" aria-hidden="true">BH</span>
+        <div class="brand-meta">
+          <h1 class="brand-title">FPTU Content Kit</h1>
+          <div class="env-line">
+            <span id="env-badge" class="badge">Local :3000</span>
+            <span id="step-badge" class="muted-code">Sẵn sàng</span>
+          </div>
+        </div>
+      </div>
+      <label class="pill-toggle" title="Hiện hoặc ẩn nút điền nhanh góc phải dưới của tab (Alt+Shift+H)">
+        <input type="checkbox" id="toggle-intab" checked />
+        <span>Nút trong tab</span>
+      </label>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Chế độ hỗ trợ">
+      <button type="button" role="tab" id="tab-btn-current" class="tab-btn active" aria-selected="true" data-tab="current">Màn hình</button>
+      <button type="button" role="tab" id="tab-btn-flow" class="tab-btn" aria-selected="false" data-tab="flow">Lộ trình</button>
+      <button type="button" role="tab" id="tab-btn-qa" class="tab-btn" aria-selected="false" data-tab="qa">Q&amp;A (20)</button>
+      <button type="button" role="tab" id="tab-btn-data" class="tab-btn" aria-selected="false" data-tab="data">Dữ liệu</button>
+    </nav>
+  </header>
+
+  <main id="view-root" class="content" role="tabpanel"></main>
+
+  <footer class="footbar">
+    <div class="foot-row">
+      <label class="speed-toggle" title="Chọn hiệu ứng gõ từng nhịp hoặc điền tức thì">
+        <input type="checkbox" id="toggle-typewriter" />
+        <span>Gõ mượt</span>
+      </label>
+      <div class="pwd-wrap">
+        <label for="pwd-input" class="sr-only">Mật khẩu đăng nhập mẫu</label>
+        <input type="password" id="pwd-input" class="pwd-input" placeholder="Mật khẩu" value="Password123" />
+        <button type="button" id="btn-copy-pwd" class="mini-btn" aria-label="Sao chép mật khẩu">Copy MK</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared/demoPresets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

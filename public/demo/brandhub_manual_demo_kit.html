@@ -712,8 +712,8 @@
 
     const QA_LINKS = [
       { label: 'Video ngắn Reels/TikTok (/editor)', role: 'Creator', route: '/workspaces/{workspace_id}/editor?taskId=31a69211-9cec-30f0-b3f0-4e01ac3315a1' },
-      { label: 'AI TVC Sản phẩm (/product-video)', role: 'Creator', route: '/workspaces/{workspace_id}/product-video' },
-      { label: 'Trình dựng Video Space (/video-space)', role: 'Creator', route: '/workspaces/{workspace_id}/video-space' },
+      { label: 'AI TVC Sản phẩm (Studio Video · Create)', role: 'Creator', route: '/workspaces/{workspace_id}/studio?media=video&subtab=create&createMode=product' },
+      { label: 'Trình dựng Video Space (Studio · Compose)', role: 'Creator', route: '/workspaces/{workspace_id}/studio?media=video&subtab=compose' },
       { label: 'Sự kiện FPTU Open Day (/event)', role: 'Creator', route: '/workspaces/{workspace_id}/tasks/85a66c1c-b49b-3788-8bc3-a21336649041/event' },
       { label: 'Chuỗi Workshop THPT (/workshop)', role: 'Creator', route: '/workspaces/{workspace_id}/tasks/c1176d26-249c-3d32-bbad-f720b3a518a4/workshop' },
       { label: 'PR Báo chí VnExpress (/press)', role: 'Creator', route: '/workspaces/{workspace_id}/tasks/b8585f25-6a26-3a5e-9199-19c2e9fb3f06/press' },
@@ -1039,7 +1039,7 @@
         { step: 'B1', role: 'Owner', label: 'Tên gói mới (Thạc sĩ FPT 2027)', key: 'pkg_name', note: 'Ngân sách: 85000000 · Thời lượng: 4 tuần · 5 hạng mục (12, 2, 2, 4, 2)' },
         { step: 'B1', role: 'Owner', label: 'Ngân sách dự kiến (85 triệu VNĐ)', key: 'pkg_budget', note: 'Nhập số liền không dấu chấm' },
         { step: 'B1', role: 'Owner', label: 'Mô tả gói truyền thông', key: 'pkg_desc', note: 'Ô RichText Mô tả gói' },
-        { step: 'B4', role: 'Creator', label: 'Chủ đề gọi Gemini AI Tạo Caption', key: 'ai_topic', note: 'Chọn: Thông báo · Chuyên nghiệp · Facebook · Vừa' },
+        { step: 'B4', role: 'Creator', label: 'Chủ đề gọi Trợ lý caption (AI)', key: 'ai_topic', note: 'Mở tab Trợ lý caption -> Chọn: Facebook · Thông báo · Chuyên nghiệp · Vừa' },
         { step: 'B5', role: 'Creator', label: 'Câu kiểm thử vi phạm an toàn (FR 3.6.33)', key: 'violation_sample', note: 'Dán vào ô Nội dung -> chờ 3 giây hiện cảnh báo' },
         { step: 'B5', role: 'Creator', label: 'Bản thảo sạch v1 (Thay câu vi phạm)', key: 'caption_v1_clean', note: 'Ctrl+A -> Ctrl+V đè toàn bộ ô Nội dung' },
         { step: 'B5', role: 'Creator', label: 'Bộ 6 Hashtags bài viết', key: 'hashtags_line', note: 'Dán vào ô Bộ Hashtags + nhấn Enter -> Nộp phần' },
