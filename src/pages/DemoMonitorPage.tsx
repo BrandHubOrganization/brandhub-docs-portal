@@ -428,8 +428,8 @@ const DEMO_STEPS: DemoStep[] = [
       'Đảm bảo dữ liệu mẫu ĐH FPT 2027 đã nạp sạch về trạng thái khởi điểm B1 (python prepare_demo_data_template.py --apply, gói Agency Plus = 990.000 VNĐ/tháng).',
       'Mở sẵn 6 cửa sổ Chrome tách biệt trên https://brandhub.id.vn (dự phòng localhost:3000) cho Guest, Owner, Manager, Creator, Client, Admin (mật khẩu chung do trưởng nhóm cung cấp riêng).',
       'Kết nối sẵn 1 Fanpage Facebook thật (hoặc Threads thật) qua OAuth tại /workspaces/.../social-accounts trên https://brandhub.id.vn và mở sẵn tab trang MXH đó để đối chiếu trực tiếp ở B10.',
-      'Bật Lịch sử bộ nhớ tạm Windows (Win + V -> Bật) và chạy preload_clipboard_win_v.bat; đăng nhập sẵn ứng dụng ngân hàng trên điện thoại để quét nạp lẻ 10 AI Credits (2.000 VNĐ) thật ở B11.',
-      'Bật Do Not Disturb trên Windows trước khi cắm cáp HDMI Duplicate (Nguyễn Thành Lộc bấm máy · Lê Trí Trung đứng thuyết trình xuyên suốt sang Slide 11–12).',
+      'Bật Lịch sử bộ nhớ tạm Windows (Win + V -> Bật) và chạy preload_clipboard_win_v.bat; lưu ý ở B11 chỉ hiển thị mã SePay VietQR 2.000 VNĐ (10 AI Credits) rồi dừng tại màn hình QR — tuyệt đối không chuyển khoản thật trên sân khấu.',
+      'Bật Do Not Disturb trên Windows trước khi cắm cáp HDMI Duplicate (Nguyễn Thành Lộc bấm máy · Lê Trí Trung đứng thuyết trình xuyên suốt sang Slide 36 Tổng kết).',
     ],
     talkingPoints: [
       'Kịch bản thực chiến 20 phút trên https://brandhub.id.vn: SE08 Digital Agency triển khai Chiến dịch Tuyển sinh Đại học FPT 2027 (Khóa K23 - 4 tuần).',
@@ -474,8 +474,8 @@ const DEMO_STEPS: DemoStep[] = [
       },
       {
         id: 'B0_OPEN_BANK_APP',
-        label: 'Mở sẵn ứng dụng ngân hàng (quét VietQR B11)',
-        description: 'Chuẩn bị điện thoại cho bước thanh toán SePay',
+        label: 'Lưu ý quy tắc VietQR B11 (Chỉ hiện mã QR, không chuyển khoản thật)',
+        description: 'Sinh mã SePay VietQR 2.000đ ở B11 rồi dừng tại mã QR',
         variant: 'outline',
         icon: <KeyRound className="size-4" />,
         localOnly: true,
@@ -691,17 +691,17 @@ const DEMO_STEPS: DemoStep[] = [
       },
     ],
     manualBrowserCue:
-      'Cửa sổ Creator: mở /editor của bài Tuần 3 -> chỉ thanh 4 bước (1. Brief · 2. Sản xuất [Key Visual Gemini đã duyệt] · 3. Caption & xem trước · 4. Duyệt & đăng) -> tại bước 3 bấm tab "Trợ lý caption" ở khung bên phải -> bấm "AI tạo 3 phương án caption" -> chọn Nền tảng: Facebook / Mục tiêu bài: Thông báo / Giọng điệu: Chuyên nghiệp / Độ dài: Vừa, dán Yêu cầu chủ đề -> bấm "Tạo caption" -> bấm chọn thẻ "01" rồi bấm "Chèn".',
+      'Cửa sổ Creator: mở /editor của bài Tuần 3 -> chỉ thanh 4 bước cho bài Ảnh POST (1. Brief · 2. Sản xuất [Key Visual Gemini đã duyệt] · 3. Caption & xem trước · 4. Duyệt & đăng; đối xứng với thanh 5 bước bài Video SHORT_VIDEO gồm 2. Quay & Tư liệu + 3. Dựng Video [Node-Flow & CapCut]) -> tại bước 3 bấm tab "Trợ lý caption" ở khung bên phải -> bấm "AI tạo 3 phương án caption" -> chọn Nền tảng: Facebook / Mục tiêu bài: Thông báo / Giọng điệu: Chuyên nghiệp / Độ dài: Vừa, dán Yêu cầu chủ đề -> bấm "Tạo caption" -> bấm chọn thẻ "01" rồi bấm "Chèn".',
     manualChecklist: [
       'Chuyển sang cửa sổ Creator (Nguyễn Chơn Phước), mở /editor của [Tuần 3 - Bài trọng điểm].',
-      'Chỉ nhanh thanh 4 bước độc lập (1. Brief · 2. Sản xuất có sẵn Key Visual Gemini đã Client duyệt · 3. Caption & xem trước · 4. Duyệt & đăng).',
+      'Chỉ nhanh thanh 4 bước bài Ảnh POST (1. Brief · 2. Sản xuất có sẵn Key Visual Gemini đã Client duyệt · 3. Caption & xem trước · 4. Duyệt & đăng; riêng bài Video SHORT_VIDEO có 5 bước: 1. Brief → 2. Quay & Tư liệu → 3. Dựng Video [Node ghép video & CapCut Video Space] → 4. Caption & xem trước → 5. Duyệt & đăng).',
       'Tại bước 3 (Caption & xem trước), bấm tab "Trợ lý caption" ở khung bên phải -> Nhấn "AI tạo 3 phương án caption" -> Chọn Nền tảng: Facebook · Mục tiêu bài: Thông báo · Giọng điệu: Chuyên nghiệp · Độ dài: Vừa -> Dán Chủ đề AI.',
       'Nhấn "Tạo caption", chờ Gemini trả về 3 phương án -> bấm chọn thẻ "01" rồi nhấn nút "Chèn" ở góc dưới phải.',
     ],
     trapWarning:
       'Dự phòng mạng chậm: Nếu API AI ngoài hội trường phản hồi quá 15 giây, đóng hộp AI và chuyển ngay sang bước B5 dán trực tiếp Bản thảo sạch v1 để giữ nhịp 20 phút.',
     talkingPoints: [
-      '/editor tách bài thành 4 phần độc lập: Brief, Hình ảnh, Kênh đăng và Nội dung.',
+      '/editor thích ứng linh hoạt: 4 bước độc lập cho bài Ảnh (POST) và 5 bước chuyên sâu cho bài Video (SHORT_VIDEO: Brief → Quay & Tư liệu [Shoot-to-Publish tải nền song song] → Dựng Video [Node-Flow & CapCut] → Caption & xem trước → Duyệt & đăng).',
       'AI GraphRAG rút trích ngữ cảnh thương hiệu ĐH FPT để sinh 3 phương án caption theo Mục tiêu, Giọng điệu, Nền tảng và Độ dài.',
     ],
     presenterScript:
@@ -722,7 +722,7 @@ const DEMO_STEPS: DemoStep[] = [
     ],
     actions: [
       { id: 'B5_NAV', label: 'Mở việc [Tuần 3 - Bài trọng điểm]', description: 'Nghiên cứu & Key Visual đã xong', variant: 'primary', icon: <Play className="size-4" /> },
-      { id: 'B6_NAV_EDITOR', label: 'Mở Trình soạn thảo /editor', description: '4 phần độc lập', variant: 'outline', icon: <Play className="size-4" /> },
+      { id: 'B6_NAV_EDITOR', label: 'Mở Trình soạn thảo /editor', description: '4 bước bài Ảnh · 5 bước bài Video', variant: 'outline', icon: <Play className="size-4" /> },
       { id: 'B6_PUSH_KEY_VISUAL', label: 'Xem Key Visual Gemini trong Kho tài nguyên', description: 'Ảnh đã Client duyệt, không thay', variant: 'outline', icon: <Play className="size-4" /> },
       { id: 'AI_FILL', label: 'Điền form AI tạo caption', description: 'Facebook, Thông báo, Chuyên nghiệp, Vừa + Chủ đề', variant: 'outline', icon: <Play className="size-4" /> },
       { id: 'AI_GENERATE', label: 'Tạo caption & Chèn vào bài', description: 'Gemini tạo 3 phương án, chọn phương án 01 & chèn', variant: 'outline', icon: <Play className="size-4" /> },
@@ -1036,7 +1036,7 @@ const DEMO_STEPS: DemoStep[] = [
     stage: 'Giai đoạn 4: Thanh toán SePay (VietQR) & Quản trị',
     stageShort: 'GĐ 4: SePay VietQR',
     timeBudget: '17:00 - 18:30',
-    title: 'Owner đối chiếu gói Plus (990.000đ) & quét VietQR SePay nạp AI Credit thật',
+    title: 'Owner đối chiếu gói Plus (990.000đ) & hiển thị mã SePay VietQR nạp 10 AI Credits (2.000đ)',
     shortTitle: 'SePay (VietQR)',
     frCode: 'FR 3.9.1 - 3.9.6',
     role: 'Owner',
@@ -1051,26 +1051,26 @@ const DEMO_STEPS: DemoStep[] = [
       },
     ],
     manualBrowserCue:
-      'Cửa sổ Owner: [1] Mở /subscription/plans chỉ rõ gói Agency Plus giá chuẩn 990.000 VNĐ/tháng (khớp Slide 11) & bấm xem mã VietQR -> [2] Chuyển sang /agency/.../credit bấm "Nạp thêm Credit" -> chọn thẻ "Tùy chọn (Custom)" -> nhập 10 vào ô "Số lượng Credit cần nạp" (= 2.000 VND) -> nhấn "Thanh toán 2.000 VND" -> quét VietQR ngân hàng thật trên sân khấu để nhận webhook SePay cộng +10 Credits tức thì!',
+      'Cửa sổ Owner: [1] Mở /subscription/plans chỉ rõ gói Agency Plus giá chuẩn 990.000 VNĐ/tháng (khớp Slide P44) -> [2] Chuyển sang /agency/.../credit bấm "Nạp thêm Credit" -> chọn thẻ "Tùy chọn (Custom)" -> nhập 10 vào ô "Số lượng Credit cần nạp" (= 2.000 VND) -> nhấn "Thanh toán 2.000 VND" để hiện mã SePay VietQR động -> Dừng tại màn hình mã VietQR, tuyệt đối không chuyển khoản thật trên sân khấu.',
     manualChecklist: [
-      'Tại /subscription/plans (Owner), giới thiệu bảng giá thương mại chính thức: gói Agency Plus 990.000 VNĐ/tháng (10 Workspaces, 15 thành viên, 100 GB S3, 5.000 AI Credits) khớp 100% với Slide 11.',
+      'Tại /subscription/plans (Owner), giới thiệu bảng giá thương mại chính thức: gói Agency Plus 990.000 VNĐ/tháng (10 Workspaces, 15 thành viên, 100 GB S3, 5.000 AI Credits) khớp 100% với Slide P44.',
       'Chuyển sang trang Ví AI Credit (/agency/.../credit), chỉ rõ số dư 8.500 điểm và hạn mức trần Workspace ĐH FPT 5.000 điểm (FR 3.9.6).',
       'Nhấn nút "Nạp thêm Credit" -> chọn thẻ "Tùy chọn (Custom)" -> dán số 10 vào ô "Số lượng Credit cần nạp" (10 Credits × 200đ = 2.000 VNĐ) -> nhấn "Thanh toán 2.000 VND" để sinh mã VietQR động kèm mã đối soát BH...',
-      'Dùng ứng dụng ngân hàng quét chuyển khoản thật 2.000 VNĐ ngay trên sân khấu -> Webhook SePay đối soát tự động trong vài giây và cộng +10 Credits vào sổ cái!',
+      'Dừng tại màn hình hiển thị mã SePay VietQR (tuyệt đối không quét chuyển khoản thật trên sân khấu) và giải thích cơ chế đối soát tự động qua Idempotency-Key & Webhook SePay.',
     ],
     talkingPoints: [
-      'Hệ thống có 2 dòng gói cước: Cá nhân Studio (Free 0đ / Plus 99k / Pro 299k - tối đa 3 thành viên) và Doanh nghiệp Agency (Basic 0đ / Plus 990.000đ / Enterprise 3.990.000đ) thanh toán qua SePay (VietQR) 0% phí thẻ quốc tế, khớp 100% với Slide 11.',
-      'Quét chuyển khoản thật ngay trên sân khấu với gói nạp lẻ tùy chỉnh 10 AI Credits = 2.000 VNĐ (đơn giá 200đ/credit), đối soát tự động bằng Idempotency-Key và mã BH...',
+      'Hệ thống có 2 dòng gói cước: Cá nhân Studio (Free 0đ / Plus 99k / Pro 299k - tối đa 3 thành viên) và Doanh nghiệp Agency (Basic 0đ / Plus 990.000đ / Enterprise 3.990.000đ) thanh toán qua SePay (VietQR) 0% phí thẻ quốc tế, khớp 100% với Slide P44.',
+      'Sinh trực tiếp mã VietQR động cho gói nạp lẻ tùy chỉnh 10 AI Credits = 2.000 VNĐ (đơn giá 200đ/credit), bảo vệ toàn vẹn bằng Idempotency-Key và mã đối soát BH... (dừng tại mã QR trên sân khấu, không chuyển khoản thật).',
     ],
     presenterScript:
-      'Trong vai trò Owner Lê Trí Trung, trên trang Gói thuê bao là mức giá thương mại chuẩn 990.000 VNĐ/tháng của gói Agency Plus (cùng gói Enterprise 3.990.000 VNĐ/tháng và dòng Studio cá nhân 0đ / 99k / 299k tối đa 3 thành viên). Để chứng minh luồng đối soát ngân hàng thật qua SePay VietQR ngay trên sân khấu mà không cần sửa giả giá gói, em chuyển sang Ví AI Credit, chọn nạp tùy chỉnh 10 Credits tương ứng đúng 2.000 VNĐ theo đơn giá 200đ/credit và quét chuyển khoản trực tiếp để hệ thống tự động cộng điểm tức thì.',
-    expectedOutcome: 'Gói Plus hiển thị đúng 990.000 VNĐ/tháng; đơn nạp lẻ 10 Credits (2.000 VNĐ) chuyển sang FULFILLED và cộng +10 Credits ngay khi quét VietQR.',
+      'Trong vai trò Owner Lê Trí Trung, trên trang Gói thuê bao là mức giá thương mại chuẩn 990.000 VNĐ/tháng của gói Agency Plus (cùng gói Enterprise 3.990.000 VNĐ/tháng và dòng Studio cá nhân 0đ / 99k / 299k tối đa 3 thành viên). Tại Ví AI Credit, em chọn nạp tùy chỉnh 10 Credits tương ứng đúng 2.000 VNĐ theo đơn giá 200đ/credit và bấm Thanh toán 2.000 VND để hệ thống sinh mã SePay VietQR động kèm mã đối soát BH... tự động.',
+    expectedOutcome: 'Gói Plus hiển thị đúng 990.000 VNĐ/tháng; đơn nạp lẻ 10 Credits (2.000 VNĐ) hiển thị mã SePay VietQR động kèm mã đối soát BH... (dừng tại mã QR, không chuyển khoản thật).',
     fields: [
       {
-        field: '1. Số lượng Credit cần nạp — thẻ "Tùy chọn (Custom)" (= 2.000 VNĐ quét thật)',
+        field: '1. Số lượng Credit cần nạp — thẻ "Tùy chọn (Custom)" (= 2.000 VNĐ · chỉ hiện VietQR)',
         actionType: 'Dán Ctrl+V',
         value: '10',
-        note: 'Tại /agency/.../credit -> Bấm "Nạp thêm Credit" -> Chọn thẻ "Tùy chọn (Custom)" -> Nhập 10 vào ô "Số lượng Credit cần nạp" (10 × 200đ = 2.000 VND).',
+        note: 'Tại /agency/.../credit -> Bấm "Nạp thêm Credit" -> Chọn thẻ "Tùy chọn (Custom)" -> Nhập 10 -> Bấm "Thanh toán 2.000 VND" để hiện mã VietQR (dừng tại mã QR, tuyệt đối không chuyển khoản thật).',
       },
       {
         field: '2. Thông tin 6 Gói cước & Ví AI Credit chuẩn',
@@ -1079,7 +1079,7 @@ const DEMO_STEPS: DemoStep[] = [
       },
     ],
     actions: [
-      { id: 'CREDIT_TOPUP_10', label: 'Nạp lẻ 10 Credits (2.000đ) → VietQR thật', description: 'Tự mở /credit, chọn tùy chỉnh 10 Credits & sinh VietQR 2.000đ', variant: 'primary', icon: <Play className="size-4" /> },
+      { id: 'CREDIT_TOPUP_10', label: 'Nạp lẻ 10 Credits (2.000đ) → Hiện mã VietQR', description: 'Tự mở /credit, chọn tùy chỉnh 10 Credits & hiện mã VietQR 2.000đ (không chuyển khoản thật)', variant: 'primary', icon: <Play className="size-4" /> },
       { id: 'PLAN_CHECKOUT', label: 'Chọn Agency Plus · 1 tháng (990k) → VietQR', description: 'Tự chọn chu kỳ & bấm Nâng cấp/Gia hạn Agency Plus', variant: 'outline', icon: <Play className="size-4" /> },
       { id: 'SEPAY_PAY', label: 'SePay xác nhận thanh toán', description: 'Đối soát Webhook SePay, cập nhật trạng thái thành công', variant: 'outline', icon: <Play className="size-4" /> },
     ],
@@ -1113,7 +1113,7 @@ const DEMO_STEPS: DemoStep[] = [
       'Chuyển sang cửa sổ Admin: mở /admin?view=revenue xem biểu đồ doanh thu gói SaaS & giao dịch SePay vừa phát sinh -> chuyển sang /admin?view=moderation xử lý Hàng đợi kiểm duyệt cộng đồng (FR 3.10.4) khép lại trọn vẹn 20 phút Demo.',
     manualChecklist: [
       'Chuyển sang cửa sổ Admin (Quản trị viên BrandHub) tại /admin?view=revenue xem tổng quan doanh thu toàn nền tảng.',
-      'Chuyển sang tab /admin?view=moderation trình bày Hàng đợi kiểm duyệt nội dung cộng đồng (FR 3.10.4) với 3 bản ghi cảnh báo thực tế — khép lại 12 bước Live Demo và chuyển sang Slide 11–12.',
+      'Chuyển sang tab /admin?view=moderation trình bày Hàng đợi kiểm duyệt nội dung cộng đồng (FR 3.10.4) với 3 bản ghi cảnh báo thực tế — khép lại 12 bước Live Demo và chuyển sang Slide 36 Tổng kết.',
     ],
     talkingPoints: [
       'Admin giám sát tập trung doanh thu các gói thuê bao SaaS và đối soát lịch sử giao dịch SePay toàn hệ thống.',
@@ -1145,7 +1145,7 @@ const QA_QUICK_LINKS: Array<{
   desc: string;
   routeTemplate: string;
 }> = [
-  { id: 'QA_VIDEO_EDITOR', label: 'Video ngắn Reels/TikTok (/editor)', role: 'Creator', desc: 'Kịch bản, Quay, Dựng & Caption', routeTemplate: `/workspaces/{workspace_id}/editor?taskId=${VIDEO_TASK_ID}` },
+  { id: 'QA_VIDEO_EDITOR', label: 'Video ngắn Reels/TikTok (/editor · 5 bước)', role: 'Creator', desc: '2. Quay & Tư liệu (Shoot-to-Publish) + 3. Dựng Video (Node-Flow & CapCut)', routeTemplate: `/workspaces/{workspace_id}/editor?taskId=${VIDEO_TASK_ID}` },
   { id: 'QA_AI_PRODUCT_VIDEO', label: 'AI TVC Sản phẩm (Studio Video · Create)', role: 'Creator', desc: 'Wan 2.2 VACE + Qwen Image tạo TVC', routeTemplate: '/workspaces/{workspace_id}/studio?media=video&subtab=create&createMode=product' },
   { id: 'QA_VIDEO_SPACE', label: 'Trình dựng Video Space (Studio · Compose)', role: 'Creator', desc: 'Timeline đa lớp âm thanh & phụ đề', routeTemplate: '/workspaces/{workspace_id}/studio?media=video&subtab=compose' },
   { id: 'QA_EVENT_EDITOR', label: 'Sự kiện FPTU Open Day (/event)', role: 'Creator', desc: '5 phân khu sự kiện lớn + Runsheet', routeTemplate: `/workspaces/{workspace_id}/tasks/${EVENT_TASK_ID}/event` },
@@ -2280,7 +2280,7 @@ export const DemoMonitorPage: React.FC = () => {
                 Phân công Sân khấu &amp; Môi trường (Đã chốt)
               </div>
               <p>
-                • <strong>Người đứng thuyết trình</strong>: <strong>Lê Trí Trung</strong> dẫn dắt xuyên suốt 20 phút Live Demo rồi nối thẳng sang <code className="font-mono">Slide 11–12</code>.
+                • <strong>Người đứng thuyết trình</strong>: <strong>Lê Trí Trung</strong> dẫn dắt xuyên suốt Live Demo rồi nối thẳng sang <code className="font-mono">Slide 36</code> (Tổng kết &amp; Phụ lục Q&amp;A <code className="font-mono">P37–P44</code>).
                 <br />• <strong>Người điều khiển máy</strong>: <strong>Nguyễn Thành Lộc</strong> ngồi laptop thao tác 6 cửa sổ trình duyệt (HDMI Duplicate).
                 <br />• <strong>Môi trường chính</strong>: <code className="font-mono">https://brandhub.id.vn</code> (1-click chuyển về <code className="font-mono">http://localhost:3000</code> ngay trên thanh tiêu đề nếu rớt mạng hội trường).
               </p>
@@ -2314,7 +2314,7 @@ export const DemoMonitorPage: React.FC = () => {
               <p>
                 • <strong>Tại B9</strong>: Với Role Task chuẩn 5 Subtask, ngay khi <code className="font-mono">Client</code> bấm <strong>"Duyệt"</strong> bản v2 là cơ chế <strong>Auto-Settlement v4.0</strong> tự động chốt <code className="font-mono">Task FINISHED</code> và mở khóa bài đăng — sang cửa sổ <code className="font-mono">Creator</code> tab <strong>4. Duyệt &amp; đăng</strong> chỉ cần nhấn <code className="font-mono">F5</code> đối chiếu.
                 <br />• <strong>Tại B10</strong>: Trên <code className="font-mono">/posts/...401</code>, bấm nút cam <strong>"Đăng ngay"</strong> để xuất bản lên kênh thật đã kết nối OAuth (Facebook Fanpage / Threads) rồi mở ngay tab trang thật đối chiếu.
-                <br />• <strong>Tại B11</strong>: Chỉ rõ gói <code className="font-mono">Agency Plus = 990.000 VNĐ/tháng</code>, sau đó qua <code className="font-mono">/credit</code> bấm <strong>Nạp thêm Credit → Tùy chọn (Custom): 10 (= 2.000 VND)</strong> để quét VietQR ngân hàng thật!
+                <br />• <strong>Tại B11</strong>: Chỉ rõ gói <code className="font-mono">Agency Plus = 990.000 VNĐ/tháng</code>, sau đó qua <code className="font-mono">/credit</code> bấm <strong>Nạp thêm Credit → Tùy chọn (Custom): 10 (= 2.000 VND)</strong> để hiện mã SePay VietQR động (<strong>dừng tại mã QR, tuyệt đối không chuyển khoản thật</strong>).
               </p>
             </div>
           </div>
@@ -2880,7 +2880,7 @@ export const DemoMonitorPage: React.FC = () => {
           <div className="p-3.5 bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2.5">
             <AlertTriangle className="size-4 shrink-0 mt-0.5" />
             <div>
-              <strong>Ba điểm chốt trên sân khấu (Lộc bấm máy · Trung thuyết trình):</strong> (1) Tại <strong>B9</strong>: Ngay khi <code className="font-mono">Client</code> bấm <strong>"Duyệt"</strong> v2, cơ chế <strong>Auto-Settlement v4.0</strong> tự động chốt <code className="font-mono">Task FINISHED</code> &amp; mở khóa bài đăng; qua <code className="font-mono">Creator</code> tab 4 chỉ cần nhấn <code className="font-mono">F5</code> đối chiếu. (2) Tại <strong>B10</strong>: Mở <code className="font-mono">/posts/...401</code> bấm nút cam <strong>"Đăng ngay"</strong> lên kênh thật đã nối OAuth (Facebook Fanpage / Threads) rồi mở tab thật đối chiếu. (3) Tại <strong>B11</strong>: Giới thiệu <code className="font-mono">Agency Plus = 990.000đ/tháng</code> rồi qua <code className="font-mono">/credit</code> chọn <strong>Nạp thêm Credit → Tùy chọn (Custom): 10 = 2.000 VND</strong> để quét VietQR ngân hàng thật.
+              <strong>Ba điểm chốt trên sân khấu (Lộc bấm máy · Trung thuyết trình):</strong> (1) Tại <strong>B9</strong>: Ngay khi <code className="font-mono">Client</code> bấm <strong>"Duyệt"</strong> v2, cơ chế <strong>Auto-Settlement v4.0</strong> tự động chốt <code className="font-mono">Task FINISHED</code> &amp; mở khóa bài đăng; qua <code className="font-mono">Creator</code> tab 4 chỉ cần nhấn <code className="font-mono">F5</code> đối chiếu. (2) Tại <strong>B10</strong>: Mở <code className="font-mono">/posts/...401</code> bấm nút cam <strong>"Đăng ngay"</strong> lên kênh thật đã nối OAuth (Facebook Fanpage / Threads) rồi mở tab thật đối chiếu. (3) Tại <strong>B11</strong>: Giới thiệu <code className="font-mono">Agency Plus = 990.000đ/tháng</code> rồi qua <code className="font-mono">/credit</code> chọn <strong>Nạp thêm Credit → Tùy chọn (Custom): 10 = 2.000 VND</strong> để hiện mã SePay VietQR động (<strong>dừng tại mã QR, tuyệt đối không chuyển khoản thật</strong>).
             </div>
           </div>
 

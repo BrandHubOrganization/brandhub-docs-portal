@@ -201,6 +201,30 @@ def capture_external_pg_fingerprint(cur: Any) -> dict[str, Any]:
     }
 
 
+def build_rehearsal_extra_materials_filter(db: Any) -> dict[str, Any]:
+    """Bảo toàn ảnh tham chiếu IMAGE tải thủ công (chỉ dọn bản nháp, video quay thử & ảnh AI sinh từ Studio)."""
+    or_clauses: list[dict[str, Any]] = [
+        {"draft": True},
+        {"media_kind": "VIDEO"},
+        {"ai_source": {"$exists": True, "$ne": None}},
+    ]
+    amb_folder_ids = [
+        d["_id"]
+        for d in db.material_folders.find(
+            {"workspace_id": WORKSPACE_ID, "name": "Brandhub AI Ambassador"},
+            {"_id": 1},
+        )
+        if d.get("_id") is not None
+    ]
+    if amb_folder_ids:
+        or_clauses.append({"folder_id": {"$in": amb_folder_ids}})
+    return {
+        "workspace_id": WORKSPACE_ID,
+        "_id": {"$not": {"$regex": "^d7e00000-0000-4000-8000-"}},
+        "$or": or_clauses,
+    }
+
+
 def capture_external_mongo_fingerprint(db: Any) -> dict[str, int]:
     return {
         "external_tasks": db.tasks.count_documents({"workspaceId": {"$ne": WORKSPACE_ID}}),
@@ -307,7 +331,7 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
             raw_extra_materials = [
                 d["_id"]
                 for d in db.materials.find(
-                    {"workspace_id": WORKSPACE_ID, "_id": {"$not": {"$regex": "^d7e00000-0000-4000-8000-"}}},
+                    build_rehearsal_extra_materials_filter(db),
                     {"_id": 1},
                 )
             ]
@@ -318,6 +342,7 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
 
             task1_doc = db.tasks.find_one({"_id": TASK_1_ID, "workspaceId": WORKSPACE_ID})
             cap_sec_doc = db.task_sections.find_one({"_id": f"{TASK_1_ID}|POST.CAPTION", "workspaceId": WORKSPACE_ID})
+            media_sec_doc = db.task_sections.find_one({"_id": f"{TASK_1_ID}|POST.MEDIA", "workspaceId": WORKSPACE_ID})
             post1_doc = db.posts.find_one({"_id": POST_1_ID, "workspace_id": WORKSPACE_ID})
             vid_task_doc = db.tasks.find_one({"_id": VIDEO_TASK_ID, "workspaceId": WORKSPACE_ID})
             vid_shoot_doc = db.task_sections.find_one({"_id": f"{VIDEO_TASK_ID}|VIDEO.SHOOT", "workspaceId": WORKSPACE_ID})
@@ -332,6 +357,7 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                 f"[AUDIT SE08] - Trạng thái TASK_1 hiện tại            : "
                 f"task={task1_doc.get('status') if task1_doc else 'MISSING'} | "
                 f"caption={cap_sec_doc.get('status') if cap_sec_doc else 'MISSING'} | "
+                f"media={media_sec_doc.get('status') if media_sec_doc else 'MISSING'} | "
                 f"post={post1_doc.get('status') if post1_doc else 'MISSING'}"
             )
             print(
@@ -596,7 +622,9 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                         "Caption không chứa từ khóa hạn chế, có CTA dẫn về https://tuyensinh.fpt.edu.vn, "
                         "5-6 hashtag chuẩn chiến dịch và đạt kiểm duyệt an toàn nội dung (FR 3.6.33)."
                     )
-                elif s_role == "POST_EDITING":
+                elif s_role in ("POST_EDITING", "POST_MEDIA"):
+                    if s_role == "POST_MEDIA" and creator_uid:
+                        st_copy["assigneeId"] = creator_uid
                     st_copy["status"] = "IN_PROGRESS"
                     st_copy.pop("completedAt", None)
                 else:
@@ -615,11 +643,13 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                         "status": "IN_PROGRESS",
                         "workflowRevision": 2,
                         "approvalRound": 1,
+                        "requiresClientApproval": True,
                         "subtasks": updated_subtasks,
                         "typeMetadata": t_meta,
                         "updatedAt": now - timedelta(minutes=15),
                     },
                     "$unset": {
+                        "publishDate": "",
                         "reviewStep": "",
                         "lastSubmission": "",
                         "completedAt": "",
@@ -628,7 +658,7 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                 },
             )
 
-        # Khôi phục 4 Section của TASK_1_ID (POST.CAPTION về DRAFT rỗng, 3 phần kia đã duyệt)
+        # Khôi phục 4 Section của TASK_1_ID (ảnh và caption về nháp)
         brief_content = {
             "notes": (
                 "1. Nêu bật không khí thực tế từ chuỗi Workshop phổ biến tiện ích học đường ĐH FPT tại các trường THPT.\n"
@@ -639,49 +669,51 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
             "sources": ["https://tuyensinh.fpt.edu.vn"],
             "materials": ["d7e00000-0000-4000-8000-000000000815"],
         }
-        db.task_sections.update_one(
-            {"_id": f"{TASK_1_ID}|POST.CAPTION", "workspaceId": WORKSPACE_ID},
-            {
-                "$set": {
-                    "status": "DRAFT",
-                    "visibility": "OUTPUT",
-                    "revision": 1,
-                    "versionCount": 0,
-                    "content": {},
-                    "updatedAt": now - timedelta(minutes=15),
+        for section in ("POST.CAPTION", "POST.MEDIA"):
+            db.task_sections.update_one(
+                {"_id": f"{TASK_1_ID}|{section}", "workspaceId": WORKSPACE_ID},
+                {
+                    "$set": {
+                        "status": "DRAFT",
+                        "visibility": "OUTPUT",
+                        "revision": 1,
+                        "versionCount": 0,
+                        "content": {},
+                        "updatedAt": now - timedelta(minutes=15),
+                    },
+                    "$unset": {
+                        "lastReturnNote": "",
+                        "returnNote": "",
+                        "clientReminderSentAt": "",
+                        "returnedBy": "",
+                        "returnedAt": "",
+                        "clientRevisionRequested": "",
+                        "clientPendingSince": "",
+                        "approvedBy": "",
+                        "approvedAt": "",
+                        "submittedBy": "",
+                        "submittedAt": "",
+                        "submittedRevision": "",
+                        "submittedVersionNo": "",
+                    },
                 },
-                "$unset": {
-                    "lastReturnNote": "",
-                    "returnedBy": "",
-                    "returnedAt": "",
-                    "clientRevisionRequested": "",
-                    "clientPendingSince": "",
-                    "approvedBy": "",
-                    "approvedAt": "",
-                    "submittedBy": "",
-                    "submittedAt": "",
-                    "submittedRevision": "",
-                    "submittedVersionNo": "",
-                },
-            },
-        )
+            )
         db.task_sections.update_one(
             {"_id": f"{TASK_1_ID}|POST.BRIEF", "workspaceId": WORKSPACE_ID},
             {"$set": {"status": "INTERNAL_APPROVED", "revision": 2, "versionCount": 1, "content": brief_content, "updatedAt": now - timedelta(hours=1)}},
         )
-        for out_sec in ("POST.MEDIA", "POST.CHANNELS"):
-            db.task_sections.update_one(
-                {"_id": f"{TASK_1_ID}|{out_sec}", "workspaceId": WORKSPACE_ID},
-                {
-                    "$set": {"status": "CLIENT_APPROVED", "revision": 2, "versionCount": 1, "updatedAt": now - timedelta(hours=1)},
-                    "$unset": {"lastReturnNote": "", "clientRevisionRequested": "", "clientPendingSince": ""},
-                },
-            )
+        db.task_sections.update_one(
+            {"_id": f"{TASK_1_ID}|POST.CHANNELS", "workspaceId": WORKSPACE_ID},
+            {
+                "$set": {"status": "CLIENT_APPROVED", "revision": 2, "versionCount": 1, "updatedAt": now - timedelta(hours=1)},
+                "$unset": {"lastReturnNote": "", "clientRevisionRequested": "", "clientPendingSince": ""},
+            },
+        )
 
         if task1_doc:
             # TASK_1_ID đã xác thực thuộc WORKSPACE_ID; xóa theo taskId vì task_approvals không lưu trường workspaceId
             db.task_section_versions.delete_many(
-                {"taskId": TASK_1_ID, "$or": [{"sectionKey": "POST.CAPTION"}, {"versionNo": {"$gt": 1}}]}
+                {"taskId": TASK_1_ID, "$or": [{"sectionKey": {"$in": ["POST.CAPTION", "POST.MEDIA"]}}, {"versionNo": {"$gt": 1}}]}
             )
             db.task_section_events.delete_many({"taskId": TASK_1_ID})
             db.task_approvals.delete_many({"taskId": TASK_1_ID})
@@ -693,6 +725,8 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
             {
                 "$set": {
                     "content_text": "",
+                    "media": [],
+                    "ai_generated": False,
                     "hashtags": CANONICAL_POST_HASHTAGS,
                     "target_platforms": ["FACEBOOK", "INSTAGRAM", "THREADS"],
                     "platform": "FACEBOOK",
@@ -704,6 +738,7 @@ def run_surgical_reset(pg_uri: str, mongo_uri: str, mongo_db_name: str, redis_ur
                 },
                 "$unset": {
                     "published_at": "",
+                    "scheduled_at": "",
                     "platform_post_id": "",
                     "platform_post_url": "",
                     "platform_data": "",

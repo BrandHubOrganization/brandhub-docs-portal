@@ -4081,8 +4081,8 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
             sub_assignee = assignee
 
             if t_id == TASK_1_ID:
-                # Task trình diễn sân khấu: Nghiên cứu, Media, Đăng bài đã chuẩn bị xong; Viết content & Biên tập đang thực hiện
-                this_sub_status = "FINISHED" if role_code in ("POST_RESEARCH", "POST_MEDIA", "POST_PUBLISHING") else "IN_PROGRESS"
+                # Task trình diễn sân khấu: Media, Viết content và Biên tập đang thực hiện
+                this_sub_status = "FINISHED" if role_code in ("POST_RESEARCH", "POST_PUBLISHING") else "IN_PROGRESS"
             elif is_demo_screen:
                 this_sub_status = "IN_PROGRESS"
             else:
@@ -4144,7 +4144,7 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
             "approvalRound": 1,
             "plannedStartDate": planned_start,
             "dueDate": due_dt,
-            "publishDate": due_dt,
+            "publishDate": None if t_id == TASK_1_ID else due_dt,
             "sourceType": "CAMPAIGN_OUT_OF_SCOPE" if is_out_of_scope else "CAMPAIGN",
             "sourceRefId": None if is_out_of_scope else w_item_id,
             "createdBy": manager_id,
@@ -4198,7 +4198,7 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
             }
             sec_specs = [
                 ("POST.BRIEF", "INTERNAL", "INTERNAL_APPROVED", 1, brief_content),
-                ("POST.MEDIA", "OUTPUT", "CLIENT_APPROVED", 1, {}),
+                ("POST.MEDIA", "OUTPUT", "DRAFT", 0, {}),
                 ("POST.CHANNELS", "OUTPUT", "CLIENT_APPROVED", 1, {}),
                 ("POST.CAPTION", "OUTPUT", "DRAFT", 0, {}),
             ]
@@ -4219,15 +4219,9 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
                     }
                 )
                 if v_cnt > 0:
-                    snap_content = (
-                        brief_content
-                        if s_key == "POST.BRIEF"
-                        else (
-                            {"media": [{"external_url": vis_url, "media_type": "IMAGE"}]}
-                            if s_key == "POST.MEDIA"
-                            else {"targetPlatforms": s["platforms"], "scheduledAt": due_dt.strftime("%Y-%m-%dT%H:%M:%SZ")}
-                        )
-                    )
+                    snap_content = brief_content if s_key == "POST.BRIEF" else {
+                        "targetPlatforms": s["platforms"],
+                    }
                     task_section_versions.append(
                         {
                             "_id": section_ver_id(t_id, s_key, 1),
@@ -4919,12 +4913,12 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
                 "created_by": assignee,
                 "content_text": s.get("caption", ""),
                 "hashtags": s.get("hashtags", []),
-                "media": media_items,
+                "media": [] if t_id == TASK_1_ID else media_items,
                 "target_platforms": ordered_post_plats,
                 "platform": ordered_post_plats[0],
                 "placement": post_base_plc,
                 "platform_placements": post_plc_matrix,
-                "ai_generated": s["idx"] in (1, 4, 19),
+                "ai_generated": t_id != TASK_1_ID and s["idx"] in (1, 4, 19),
                 "status": p_status,
                 "content_version": 1,
                 "created_at": created_dt,
@@ -4998,7 +4992,7 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
             elif p_status == "SCHEDULED":
                 sched_dt = (now + timedelta(days=s.get("scheduled_offset_days", 6))).replace(hour=9, minute=0, second=0, microsecond=0)
                 post_doc["scheduled_at"] = sched_dt
-            else:
+            elif t_id != TASK_1_ID:
                 post_doc["scheduled_at"] = due_dt
 
             posts.append(post_doc)
