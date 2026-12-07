@@ -4,13 +4,13 @@
     "figNum": 1,
     "reportId": "report1",
     "reportName": "Report 1 - Project Introduction",
-    "section": "3.1 Existing System - Hootsuite",
-    "category": "Competitor Analysis",
-    "title": "Hootsuite Dashboard Interface",
-    "caption": "Figure 3.1 - Hootsuite Dashboard Interface",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374223/brandhub-docs-portal/report1/r1-fig-1.gif",
-    "imageWidth": 753,
-    "imageHeight": 379,
+    "section": "2.2 Manual Workflow Tracking on Google Sheets",
+    "category": "Current Process Evidence",
+    "title": "Manual campaign schedule and multi-role Content, Design, and Visual tracking on Google Sheets",
+    "caption": "Figure 1 - Manual campaign schedule and multi-role Content, Design, and Visual tracking on Google Sheets",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975543/brandhub-figures/r1-04e7556721a4.png",
+    "imageWidth": 1074,
+    "imageHeight": 632,
     "actors": [
       "Guest",
       "Owner",
@@ -19,18 +19,13 @@
       "Client",
       "Admin"
     ],
-    "summary": "Giao diện quản lý đăng bài nhiều cột của Hootsuite. Công cụ này mạnh về hẹn giờ đăng bài nhưng thiếu quy trình thỏa thuận gói dịch vụ và duyệt bài nhiều bước giữa Agency với Client.",
-    "viSummary": "Giao diện quản lý đăng bài nhiều cột của Hootsuite. Công cụ này mạnh về hẹn giờ đăng bài nhưng thiếu quy trình thỏa thuận gói dịch vụ và duyệt bài nhiều bước giữa Agency với Client.",
+    "summary": "Bảng tính Google Sheets theo dõi lịch chiến dịch thủ công giữa các vai trò Content, Design và Visual, cho thấy sự thiếu hụt trạng thái duyệt và phiên bản tập trung.",
+    "viSummary": "Bảng tính Google Sheets theo dõi lịch chiến dịch thủ công giữa các vai trò Content, Design và Visual, cho thấy sự thiếu hụt trạng thái duyệt và phiên bản tập trung.",
     "components": [
       {
-        "name": "Bảng điều khiển đa cột (Streams)",
-        "type": "Giao diện tham khảo",
-        "description": "Hiển thị danh sách bài đăng và bình luận từ nhiều mạng xã hội trên cùng một màn hình."
-      },
-      {
-        "name": "Hạn chế đối với mô hình Agency",
-        "type": "Điểm rút kinh nghiệm",
-        "description": "Chưa hỗ trợ tách biệt không gian làm việc theo từng khách hàng (Workspace) và chưa có bước Client phê duyệt chiến dịch."
+        "name": "Quản lý lịch thủ công",
+        "type": "Hiện trạng",
+        "description": "Dễ sai lệch trạng thái khi nhiều thành viên sửa cùng lúc và không liên kết trực tiếp tới file thiết kế."
       }
     ]
   },
@@ -39,13 +34,13 @@
     "figNum": 2,
     "reportId": "report1",
     "reportName": "Report 1 - Project Introduction",
-    "section": "3.2 Existing System - Buffer",
-    "category": "Competitor Analysis",
-    "title": "Buffer Interface",
-    "caption": "Figure 3.2 - Buffer Interface",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374223/brandhub-docs-portal/report1/r1-fig-2.gif",
-    "imageWidth": 753,
-    "imageHeight": 382,
+    "section": "2.2 Ad-hoc Copy Drafting & Unicode Formatting",
+    "category": "Current Process Evidence",
+    "title": "Drafting campaign copy in Google Docs alongside external Unicode font conversion on YayText",
+    "caption": "Figure 2 - Drafting campaign copy in Google Docs alongside external Unicode font conversion on YayText",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975547/brandhub-figures/r1-316b8bc6be58.png",
+    "imageWidth": 1084,
+    "imageHeight": 522,
     "actors": [
       "Guest",
       "Owner",
@@ -54,18 +49,13 @@
       "Client",
       "Admin"
     ],
-    "summary": "Giao diện lịch đăng bài của Buffer. Thiết kế gọn nhẹ, dễ dùng cho cá nhân nhưng không đủ tính năng phân quyền đội nhóm (Owner, Manager, Creator, Client) và quản lý tiến độ sản xuất nội dung.",
-    "viSummary": "Giao diện lịch đăng bài của Buffer. Thiết kế gọn nhẹ, dễ dùng cho cá nhân nhưng không đủ tính năng phân quyền đội nhóm (Owner, Manager, Creator, Client) và quản lý tiến độ sản xuất nội dung.",
+    "summary": "Nhân sự phải soạn thảo caption trên Google Docs kết hợp công cụ chuyển đổi font chữ Unicode rời rạc (YayText) trước khi sao chép sang công cụ khác.",
+    "viSummary": "Nhân sự phải soạn thảo caption trên Google Docs kết hợp công cụ chuyển đổi font chữ Unicode rời rạc (YayText) trước khi sao chép sang công cụ khác.",
     "components": [
       {
-        "name": "Lịch xếp hàng bài đăng (Publishing Queue)",
-        "type": "Giao diện tham khảo",
-        "description": "Cho phép lên lịch đăng bài đơn giản theo khung giờ cố định trong tuần."
-      },
-      {
-        "name": "Hạn chế đối với mô hình Agency",
-        "type": "Điểm rút kinh nghiệm",
-        "description": "Thiếu công cụ quản lý đầu việc, kho tư liệu chung và công cụ AI viết bài theo tài liệu thương hiệu riêng."
+        "name": "Google Docs & YayText",
+        "type": "Thao tác rời rạc",
+        "description": "Tốn thời gian định dạng thủ công và dễ lệch giới hạn ký tự từng nền tảng."
       }
     ]
   },
@@ -74,13 +64,13 @@
     "figNum": 3,
     "reportId": "report1",
     "reportName": "Report 1 - Project Introduction",
-    "section": "3.3 Existing System - Atlassian Jira",
-    "category": "Competitor Analysis",
-    "title": "Jira Interface",
-    "caption": "Figure 3.3 - Jira Interface",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374223/brandhub-docs-portal/report1/r1-fig-3.png",
-    "imageWidth": 1563,
-    "imageHeight": 819,
+    "section": "2.2 Fragmented Media Folders on Google Drive",
+    "category": "Current Process Evidence",
+    "title": "Fragmented shared campaign media directories across post and video folders on Google Drive",
+    "caption": "Figure 3 - Fragmented shared campaign media directories across post and video folders on Google Drive",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975548/brandhub-figures/r1-c71619309b73.png",
+    "imageWidth": 1600,
+    "imageHeight": 900,
     "actors": [
       "Guest",
       "Owner",
@@ -89,18 +79,13 @@
       "Client",
       "Admin"
     ],
-    "summary": "Giao diện bảng công việc Kanban của Jira. BrandHub học hỏi cách quản lý danh sách đầu việc (Backlog) và bộ lọc rõ ràng của Jira, đồng thời tích hợp thêm trình soạn thảo nội dung, AI và đăng bài trực tiếp.",
-    "viSummary": "Giao diện bảng công việc Kanban của Jira. BrandHub học hỏi cách quản lý danh sách đầu việc (Backlog) và bộ lọc rõ ràng của Jira, đồng thời tích hợp thêm trình soạn thảo nội dung, AI và đăng bài trực tiếp.",
+    "summary": "Thư mục ảnh và video chiến dịch phân tán qua nhiều cấp thư mục rời rạc trên Google Drive khiến việc tìm đúng phiên bản cuối gặp nhiều rủi ro.",
+    "viSummary": "Thư mục ảnh và video chiến dịch phân tán qua nhiều cấp thư mục rời rạc trên Google Drive khiến việc tìm đúng phiên bản cuối gặp nhiều rủi ro.",
     "components": [
       {
-        "name": "Bảng kéo thả trạng thái (Kanban & Backlog)",
-        "type": "Điểm học hỏi",
-        "description": "Giúp theo dõi trực quan công việc nào đang chờ làm, đang thực hiện hay đang chờ duyệt."
-      },
-      {
-        "name": "Điểm cải tiến trên BrandHub",
-        "type": "Tích hợp chuyên biệt",
-        "description": "Bổ sung luồng duyệt bài 3 cấp (Creator -> Manager -> Client) và xuất bản thẳng lên 4 mạng xã hội ngay khi duyệt xong."
+        "name": "Thư mục Drive phân mảnh",
+        "type": "Lưu trữ thủ công",
+        "description": "Không gắn trực tiếp tư liệu với từng Task hay phiên bản duyệt v1/v2."
       }
     ]
   },
@@ -109,13 +94,13 @@
     "figNum": 4,
     "reportId": "report1",
     "reportName": "Report 1 - Project Introduction",
-    "section": "3.4 Existing System - Notion",
-    "category": "Competitor Analysis",
-    "title": "Notion Interface",
-    "caption": "Figure 3.4 - Notion Interface",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374224/brandhub-docs-portal/report1/r1-fig-4.png",
-    "imageWidth": 1851,
-    "imageHeight": 823,
+    "section": "2.2 Informal Asset Navigation Instructions in Chat",
+    "category": "Current Process Evidence",
+    "title": "Pinned upload warnings and hand-drawn 5-step Google Drive navigation guide in Messenger group chat",
+    "caption": "Figure 4 - Pinned upload warnings and hand-drawn 5-step Google Drive navigation guide in Messenger group chat",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975550/brandhub-figures/r1-07154d95e3b2.png",
+    "imageWidth": 960,
+    "imageHeight": 640,
     "actors": [
       "Guest",
       "Owner",
@@ -124,68 +109,28 @@
       "Client",
       "Admin"
     ],
-    "summary": "Giao diện tài liệu của Notion thường được các Agency dùng để ghi chú kịch bản thủ công. BrandHub khắc phục việc dữ liệu rời rạc bằng cách chuyển thẳng kế hoạch chiến dịch đã duyệt thành các đầu việc (Task) có thể theo dõi tiến độ.",
-    "viSummary": "Giao diện tài liệu của Notion thường được các Agency dùng để ghi chú kịch bản thủ công. BrandHub khắc phục việc dữ liệu rời rạc bằng cách chuyển thẳng kế hoạch chiến dịch đã duyệt thành các đầu việc (Task) có thể theo dõi tiến độ.",
+    "summary": "Tin nhắn ghim hướng dẫn tìm kiếm tư liệu theo 5 bước trên Google Drive trong nhóm chat Messenger cho thấy quy trình bàn giao thiếu cấu trúc.",
+    "viSummary": "Tin nhắn ghim hướng dẫn tìm kiếm tư liệu theo 5 bước trên Google Drive trong nhóm chat Messenger cho thấy quy trình bàn giao thiếu cấu trúc.",
     "components": [
       {
-        "name": "Trang soạn thảo kế hoạch và ghi chú",
-        "type": "Giao diện tham khảo",
-        "description": "Linh hoạt khi viết tài liệu nhưng phải tạo lại công việc và copy bài sang công cụ khác bằng tay."
-      },
-      {
-        "name": "Điểm cải tiến trên BrandHub",
-        "type": "Tự động hóa luồng việc",
-        "description": "Khi Client bấm duyệt Kế hoạch Chiến dịch, hệ thống tự động tạo luôn danh sách Task tương ứng trong Workspace."
-      }
-    ]
-  },
-  {
-    "id": "r1-fig-4b",
-    "figNum": 5,
-    "reportId": "report1",
-    "reportName": "Report 1 - Project Introduction",
-    "section": "3.5 Existing System - Planable",
-    "category": "Competitor Analysis",
-    "title": "Planable Interface",
-    "caption": "Figure 3.5 - Planable Interface",
-    "imageUrl": "https://planable.io/wp-content/uploads/2025/10/Frame-1407273813.png",
-    "imageWidth": 1560,
-    "imageHeight": 820,
-    "actors": [
-      "Guest",
-      "Owner",
-      "Manager",
-      "Creator",
-      "Client",
-      "Admin"
-    ],
-    "summary": "Giao diện duyệt bài nhiều cấp (Multi-Level Approval) và xem trước bài đăng (Feed View) của Planable. BrandHub kế thừa ưu điểm xem trước giao diện mạng xã hội và luồng duyệt bài nhiều cấp, đồng thời bổ sung đàm phán Gói truyền thông (Media Package), AI Brand Hybrid GraphRAG, dự đoán xu hướng Việt Nam và thanh toán SePay VietQR.",
-    "viSummary": "Giao diện duyệt bài nhiều cấp (Multi-Level Approval) và xem trước bài đăng (Feed View) của Planable. BrandHub kế thừa ưu điểm xem trước giao diện mạng xã hội và luồng duyệt bài nhiều cấp, đồng thời bổ sung đàm phán Gói truyền thông (Media Package), AI Brand Hybrid GraphRAG, dự đoán xu hướng Việt Nam và thanh toán SePay VietQR.",
-    "components": [
-      {
-        "name": "Xem trước bài đăng & Duyệt nhiều cấp (Multi-Level Approval)",
-        "type": "Điểm học hỏi",
-        "description": "Mô phỏng trực quan bài đăng trên mạng xã hội và phân tách bình luận nội bộ với bình luận của Client."
-      },
-      {
-        "name": "Điểm cải tiến trên BrandHub",
-        "type": "Chuỗi giá trị toàn trình",
-        "description": "Bổ sung quy trình thương thảo Media Package -> Media Campaign -> Tự động sinh Task Backlog, AI Studio đa phương thức gắn chặt Brand Guideline (ChromaDB) và thanh toán VND qua SePay VietQR."
+        "name": "Hướng dẫn ghim qua Messenger",
+        "type": "Trao đổi phi cấu trúc",
+        "description": "Người mới khó theo dõi và dễ thất lạc bối cảnh dự án."
       }
     ]
   },
   {
     "id": "r1-fig-5",
-    "figNum": 6,
+    "figNum": 5,
     "reportId": "report1",
     "reportName": "Report 1 - Project Introduction",
-    "section": "6.1 Project Scope & Major Features",
-    "category": "Project Scope",
-    "title": "BrandHub Multi-Channel Ecosystem Scope",
-    "caption": "Figure 6.1 - BrandHub Multi-Channel Ecosystem Scope",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374223/brandhub-docs-portal/report1/r1-fig-5.png",
-    "imageWidth": 921,
-    "imageHeight": 702,
+    "section": "2.2 Unstructured Draft Links & Approvals in Messenger",
+    "category": "Current Process Evidence",
+    "title": "Pasting raw Google Docs draft links, informal revision replies, and @mention deadline reminders in Messenger",
+    "caption": "Figure 5 - Pasting raw Google Docs draft links, informal revision replies, and @mention deadline reminders in Messenger",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975552/brandhub-figures/r1-1100a4439116.png",
+    "imageWidth": 950,
+    "imageHeight": 680,
     "actors": [
       "Guest",
       "Owner",
@@ -194,23 +139,133 @@
       "Client",
       "Admin"
     ],
-    "summary": "Sơ đồ tổng quan phạm vi của hệ thống BrandHub: kết nối xuyên suốt từ quản lý Agency & Workspace, lập chiến dịch, sản xuất nội dung có AI hỗ trợ, duyệt bài 3 cấp đến đăng tự động lên 4 mạng xã hội (Facebook, Instagram, TikTok, Threads).",
-    "viSummary": "Sơ đồ tổng quan phạm vi của hệ thống BrandHub: kết nối xuyên suốt từ quản lý Agency & Workspace, lập chiến dịch, sản xuất nội dung có AI hỗ trợ, duyệt bài 3 cấp đến đăng tự động lên 4 mạng xã hội (Facebook, Instagram, TikTok, Threads).",
+    "summary": "Nhân sự gửi link Google Docs rời rạc, phản hồi sửa bài trực tiếp bằng reply chat và nhắc hạn bằng @mention gây trôi thông tin kiểm duyệt.",
+    "viSummary": "Nhân sự gửi link Google Docs rời rạc, phản hồi sửa bài trực tiếp bằng reply chat và nhắc hạn bằng @mention gây trôi thông tin kiểm duyệt.",
     "components": [
       {
-        "name": "Khối Quản trị Tổ chức & Chiến dịch",
-        "type": "Phân hệ 3.2 – 3.5",
-        "description": "Quản lý tài khoản, hồ sơ Client, mô hình Agency – Workspace, đàm phán gói dịch vụ và lập kế hoạch chiến dịch."
-      },
+        "name": "Duyệt bài qua đoạn chat",
+        "type": "Thiếu vết kiểm duyệt",
+        "description": "Không phân biệt được góp ý nội bộ với phê duyệt chính thức từ Client."
+      }
+    ]
+  },
+  {
+    "id": "r1-fig-6",
+    "figNum": 6,
+    "reportId": "report1",
+    "reportName": "Report 1 - Project Introduction",
+    "section": "3.1 Existing System - Hootsuite",
+    "category": "Competitor Analysis",
+    "title": "Hootsuite Dashboard Interface",
+    "caption": "Figure 6 - Hootsuite Dashboard Interface",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975554/brandhub-figures/r1-8af0ecbb3a62.gif",
+    "imageWidth": 1132,
+    "imageHeight": 570,
+    "actors": [
+      "Guest",
+      "Owner",
+      "Manager",
+      "Creator",
+      "Client",
+      "Admin"
+    ],
+    "summary": "Giao diện quản lý đăng bài nhiều cột của Hootsuite. Công cụ mạnh về lên lịch đăng bài đa kênh nhưng chi phí USD cao và thiếu luồng thỏa thuận Media Package B2B.",
+    "viSummary": "Giao diện quản lý đăng bài nhiều cột của Hootsuite. Công cụ mạnh về lên lịch đăng bài đa kênh nhưng chi phí USD cao và thiếu luồng thỏa thuận Media Package B2B.",
+    "components": [
       {
-        "name": "Khối Sản xuất Nội dung & Công cụ AI",
-        "type": "Phân hệ 3.6 – 3.7",
-        "description": "Quản lý đầu việc, duyệt bài 3 cấp, kho tư liệu, bắt nhịp xu hướng và tạo văn bản/hình ảnh/video bằng AI."
-      },
+        "name": "Hootsuite Streams",
+        "type": "Đối thủ tham khảo",
+        "description": "Hỗ trợ lên lịch đa kênh nhưng không tách luồng duyệt nội bộ Manager → Client và không có SePay VietQR."
+      }
+    ]
+  },
+  {
+    "id": "r1-fig-7",
+    "figNum": 7,
+    "reportId": "report1",
+    "reportName": "Report 1 - Project Introduction",
+    "section": "3.2 Existing System - Atlassian Jira",
+    "category": "Competitor Analysis",
+    "title": "Jira Interface",
+    "caption": "Figure 7 - Jira Interface",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975557/brandhub-figures/r1-42d705486e1b.png",
+    "imageWidth": 1132,
+    "imageHeight": 592,
+    "actors": [
+      "Guest",
+      "Owner",
+      "Manager",
+      "Creator",
+      "Client",
+      "Admin"
+    ],
+    "summary": "Giao diện quản lý đầu việc Kanban/Backlog của Atlassian Jira. BrandHub kế thừa tư duy phân rã công việc theo trạng thái nhưng tích hợp sẵn AI và xuất bản 4 mạng xã hội.",
+    "viSummary": "Giao diện quản lý đầu việc Kanban/Backlog của Atlassian Jira. BrandHub kế thừa tư duy phân rã công việc theo trạng thái nhưng tích hợp sẵn AI và xuất bản 4 mạng xã hội.",
+    "components": [
       {
-        "name": "Khối Xuất bản Đa kênh, Thanh toán & Quản trị",
-        "type": "Phân hệ 3.8 – 3.10",
-        "description": "Hẹn giờ đăng bài lên Facebook, Instagram, TikTok, Threads; thanh toán gói cước qua SePay (VietQR) và quản trị hệ thống."
+        "name": "Bảng công việc Jira",
+        "type": "Đối thủ tham khảo",
+        "description": "Mạnh về theo dõi tiến độ nhưng thiếu trình soạn thảo nội dung, kho tư liệu truyền thông và xuất bản trực tiếp."
+      }
+    ]
+  },
+  {
+    "id": "r1-fig-8",
+    "figNum": 8,
+    "reportId": "report1",
+    "reportName": "Report 1 - Project Introduction",
+    "section": "3.3 Existing System - Planable",
+    "category": "Competitor Analysis",
+    "title": "Planable Interface",
+    "caption": "Figure 8 - Planable Interface",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975561/brandhub-figures/r1-1baf07743434.png",
+    "imageWidth": 1132,
+    "imageHeight": 594,
+    "actors": [
+      "Guest",
+      "Owner",
+      "Manager",
+      "Creator",
+      "Client",
+      "Admin"
+    ],
+    "summary": "Giao diện cộng tác và xem trước bài đăng của Planable. BrandHub chuẩn hóa quy trình duyệt 3 bước (Creator → Manager → Client) kết hợp AI GraphRAG và thanh toán VietQR.",
+    "viSummary": "Giao diện cộng tác và xem trước bài đăng của Planable. BrandHub chuẩn hóa quy trình duyệt 3 bước (Creator → Manager → Client) kết hợp AI GraphRAG và thanh toán VietQR.",
+    "components": [
+      {
+        "name": "Xem trước & Duyệt bài Planable",
+        "type": "Đối thủ tham khảo",
+        "description": "Có phê duyệt bài đăng nhưng thiếu phân bổ ngân sách gói SOW, quản lý chiến dịch và AI thương hiệu tiếng Việt."
+      }
+    ]
+  },
+  {
+    "id": "r1-fig-9",
+    "figNum": 9,
+    "reportId": "report1",
+    "reportName": "Report 1 - Project Introduction",
+    "section": "4.3 Proposed Solution - BrandHub Scope",
+    "category": "System Scope",
+    "title": "BrandHub Multi-Channel Ecosystem Scope (FE-01 to FE-36)",
+    "caption": "Figure 9 - BrandHub Multi-Channel Ecosystem Scope (FE-01 to FE-36)",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583554/brandhub-vpp-ultrahd/R1_-_BrandHub_Multi-Channel_Ecosystem_Scope_FE-01_to_FE-36_d3e3fa13.png",
+    "imageWidth": 4948,
+    "imageHeight": 1780,
+    "actors": [
+      "Guest",
+      "Owner",
+      "Manager",
+      "Creator",
+      "Client",
+      "Admin"
+    ],
+    "summary": "Sơ đồ tổng thể phạm vi hệ sinh thái BrandHub gồm 36 Feature Group (FE-01 đến FE-36) tương ứng 141 Atomic FRs trên 6 vai trò chuẩn và 4 nền tảng mạng xã hội.",
+    "viSummary": "Sơ đồ tổng thể phạm vi hệ sinh thái BrandHub gồm 36 Feature Group (FE-01 đến FE-36) tương ứng 141 Atomic FRs trên 6 vai trò chuẩn và 4 nền tảng mạng xã hội.",
+    "components": [
+      {
+        "name": "36 Feature Groups (FE-01 – FE-36)",
+        "type": "Phạm vi giải pháp",
+        "description": "Hợp nhất từ quản trị Agency/Workspace, Media Package, quy trình duyệt 3 cấp, AI Engine tới xuất bản & thu phí SePay."
       }
     ]
   }

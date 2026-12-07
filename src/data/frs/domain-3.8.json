@@ -68,9 +68,9 @@
       "Liên kết tài khoản mạng xã hội vào Workspace thành công và hiển thị thông báo MSG51.",
       "Hệ thống lưu và cập nhật: Lưu khóa kết nối OAuth2 đã mã hóa, tên trang/kênh, ảnh đại diện kênh và thời hạn hiệu lực token trong Workspace (BR-53)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374214/brandhub-docs-portal/report3/r3-fig-116.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374252/brandhub-docs-portal/report4/seq-3_8_1.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973996/brandhub-screens/r3-screen-3-8-1.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.8.1_-_Connect_Social_Account_61125ad1.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.2",
@@ -139,9 +139,9 @@
       "Ngắt kết nối tài khoản mạng xã hội thành công và hiển thị thông báo MSG51.",
       "Hệ thống lưu và cập nhật: Thu hồi khóa kết nối, hủy các lịch hẹn đăng đang chờ của kênh đó và bảo toàn lịch sử bài đã đăng (BR-53)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374214/brandhub-docs-portal/report3/r3-fig-117.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374253/brandhub-docs-portal/report4/seq-3_8_2.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973998/brandhub-screens/r3-screen-3-8-2.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.2_-_Disconnect_Account_fef01d7c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.3",
@@ -211,9 +211,9 @@
       "Hiển thị bảng thống kê tổng quan và danh sách các bài đã xuất bản.",
       "Hệ thống lưu và cập nhật: Danh sách bài đã đăng và tổng hợp số liệu tương tác định kỳ từ API mạng xã hội (BR-57)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374215/brandhub-docs-portal/report3/r3-fig-118.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374253/brandhub-docs-portal/report4/seq-3_8_3.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974001/brandhub-screens/r3-screen-3-8-3.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.3_-_View_Dashboard_Post_b9daee5d.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.4",
@@ -283,9 +283,9 @@
       "Hiển thị đầy đủ nội dung và kết quả tương tác của bài đăng.",
       "Hệ thống lưu và cập nhật: Đường dẫn bài đăng gốc (permalink), thời điểm xuất bản và các chỉ số tương tác chi tiết (BR-57)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374215/brandhub-docs-portal/report3/r3-fig-119.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374253/brandhub-docs-portal/report4/seq-3_8_4.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974004/brandhub-screens/r3-screen-3-8-4.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.4_-_View_Posted_Detail_9a0be95c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.5",
@@ -349,9 +349,9 @@
       "Hiển thị bản mô phỏng bài đăng trực quan (hoặc cảnh báo MSG52 nếu ảnh/video/caption chưa đúng chuẩn của nền tảng đó).",
       "Hệ thống lưu và cập nhật: Kiểm tra tự động giới hạn ký tự, tỷ lệ khung hình ảnh/video và thời lượng theo quy định của từng nền tảng (BR-55)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374215/brandhub-docs-portal/report3/r3-fig-120.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374253/brandhub-docs-portal/report4/seq-3_8_5.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974006/brandhub-screens/r3-screen-3-8-5.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.5_-_Preview_Post_3b15448a.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.6",
@@ -441,9 +441,9 @@
       "Đặt lịch hẹn giờ đăng bài thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra điều kiện Đã duyệt (BR-54), quy đổi giờ hẹn theo múi giờ Workspace (BR-22) và tạo lịch chờ đăng ở trạng thái PENDING (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374215/brandhub-docs-portal/report3/r3-fig-121.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374253/brandhub-docs-portal/report4/seq-3_8_6.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974008/brandhub-screens/r3-screen-3-8-6.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.6_-_Schedule_Platform_Post_a37e3c7c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.7",
@@ -513,9 +513,9 @@
       "Hiển thị trạng thái xuất bản cập nhật mới nhất của các bài đăng.",
       "Hệ thống lưu và cập nhật: Trạng thái tiến trình đăng bài, số lần đã tự động thử lại (tối đa 3 lần - BR-56) và thông báo phản hồi từ mạng xã hội."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374216/brandhub-docs-portal/report3/r3-fig-122.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374253/brandhub-docs-portal/report4/seq-3_8_7.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974011/brandhub-screens/r3-screen-3-8-7.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.7_-_Track_Post_Status_4bb37326.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.8",
@@ -599,9 +599,9 @@
       "Đăng bài lên Facebook Page thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra điều kiện duyệt bài (BR-54), gửi bài qua Facebook API và lưu đường dẫn bài đăng thực tế (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374216/brandhub-docs-portal/report3/r3-fig-123.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374254/brandhub-docs-portal/report4/seq-3_8_8.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974013/brandhub-screens/r3-screen-3-8-8.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590032/brandhub-vpp-ultrahd/3.8.8_-_Publish_Facebook_Post_94a75197.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.9",
@@ -686,9 +686,9 @@
       "Xuất bản Facebook Story thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra tỷ lệ khung hình 9:16, thời lượng Story (BR-55) và ghi nhận mã Story đã đăng trên Facebook (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374216/brandhub-docs-portal/report3/r3-fig-124.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374254/brandhub-docs-portal/report4/seq-3_8_9.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974015/brandhub-screens/r3-screen-3-8-9.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590032/brandhub-vpp-ultrahd/3.8.9_-_Publish_Facebook_Story_01a43698.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.10",
@@ -772,9 +772,9 @@
       "Xuất bản video Facebook Reels thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra thời lượng video Reels (3–90 giây), tỷ lệ 9:16 (BR-55) và lưu đường dẫn Reels sau khi đăng (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374216/brandhub-docs-portal/report3/r3-fig-125.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374255/brandhub-docs-portal/report4/seq-3_8_10.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974017/brandhub-screens/r3-screen-3-8-10.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.8.10_-_Publish_Facebook_Reels_bfae0b84.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.11",
@@ -859,9 +859,9 @@
       "Xuất bản bài đăng Instagram Post thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra quy chuẩn ảnh Instagram (BR-55), đăng bài qua Instagram API và lưu đường dẫn bài đăng (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374217/brandhub-docs-portal/report3/r3-fig-126.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374255/brandhub-docs-portal/report4/seq-3_8_11.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974020/brandhub-screens/r3-screen-3-8-11.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590030/brandhub-vpp-ultrahd/3.8.11_-_Publish_Instagram_Post_1c9e73fc.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.12",
@@ -945,9 +945,9 @@
       "Xuất bản video Instagram Reels thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra chuẩn video Instagram Reels (BR-55), theo dõi tiến trình xử lý video và lưu đường dẫn bài đăng (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374217/brandhub-docs-portal/report3/r3-fig-127.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374255/brandhub-docs-portal/report4/seq-3_8_12.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974022/brandhub-screens/r3-screen-3-8-12.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590030/brandhub-vpp-ultrahd/3.8.12_-_Publish_Instagram_Reels_9f708cb1.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.13",
@@ -1032,9 +1032,9 @@
       "Xuất bản Instagram Story thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra quy chuẩn 9:16 của Instagram Story (BR-55) và lưu trạng thái xuất bản thành công (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-128.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374255/brandhub-docs-portal/report4/seq-3_8_13.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974025/brandhub-screens/r3-screen-3-8-13.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590030/brandhub-vpp-ultrahd/3.8.13_-_Publish_Instagram_Story_48a9cf74.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.14",
@@ -1119,9 +1119,9 @@
       "Xuất bản video lên TikTok thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra quy chuẩn video TikTok (BR-55), tải video lên TikTok API và lưu đường dẫn bài đăng (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-129.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374255/brandhub-docs-portal/report4/seq-3_8_14.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974027/brandhub-screens/r3-screen-3-8-14.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.14_-_Publish_TikTok_Video_41baad13.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   },
   {
     "code": "3.8.15",
@@ -1206,8 +1206,8 @@
       "Xuất bản bài viết lên Threads thành công và hiển thị thông báo MSG53.",
       "Hệ thống lưu và cập nhật: Kiểm tra giới hạn 500 ký tự của Threads (BR-55), xuất bản qua Threads API và lưu đường dẫn bài đăng (BR-56)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374217/brandhub-docs-portal/report3/r3-fig-130.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374255/brandhub-docs-portal/report4/seq-3_8_15.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_8.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974030/brandhub-screens/r3-screen-3-8-15.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.15_-_Publish_Threads_Post_f83c85f1.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583545/brandhub-vpp-ultrahd/3_8_-_Publishing_Social_Class_Diagram_e13306a1.png"
   }
 ]

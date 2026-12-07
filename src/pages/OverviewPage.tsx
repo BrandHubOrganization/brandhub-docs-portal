@@ -29,7 +29,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ data, onOpenSearch }
     data.figures.find((f) => f.id === 'r3-fig-1'),
     data.figures.find((f) => f.id === 'r3-fig-2'),
     data.figures.find((f) => f.id === 'r3-fig-9'),
-    data.figures.find((f) => f.id === 'r2-fig-2.1'),
+    data.figures.find((f) => f.id === 'r2-fig-1'),
     data.figures.find((f) => f.id === 'cd-3.6'),
     data.figures.find((f) => f.id === 'seq-3.6.11'),
   ].filter(Boolean);

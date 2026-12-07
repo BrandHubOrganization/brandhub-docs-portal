@@ -1529,7 +1529,7 @@
       "Owner"
     ],
     "actorsRaw": "Owner",
-    "description": "(3.9.2) Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay / PayOS. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
+    "description": "(3.9.2) Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
     "ucNum": 123,
     "frCode": "3.9.2"
   },

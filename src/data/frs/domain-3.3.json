@@ -65,9 +65,9 @@
       "Hiển thị đầy đủ thông tin hồ sơ cá nhân hiện tại của người dùng.",
       "Hệ thống lưu và cập nhật: Thông tin tài khoản, ảnh đại diện, số điện thoại, ngôn ngữ, múi giờ và trạng thái bảo mật 2FA."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374190/brandhub-docs-portal/report3/r3-fig-19.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374229/brandhub-docs-portal/report4/seq-3_3_1.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_3.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973779/brandhub-screens/r3-screen-3-3-1.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.3.1_-_View_User_Profile_2ecc7ee0.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583509/brandhub-vpp-ultrahd/3_3_-_User_Client_Profile_Class_Diagram_3c54ee22.png"
   },
   {
     "code": "3.3.2",
@@ -141,9 +141,9 @@
       "Lưu thông tin hồ sơ cá nhân mới thành công và hiển thị thông báo MSG21.",
       "Hệ thống lưu và cập nhật: Đường dẫn lưu trữ ảnh mới và thời gian cập nhật hồ sơ."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374189/brandhub-docs-portal/report3/r3-fig-20.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374229/brandhub-docs-portal/report4/seq-3_3_2.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_3.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973782/brandhub-screens/r3-screen-3-3-2.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.3.2_-_Update_User_Profile_06d24951.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583509/brandhub-vpp-ultrahd/3_3_-_User_Client_Profile_Class_Diagram_3c54ee22.png"
   },
   {
     "code": "3.3.3",
@@ -212,9 +212,9 @@
       "Hiển thị chi tiết Hồ sơ thương hiệu của Client.",
       "Hệ thống lưu và cập nhật: Mã hồ sơ Client, tên thương hiệu, logo, ngành hàng, thông tin liên hệ và các Workspace đang gắn kết."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374190/brandhub-docs-portal/report3/r3-fig-21.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374230/brandhub-docs-portal/report4/seq-3_3_3.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_3.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973784/brandhub-screens/r3-screen-3-3-3.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.3.3_-_View_Client_Profile_ee637014.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583509/brandhub-vpp-ultrahd/3_3_-_User_Client_Profile_Class_Diagram_3c54ee22.png"
   },
   {
     "code": "3.3.4",
@@ -290,8 +290,8 @@
       "Cập nhật hồ sơ thương hiệu thành công và hiển thị thông báo MSG21.",
       "Hệ thống lưu và cập nhật: Giữ cố định email gốc của tài khoản Client (BR-14) và tự động đồng bộ hồ sơ tới các Workspace liên kết (BR-13)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374190/brandhub-docs-portal/report3/r3-fig-22.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374231/brandhub-docs-portal/report4/seq-3_3_4.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_3.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973787/brandhub-screens/r3-screen-3-3-4.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590011/brandhub-vpp-ultrahd/3.3.4_-_Update_Client_Profile_e3f9b17c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583509/brandhub-vpp-ultrahd/3_3_-_User_Client_Profile_Class_Diagram_3c54ee22.png"
   }
 ]

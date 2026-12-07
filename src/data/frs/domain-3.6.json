@@ -66,9 +66,9 @@
       "Cập nhật đặc tả công việc thành công (hiển thị MSG37), sẵn sàng để giao cho Creator thực hiện.",
       "Hệ thống lưu và cập nhật: Quy đổi thời gian theo múi giờ của Workspace (BR-22) và chuyển trạng thái Task từ BACKLOG sang TODO (BR-33)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-62.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374240/brandhub-docs-portal/report4/seq-3_6_1.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973876/brandhub-screens/r3-screen-3-6-1.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.1_-_Identify_Task_Detail_148b2a05.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.2",
@@ -141,9 +141,9 @@
       "Giao việc cho Creator thành công và hiển thị thông báo MSG37.",
       "Hệ thống lưu và cập nhật: Lưu thông tin người nhận việc trên Task và gửi thông báo thời gian thực cho Creator."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-63.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374240/brandhub-docs-portal/report4/seq-3_6_2.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973878/brandhub-screens/r3-screen-3-6-2.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.2_-_Assign_Task_to_Creator_7f6b2cca.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.3",
@@ -216,9 +216,9 @@
       "Hiển thị ngay bình luận mới trên luồng trao đổi của Task và báo MSG37.",
       "Hệ thống lưu và cập nhật: Mã bình luận, người gửi, thời gian gửi và danh sách thành viên nhận thông báo."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-64.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374240/brandhub-docs-portal/report4/seq-3_6_3.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973880/brandhub-screens/r3-screen-3-6-3.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.3_-_Add_Comments_on_Task_37ef2f9e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.4",
@@ -298,9 +298,9 @@
       "Hiển thị bảng danh sách công việc rõ ràng, đầy đủ thông tin.",
       "Hệ thống lưu và cập nhật: Danh sách Task của Workspace đã đồng bộ theo múi giờ dự án (BR-22, BR-33, BR-44)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-65.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374240/brandhub-docs-portal/report4/seq-3_6_4.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973882/brandhub-screens/r3-screen-3-6-4.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.4_-_List_Task_View_3340fc7f.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.5",
@@ -382,9 +382,9 @@
       "Hiển thị lịch công việc trực quan và cập nhật ngày mới khi kéo thả (MSG37).",
       "Hệ thống lưu và cập nhật: Mốc thời gian hạn chót và giờ đăng bài tính theo múi giờ Workspace (BR-22, BR-44)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374201/brandhub-docs-portal/report3/r3-fig-66.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374241/brandhub-docs-portal/report4/seq-3_6_5.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973884/brandhub-screens/r3-screen-3-6-5.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.5_-_Calendar_Task_View_26e440c2.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.6",
@@ -459,9 +459,9 @@
       "Hiển thị biểu đồ tiến độ Gantt trực quan theo dòng thời gian của dự án.",
       "Hệ thống lưu và cập nhật: Khoảng thời gian thực hiện, tỷ lệ hoàn thành và sự liên kết giữa các Task trong chiến dịch (BR-22, BR-44)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374201/brandhub-docs-portal/report3/r3-fig-67.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374241/brandhub-docs-portal/report4/seq-3_6_6.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973886/brandhub-screens/r3-screen-3-6-6.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.6_-_Gantt_Timeline_Task_View_de8ca1f4.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.7",
@@ -538,9 +538,9 @@
       "Hiển thị bảng Kanban và cập nhật trạng thái Task ngay khi kéo thả hợp lệ (MSG37).",
       "Hệ thống lưu và cập nhật: Trạng thái hiện tại của Task và kiểm tra điều kiện chuyển bước hợp lệ (BR-33, BR-34)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374201/brandhub-docs-portal/report3/r3-fig-68.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374241/brandhub-docs-portal/report4/seq-3_6_7.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973888/brandhub-screens/r3-screen-3-6-7.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590025/brandhub-vpp-ultrahd/3.6.7_-_Kanban_Board_Task_View_945df4d7.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.8",
@@ -611,9 +611,9 @@
       "Cập nhật danh sách công việc trên màn hình theo đúng điều kiện lọc.",
       "Hệ thống lưu và cập nhật: Tập kết quả Task thỏa mãn điều kiện lọc trên cả 4 chế độ hiển thị (BR-44)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374201/brandhub-docs-portal/report3/r3-fig-69.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374242/brandhub-docs-portal/report4/seq-3_6_8.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973891/brandhub-screens/r3-screen-3-6-8.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590025/brandhub-vpp-ultrahd/3.6.8_-_View_Task_Filter_0004fd11.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.9",
@@ -690,9 +690,9 @@
       "Chuyển bước phê duyệt thành công (hoặc trả bài về cho Creator sửa lại) và hiển thị thông báo MSG38.",
       "Hệ thống lưu và cập nhật: Bản ghi lịch sử duyệt (người duyệt, cấp duyệt, quyết định, thời gian, nhận xét) và trạng thái mới của Task (BR-34, BR-54)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374202/brandhub-docs-portal/report3/r3-fig-70.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374243/brandhub-docs-portal/report4/seq-3_6_9.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973893/brandhub-screens/r3-screen-3-6-9.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.6.9_-_Approval_Sequence_Creator_-__Manager_-__Client_c7b6d4e9.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.10",
@@ -761,9 +761,9 @@
       "Lưu bản nháp bài viết kèm phiên bản lịch sử mới thành công và hiển thị thông báo MSG39.",
       "Hệ thống lưu và cập nhật: Mã phiên bản nội dung mới (Version snapshot), người lưu, thời gian lưu và số lượng ký tự (BR-35)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374202/brandhub-docs-portal/report3/r3-fig-71.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374242/brandhub-docs-portal/report4/seq-3_6_10.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973895/brandhub-screens/r3-screen-3-6-10.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590019/brandhub-vpp-ultrahd/3.6.10_-_Content_Writing_View_7b6ec743.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.11",
@@ -832,9 +832,9 @@
       "Hiển thị danh sách tư liệu của dự án kèm nhãn phân loại trực quan.",
       "Hệ thống lưu và cập nhật: Danh sách tư liệu, nhãn phân loại giai đoạn xử lý (BR-36), dung lượng và người tải lên."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-72.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374243/brandhub-docs-portal/report4/seq-3_6_11.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973897/brandhub-screens/r3-screen-3-6-11.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.11_-_View_Material_Repository_b7b06bc4.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.12",
@@ -911,9 +911,9 @@
       "Tải tư liệu mới vào kho thành công và hiển thị thông báo MSG40.",
       "Hệ thống lưu và cập nhật: Đường dẫn lưu trữ tệp, dung lượng tệp, người tải lên và phân loại tư liệu (BR-36)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374202/brandhub-docs-portal/report3/r3-fig-73.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374243/brandhub-docs-portal/report4/seq-3_6_12.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973899/brandhub-screens/r3-screen-3-6-12.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.12_-_Add_Material_Repository_1fcecb27.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.13",
@@ -981,9 +981,9 @@
       "Cập nhật thông tin tư liệu thành công và hiển thị thông báo MSG40.",
       "Hệ thống lưu và cập nhật: Cập nhật trạng thái phân loại tư liệu (BR-36) và thời gian chỉnh sửa mới nhất."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-74.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374243/brandhub-docs-portal/report4/seq-3_6_13.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973901/brandhub-screens/r3-screen-3-6-13.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.13_-_Update_Material_Repository_2aeb1ff7.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.14",
@@ -1053,9 +1053,9 @@
       "Xóa mềm tư liệu khỏi kho thành công và hiển thị thông báo MSG40.",
       "Hệ thống lưu và cập nhật: Đánh dấu xóa mềm tư liệu kèm thời hạn 30 ngày khôi phục (BR-36)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-75.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374243/brandhub-docs-portal/report4/seq-3_6_14.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973903/brandhub-screens/r3-screen-3-6-14.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.14_-_Remove_Material_Repository_52f7e393.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.15",
@@ -1124,9 +1124,9 @@
       "Kết nối Google Drive với Workspace thành công và hiển thị thông báo MSG42.",
       "Hệ thống lưu và cập nhật: Lưu khóa kết nối Google Drive đã mã hóa và thông tin thư mục liên kết của Workspace (BR-37)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-76.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374243/brandhub-docs-portal/report4/seq-3_6_15.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973905/brandhub-screens/r3-screen-3-6-15.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.15_-_Connect_Google_Drive_Storage_29542629.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.16",
@@ -1202,9 +1202,9 @@
       "Đồng bộ các tệp từ Google Drive vào Kho tư liệu thành công và hiển thị thông báo MSG42.",
       "Hệ thống lưu và cập nhật: Đối chiếu mã tệp Google Drive để chống trùng lặp, kiểm tra dung lượng kho (BR-58) và lưu vào Kho tư liệu (BR-36, BR-37)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-77.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374243/brandhub-docs-portal/report4/seq-3_6_16.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973908/brandhub-screens/r3-screen-3-6-16.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.16_-_Sync_Material_from_Google_Drive_c5682afe.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.17",
@@ -1273,9 +1273,9 @@
       "Ngắt kết nối Google Drive thành công và hiển thị thông báo MSG42.",
       "Hệ thống lưu và cập nhật: Thu hồi khóa kết nối Google Drive và giữ nguyên các tư liệu đã nhập vào kho (BR-37)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374204/brandhub-docs-portal/report3/r3-fig-78.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374243/brandhub-docs-portal/report4/seq-3_6_17.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973910/brandhub-screens/r3-screen-3-6-17.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.17_-_Disconnect_Google_Drive_Storage_347ab587.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.18",
@@ -1345,9 +1345,9 @@
       "Tạo bản ảnh đóng dấu thương hiệu thành công và hiển thị thông báo MSG40.",
       "Hệ thống lưu và cập nhật: Tạo tệp ảnh mới đã gắn watermark trong Kho tư liệu và giữ nguyên tệp ảnh gốc ban đầu (BR-38)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374204/brandhub-docs-portal/report3/r3-fig-79.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374244/brandhub-docs-portal/report4/seq-3_6_18.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973912/brandhub-screens/r3-screen-3-6-18.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590021/brandhub-vpp-ultrahd/3.6.18_-_Apply_Watermark_55c1ec3b.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.19",
@@ -1417,9 +1417,9 @@
       "Trình duyệt bắt đầu tải tệp tư liệu về máy tính của người dùng.",
       "Hệ thống lưu và cập nhật: Kiểm tra quyền thành viên dự án (BR-20) và tạo liên kết tải tệp an toàn."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374204/brandhub-docs-portal/report3/r3-fig-80.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374245/brandhub-docs-portal/report4/seq-3_6_19.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973914/brandhub-screens/r3-screen-3-6-19.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.19_-_Download_Material_19eeb204.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.20",
@@ -1487,9 +1487,9 @@
       "Chèn bộ thẻ hashtag vào bài viết thành công và hiển thị thông báo MSG43.",
       "Hệ thống lưu và cập nhật: Tự động chuẩn hóa tiền tố '#', khử trùng lặp hashtag và cập nhật vào nội dung bài viết (BR-35, BR-39)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-81.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374245/brandhub-docs-portal/report4/seq-3_6_20.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973916/brandhub-screens/r3-screen-3-6-20.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.20_-_Apply_Hashtag_4a7c469c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.21",
@@ -1559,9 +1559,9 @@
       "Hiển thị danh sách đầy đủ các Bộ sưu tập Hashtag của dự án.",
       "Hệ thống lưu và cập nhật: Danh sách các nhóm Hashtag và các thẻ hashtag bên trong của Workspace (BR-39)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-82.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374245/brandhub-docs-portal/report4/seq-3_6_21.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973919/brandhub-screens/r3-screen-3-6-21.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.21_-_View_Hashtag_Collection_437f082a.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.22",
@@ -1630,9 +1630,9 @@
       "Tạo bộ sưu tập Hashtag mới thành công và hiển thị thông báo MSG43.",
       "Hệ thống lưu và cập nhật: Chuẩn hóa định dạng các thẻ hashtag và lưu vào Workspace hiện tại (BR-39)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-83.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374245/brandhub-docs-portal/report4/seq-3_6_22.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973921/brandhub-screens/r3-screen-3-6-22.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.22_-_Add_Hashtag_Collection_a5575bcc.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.23",
@@ -1700,9 +1700,9 @@
       "Cập nhật Bộ sưu tập Hashtag thành công và hiển thị thông báo MSG43.",
       "Hệ thống lưu và cập nhật: Chuẩn hóa danh sách thẻ mới và lưu thời gian cập nhật (BR-39)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-84.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374245/brandhub-docs-portal/report4/seq-3_6_23.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973924/brandhub-screens/r3-screen-3-6-23.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.23_-_Update_Hashtag_Collection_aa2c9cf6.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.24",
@@ -1772,9 +1772,9 @@
       "Xóa bộ sưu tập Hashtag thành công và hiển thị thông báo MSG43.",
       "Hệ thống lưu và cập nhật: Đánh dấu xóa mềm bộ sưu tập Hashtag trong Workspace (BR-39)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-85.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374245/brandhub-docs-portal/report4/seq-3_6_24.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973926/brandhub-screens/r3-screen-3-6-24.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.24_-_Remove_Hashtag_Collection_3f5f27b5.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.25",
@@ -1842,9 +1842,9 @@
       "Tạo biểu mẫu khảo sát thành công, cấp link chia sẻ và hiển thị thông báo MSG44.",
       "Hệ thống lưu và cập nhật: Mã khảo sát, cấu trúc danh sách câu hỏi và đường dẫn chia sẻ biểu mẫu (BR-40)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374206/brandhub-docs-portal/report3/r3-fig-86.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374245/brandhub-docs-portal/report4/seq-3_6_25.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973928/brandhub-screens/r3-screen-3-6-25.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.25_-_Create_Survey_1de328b4.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.26",
@@ -1912,9 +1912,9 @@
       "Hiển thị bảng thống kê và biểu đồ phân tích kết quả khảo sát.",
       "Hệ thống lưu và cập nhật: Số lượng phản hồi, tỷ lệ phân bổ đáp án và danh sách câu trả lời chi tiết (BR-40)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374206/brandhub-docs-portal/report3/r3-fig-87.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374245/brandhub-docs-portal/report4/seq-3_6_26.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973931/brandhub-screens/r3-screen-3-6-26.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.26_-_View_Survey_Analysis_ed0ee84e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.27",
@@ -1988,9 +1988,9 @@
       "Khởi tạo link phòng họp thành công, cho phép copy link ngay và hiển thị thông báo MSG44.",
       "Hệ thống lưu và cập nhật: Đường dẫn phòng họp trực tuyến (Google Meet URL), thời gian theo múi giờ Workspace (BR-22, BR-40) và thông báo lịch họp."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374206/brandhub-docs-portal/report3/r3-fig-88.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374246/brandhub-docs-portal/report4/seq-3_6_27.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973933/brandhub-screens/r3-screen-3-6-27.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.27_-_Generate_Meeting_Link_fac0a928.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.28",
@@ -2058,9 +2058,9 @@
       "Hiển thị danh sách và bản xem trước của các mẫu Email trong dự án.",
       "Hệ thống lưu và cập nhật: Danh sách mẫu email, tiêu đề, nội dung HTML và danh sách các biến tự động đi kèm (BR-41)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374207/brandhub-docs-portal/report3/r3-fig-89.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374246/brandhub-docs-portal/report4/seq-3_6_28.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973936/brandhub-screens/r3-screen-3-6-28.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.28_-_View_Mail_Template_2374bbb3.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.29",
@@ -2128,9 +2128,9 @@
       "Tạo mẫu Email mới thành công và hiển thị thông báo MSG44.",
       "Hệ thống lưu và cập nhật: Mã mẫu email mới, danh sách các biến sử dụng trong mẫu và người tạo (BR-41)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374206/brandhub-docs-portal/report3/r3-fig-90.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374247/brandhub-docs-portal/report4/seq-3_6_29.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973938/brandhub-screens/r3-screen-3-6-29.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590023/brandhub-vpp-ultrahd/3.6.29_-_Create_Mail_Template_d0271908.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.30",
@@ -2198,9 +2198,9 @@
       "Lưu cập nhật mẫu Email thành công và hiển thị thông báo MSG44.",
       "Hệ thống lưu và cập nhật: Kiểm tra cú pháp biến tự động (BR-41) và cập nhật thời gian sửa mẫu."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374207/brandhub-docs-portal/report3/r3-fig-91.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374247/brandhub-docs-portal/report4/seq-3_6_30.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973940/brandhub-screens/r3-screen-3-6-30.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.30_-_Update_Mail_Template_4e9b9741.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.31",
@@ -2269,9 +2269,9 @@
       "Xóa mẫu Email thành công và hiển thị thông báo MSG44.",
       "Hệ thống lưu và cập nhật: Xóa mẫu email khỏi danh sách chọn của Workspace và giữ nguyên nhật ký gửi mail cũ (BR-41)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374207/brandhub-docs-portal/report3/r3-fig-92.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374247/brandhub-docs-portal/report4/seq-3_6_31.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973943/brandhub-screens/r3-screen-3-6-31.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.31_-_Delete_Mail_Template_dba222d4.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.32",
@@ -2342,9 +2342,9 @@
       "Đưa lệnh gửi email vào hàng đợi xử lý thành công và hiển thị thông báo MSG44.",
       "Hệ thống lưu và cập nhật: Tự động ghép nội dung biến, lọc bỏ email đã hủy nhận tin (BR-41) và ghi lại nhật ký gửi thư."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374208/brandhub-docs-portal/report3/r3-fig-93.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374248/brandhub-docs-portal/report4/seq-3_6_32.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973945/brandhub-screens/r3-screen-3-6-32.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.32_-_Send_Email_via_Template_393bcb2d.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.33",
@@ -2413,9 +2413,9 @@
       "Hiển thị kết quả rà soát an toàn nội dung (thông báo MSG37 nếu đạt chuẩn, hoặc cảnh báo MSG45 nếu phát hiện từ vi phạm).",
       "Hệ thống lưu và cập nhật: Điểm đánh giá mức độ an toàn, danh sách các cụm từ vi phạm (nếu có) và trạng thái Đạt kiểm duyệt trên Task (BR-42)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374208/brandhub-docs-portal/report3/r3-fig-94.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374248/brandhub-docs-portal/report4/seq-3_6_33.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973947/brandhub-screens/r3-screen-3-6-33.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.33_-_Check_Compliance_Content_21fad2ff.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.34",
@@ -2484,9 +2484,9 @@
       "Hiển thị lịch sử phiên bản bài viết hoặc khôi phục bản cũ thành công (hiển thị MSG39).",
       "Hệ thống lưu và cập nhật: Danh sách các phiên bản đã lưu (BR-35) và đảm bảo chi phí khôi phục bằng 0 AI Credit (BR-60)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-95.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374248/brandhub-docs-portal/report4/seq-3_6_34.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973949/brandhub-screens/r3-screen-3-6-34.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.34_-_View_Content_History_b3fa67b4.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   },
   {
     "code": "3.6.35",
@@ -2556,8 +2556,8 @@
       "Tin nhắn hiển thị ngay lập tức trên màn hình của tất cả thành viên trong kênh dự án.",
       "Hệ thống lưu và cập nhật: Mã tin nhắn, người gửi, thời gian gửi và kiểm soát phạm vi hiển thị chỉ trong nội bộ Workspace (BR-20, BR-43)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374208/brandhub-docs-portal/report3/r3-fig-96.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374248/brandhub-docs-portal/report4/seq-3_6_35.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_6.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973952/brandhub-screens/r3-screen-3-6-35.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590025/brandhub-vpp-ultrahd/3.6.35_-_Chat_Realtime_26cb7639.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583527/brandhub-vpp-ultrahd/3_6_-_Content_Workflow_Class_Diagram_8fe6a016.png"
   }
 ]

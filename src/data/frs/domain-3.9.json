@@ -72,9 +72,9 @@
       "Tạo đơn hàng nâng cấp gói thành công (hiển thị MSG55) và chuyển sang màn hình Thanh toán SePay (3.9.2).",
       "Hệ thống lưu và cập nhật: Kiểm tra điều kiện chỉ nâng cấp lên gói cao hơn (BR-58), tạo đơn hàng chờ thanh toán kèm mã tham chiếu SePay (BR-59)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374217/brandhub-docs-portal/report3/r3-fig-131.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374255/brandhub-docs-portal/report4/seq-3_9_1.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_9.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974032/brandhub-screens/r3-screen-3-9-1.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590032/brandhub-vpp-ultrahd/3.9.1_-_Upgrade_Plan_4c3603ec.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583550/brandhub-vpp-ultrahd/3_9_-_Subscription_Billing_Class_Diagram_7ec04bc1.png"
   },
   {
     "code": "3.9.2",
@@ -83,7 +83,7 @@
     "domainTitle": "Subscription & Billing",
     "ucId": "UC-123",
     "ucName": "Make Payment (SePay)",
-    "ucDescription": "(3.9.2) Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay / PayOS. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
+    "ucDescription": "(3.9.2) Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
     "figureId": "r3-fig-132",
     "figureNumber": 132,
     "figureCaption": "Figure 132 - Make Payment (SePay)",
@@ -93,8 +93,8 @@
       "Owner"
     ],
     "trigger": "Khi Owner mở màn hình Thanh toán đơn hàng (/subscription/checkout), quét mã QR bằng ứng dụng ngân hàng để chuyển khoản và hệ thống nhận thông báo xác nhận từ SePay.",
-    "purpose": "Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay / PayOS. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
-    "viSummary": "Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay / PayOS. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
+    "purpose": "Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
+    "viSummary": "Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
     "docAuthor": "Tuấn",
     "codeAuthor": "Tuấn",
     "interface": "Màn hình Thanh toán SePay (/subscription/checkout) hiển thị hình ảnh mã VietQR tự động điền sẵn số tiền và nội dung chuyển khoản, thông tin tài khoản nhận, đồng hồ đếm ngược thời gian hiệu lực đơn hàng và trạng thái tự động cập nhật khi thanh toán xong.",
@@ -155,9 +155,9 @@
       "Xác nhận thanh toán thành công, kích hoạt ngay gói dịch vụ hoặc điểm AI Credit mới và hiển thị thông báo MSG56.",
       "Hệ thống lưu và cập nhật: Xác thực thông báo thanh toán từ SePay, chuyển đơn sang PAID (BR-59), mở rộng hạn mức gói/cộng điểm AI Credit (BR-58, BR-60) và xuất hóa đơn (BR-61)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-132.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374255/brandhub-docs-portal/report4/seq-3_9_2.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_9.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974035/brandhub-screens/r3-screen-3-9-2.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.2_-_Make_Payment_SePay_874e917e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583550/brandhub-vpp-ultrahd/3_9_-_Subscription_Billing_Class_Diagram_7ec04bc1.png"
   },
   {
     "code": "3.9.3",
@@ -224,9 +224,9 @@
       "Hiển thị bảng lịch sử giao dịch và tải tệp hóa đơn PDF về máy.",
       "Hệ thống lưu và cập nhật: Danh sách hóa đơn thanh toán bất biến của Agency (BR-61)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-133.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374256/brandhub-docs-portal/report4/seq-3_9_3.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_9.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974037/brandhub-screens/r3-screen-3-9-3.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.3_-_View_Invoice_History_10c17b7e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583550/brandhub-vpp-ultrahd/3_9_-_Subscription_Billing_Class_Diagram_7ec04bc1.png"
   },
   {
     "code": "3.9.4",
@@ -295,9 +295,9 @@
       "Hiển thị bảng thống kê số dư và nhật ký chi tiêu điểm AI Credit.",
       "Hệ thống lưu và cập nhật: Số dư điểm khả dụng, lịch sử trừ điểm/hoàn điểm (BR-48, BR-60) và đơn giá áp dụng tại thời điểm sử dụng (BR-64)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-134.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374257/brandhub-docs-portal/report4/seq-3_9_4.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_9.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974039/brandhub-screens/r3-screen-3-9-4.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.4_-_View_AI_Credit_Tracking_711e5e2a.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583550/brandhub-vpp-ultrahd/3_9_-_Subscription_Billing_Class_Diagram_7ec04bc1.png"
   },
   {
     "code": "3.9.5",
@@ -371,9 +371,9 @@
       "Khởi tạo đơn hàng mua điểm AI Credit thành công (hiển thị MSG55) và chuyển sang màn hình quét mã VietQR SePay (3.9.2).",
       "Hệ thống lưu và cập nhật: Tạo đơn hàng mua thêm điểm chờ thanh toán qua SePay (BR-59) và cộng vào quỹ điểm nạp thêm khi hoàn tất (BR-60)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374219/brandhub-docs-portal/report3/r3-fig-135.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374257/brandhub-docs-portal/report4/seq-3_9_5.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_9.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974041/brandhub-screens/r3-screen-3-9-5.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.5_-_Buy_Credit_e2b28694.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583550/brandhub-vpp-ultrahd/3_9_-_Subscription_Billing_Class_Diagram_7ec04bc1.png"
   },
   {
     "code": "3.9.6",
@@ -446,8 +446,8 @@
       "Cập nhật hạn mức sử dụng điểm AI Credit thành công và hiển thị thông báo MSG57.",
       "Hệ thống lưu và cập nhật: Kiểm tra tổng hạn mức với quỹ điểm của Agency và mức đã tiêu thụ trong kỳ (BR-48, BR-60)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374219/brandhub-docs-portal/report3/r3-fig-136.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374257/brandhub-docs-portal/report4/seq-3_9_6.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_9.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974043/brandhub-screens/r3-screen-3-9-6.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.6_-_Set_Credit_50771aed.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583550/brandhub-vpp-ultrahd/3_9_-_Subscription_Billing_Class_Diagram_7ec04bc1.png"
   }
 ]

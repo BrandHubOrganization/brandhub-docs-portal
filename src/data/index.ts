@@ -13,6 +13,7 @@ import report1Figures from './figures/report1.json';
 import report2Figures from './figures/report2.json';
 import report3OverviewFigures from './figures/report3-overview.json';
 import report3ScreenFigures from './figures/report3-screens.json';
+import report4ArchFigures from './figures/report4-architecture.json';
 import report4ClassFigures from './figures/report4-class.json';
 import report4SequenceFigures from './figures/report4-sequence.json';
 
@@ -37,8 +38,11 @@ export const allFigures: FigureItem[] = [
   ...(report2Figures as unknown as FigureItem[]),
   ...(report3OverviewFigures as unknown as FigureItem[]),
   ...(report3ScreenFigures as unknown as FigureItem[]),
-  ...(report4ClassFigures as unknown as FigureItem[]),
-  ...(report4SequenceFigures as unknown as FigureItem[]),
+  ...(report4ArchFigures as unknown as FigureItem[]),
+  ...([
+    ...(report4ClassFigures as unknown as FigureItem[]),
+    ...(report4SequenceFigures as unknown as FigureItem[]),
+  ].sort((a, b) => a.figNum - b.figNum)),
 ];
 
 export const allFrs: FrItem[] = [

@@ -8,9 +8,9 @@
     "category": "Architecture & Context",
     "title": "System Context Diagram",
     "caption": "Figure 1 - System Context Diagram",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794937928/brandhub-diagrams/system-context-diagram.png",
-    "imageWidth": 1712,
-    "imageHeight": 1152,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583562/brandhub-vpp-ultrahd/System_Context_Diagram_b9424259.png",
+    "imageWidth": 4813,
+    "imageHeight": 3111,
     "actors": [
       "Guest",
       "Owner",
@@ -58,9 +58,9 @@
     "category": "Use Case Diagram",
     "title": "System Use Case Diagram",
     "caption": "Figure 2 - System Use Case Diagram",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374184/brandhub-docs-portal/report3/r3-fig-2.png",
-    "imageWidth": 3234,
-    "imageHeight": 2640,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583562/brandhub-vpp-ultrahd/UC01_-_Authentication_Authorization_a18b14b9.png",
+    "imageWidth": 3976,
+    "imageHeight": 3184,
     "actors": [
       "Guest",
       "Owner",
@@ -73,89 +73,117 @@
     "viSummary": "Sơ đồ tổng hợp toàn bộ 141 Use Cases (UC-001 đến UC-141) chia theo 9 phân hệ chức năng và phân quyền rõ cho từng vai trò người dùng. Bạn có thể bấm vào các nút bên dưới ảnh để xem cận cảnh từng phân hệ.",
     "components": [
       {
-        "name": "Xác thực & Hồ sơ (UC-001 – UC-013)",
+        "name": "Xác thực & Hồ sơ (UC01–UC02)",
         "type": "Phân hệ 3.2 & 3.3",
-        "description": "Đăng ký, đăng nhập, xác thực OTP/2FA, quản lý hồ sơ cá nhân và hồ sơ thương hiệu của Client."
+        "description": "UC-001 đến UC-013: Đăng ký, đăng nhập, OTP/2FA, hồ sơ người dùng và thương hiệu Client."
       },
       {
-        "name": "Quản lý Agency & Workspace (UC-014 – UC-039)",
-        "type": "Phân hệ 3.4",
-        "description": "Tạo công ty, mời nhân sự, lập không gian làm việc cho từng nhãn hàng, gán Manager và cài đặt múi giờ."
+        "name": "Agency, Workspace, Gói & Chiến dịch (UC03–UC05)",
+        "type": "Phân hệ 3.4 & 3.5",
+        "description": "UC-014 đến UC-052: Quản trị công ty, không gian làm việc, gói truyền thông và chiến dịch."
       },
       {
-        "name": "Gói dịch vụ & Chiến dịch truyền thông (UC-040 – UC-052)",
-        "type": "Phân hệ 3.5",
-        "description": "Thỏa thuận gói dịch vụ, lập kế hoạch chiến dịch, tự động tạo danh sách đầu việc và nhận yêu cầu phát sinh."
+        "name": "Nội dung, Tư liệu, Khảo sát & Email (UC06–UC08)",
+        "type": "Phân hệ 3.6",
+        "description": "UC-053 đến UC-087: Công việc, duyệt 3 cấp, kho tư liệu, hashtag, khảo sát, email mẫu và kiểm tra tuân thủ."
       },
       {
-        "name": "Sản xuất nội dung, AI, Đăng bài & Quản trị (UC-053 – UC-141)",
-        "type": "Phân hệ 3.6 – 3.10",
-        "description": "Giao việc, duyệt bài 3 cấp, kho tư liệu, công cụ sáng tạo AI, đăng bài 4 mạng xã hội, thanh toán SePay và cổng Admin."
+        "name": "AI, Xuất bản, SePay & Admin (UC09–UC13)",
+        "type": "Phân hệ 3.7 – 3.10",
+        "description": "UC-088 đến UC-141: AI Studio, xuất bản 4 mạng xã hội, thanh toán SePay VietQR và cổng quản trị Admin."
       }
     ],
     "subImages": [
       {
-        "id": "r3_fig_2_part_1",
-        "label": "3.2 Authentication & Authorization",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374184/brandhub-docs-portal/report3/r3_fig_2_part_1.jpg",
-        "width": 656,
-        "height": 283
+        "id": "r3_fig_2_uc_01",
+        "label": "UC01 - Authentication & Authorization",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583562/brandhub-vpp-ultrahd/UC01_-_Authentication_Authorization_a18b14b9.png",
+        "width": 3976,
+        "height": 3184
       },
       {
-        "id": "r3_fig_2_part_2",
-        "label": "3.3 User & Client Profile",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374183/brandhub-docs-portal/report3/r3_fig_2_part_2.jpg",
-        "width": 611,
-        "height": 284
+        "id": "r3_fig_2_uc_02",
+        "label": "UC02 - User & Client Profile",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583562/brandhub-vpp-ultrahd/UC02_-_User_Client_Profile_9652d650.png",
+        "width": 4200,
+        "height": 1998
       },
       {
-        "id": "r3_fig_2_part_3",
-        "label": "3.4 Agency & Workspace",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374184/brandhub-docs-portal/report3/r3_fig_2_part_3.jpg",
-        "width": 967,
-        "height": 462
+        "id": "r3_fig_2_uc_03",
+        "label": "UC03 - Agency",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583563/brandhub-vpp-ultrahd/UC03_-_Agency_931187be.png",
+        "width": 4200,
+        "height": 4419
       },
       {
-        "id": "r3_fig_2_part_4",
-        "label": "3.5 Media Package & Media Campaign",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374184/brandhub-docs-portal/report3/r3_fig_2_part_4.jpg",
-        "width": 872,
-        "height": 368
+        "id": "r3_fig_2_uc_04",
+        "label": "UC04 - Workspace",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583563/brandhub-vpp-ultrahd/UC04_-_Workspace_194afd25.png",
+        "width": 4279,
+        "height": 4861
       },
       {
-        "id": "r3_fig_2_part_5",
-        "label": "3.6 Content & Workflow",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374184/brandhub-docs-portal/report3/r3_fig_2_part_5.jpg",
-        "width": 1046,
-        "height": 848
+        "id": "r3_fig_2_uc_05",
+        "label": "UC05 - Media Package & Media Campaign",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583564/brandhub-vpp-ultrahd/UC05_-_Media_Package_Media_Campaign_e43958e1.png",
+        "width": 4200,
+        "height": 4252
       },
       {
-        "id": "r3_fig_2_part_6",
-        "label": "3.7 AI Features",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374184/brandhub-docs-portal/report3/r3_fig_2_part_6.jpg",
-        "width": 768,
-        "height": 378
+        "id": "r3_fig_2_uc_06",
+        "label": "UC06 - Task & Approval Workflow",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583564/brandhub-vpp-ultrahd/UC06_-_Task_Approval_Workflow_129e3373.png",
+        "width": 4234,
+        "height": 3204
       },
       {
-        "id": "r3_fig_2_part_7",
-        "label": "3.8 Publishing & Social",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374183/brandhub-docs-portal/report3/r3_fig_2_part_7.jpg",
-        "width": 637,
-        "height": 330
+        "id": "r3_fig_2_uc_07",
+        "label": "UC07 - Material & Hashtag",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583565/brandhub-vpp-ultrahd/UC07_-_Material_Hashtag_ad3dad42.png",
+        "width": 4200,
+        "height": 4342
       },
       {
-        "id": "r3_fig_2_part_8",
-        "label": "3.9 Subscription & Billing",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374184/brandhub-docs-portal/report3/r3_fig_2_part_8.jpg",
-        "width": 828,
-        "height": 410
+        "id": "r3_fig_2_uc_08",
+        "label": "UC08 - Survey, Mail, Compliance & Chat",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583565/brandhub-vpp-ultrahd/UC08_-_Survey_Mail_Compliance_Chat_721c875e.png",
+        "width": 4256,
+        "height": 3460
       },
       {
-        "id": "r3_fig_2_part_9",
-        "label": "3.10 Admin Functions",
-        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374185/brandhub-docs-portal/report3/r3_fig_2_part_9.jpg",
-        "width": 686,
-        "height": 401
+        "id": "r3_fig_2_uc_09",
+        "label": "UC09 - AI Studio & Knowledge",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583565/brandhub-vpp-ultrahd/UC09_-_AI_Studio_Knowledge_26af0eaa.png",
+        "width": 4200,
+        "height": 4168
+      },
+      {
+        "id": "r3_fig_2_uc_10",
+        "label": "UC10 - AI Trend Config & Collaborators",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583565/brandhub-vpp-ultrahd/UC10_-_AI_Trend_Config_Collaborators_bb95c31e.png",
+        "width": 4200,
+        "height": 2867
+      },
+      {
+        "id": "r3_fig_2_uc_11",
+        "label": "UC11 - Publishing & Social",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583565/brandhub-vpp-ultrahd/UC11_-_Publishing_Social_e7633a6d.png",
+        "width": 4200,
+        "height": 4641
+      },
+      {
+        "id": "r3_fig_2_uc_12",
+        "label": "UC12 - Subscription & Billing",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583565/brandhub-vpp-ultrahd/UC12_-_Subscription_Billing_783e0ce5.png",
+        "width": 2860,
+        "height": 2724
+      },
+      {
+        "id": "r3_fig_2_uc_13",
+        "label": "UC13 - Admin Functions",
+        "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583567/brandhub-vpp-ultrahd/UC13_-_Admin_Functions_e60d16c3.png",
+        "width": 3896,
+        "height": 4784
       }
     ]
   },
@@ -168,9 +196,9 @@
     "category": "Screen Flow",
     "title": "Screen Flow for Guest",
     "caption": "Figure 3 - Screen Flow for Guest",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794940528/brandhub-diagrams/screen-flow-guest.png",
-    "imageWidth": 1706,
-    "imageHeight": 904,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583560/brandhub-vpp-ultrahd/Screen_Flow_-_Guest_9f588501.png",
+    "imageWidth": 5600,
+    "imageHeight": 2167,
     "actors": [
       "Guest"
     ],
@@ -203,9 +231,9 @@
     "category": "Screen Flow",
     "title": "Screen Flow for Client",
     "caption": "Figure 4 - Screen Flow for Client",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794940524/brandhub-diagrams/screen-flow-client.png",
-    "imageWidth": 2306,
-    "imageHeight": 1336,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583560/brandhub-vpp-ultrahd/Screen_Flow_-_Client_1ba41d94.png",
+    "imageWidth": 5600,
+    "imageHeight": 3434,
     "actors": [
       "Client"
     ],
@@ -238,9 +266,9 @@
     "category": "Screen Flow",
     "title": "Screen Flow for Admin",
     "caption": "Figure 5 - Screen Flow for Admin",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794940522/brandhub-diagrams/screen-flow-admin.png",
-    "imageWidth": 2306,
-    "imageHeight": 1024,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583560/brandhub-vpp-ultrahd/Screen_Flow_-_Admin_2c82d5aa.png",
+    "imageWidth": 5600,
+    "imageHeight": 2904,
     "actors": [
       "Admin"
     ],
@@ -273,9 +301,9 @@
     "category": "Screen Flow",
     "title": "Screen Flow for Owner",
     "caption": "Figure 6 - Screen Flow for Owner",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794940535/brandhub-diagrams/screen-flow-owner.png",
-    "imageWidth": 2306,
-    "imageHeight": 1232,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583562/brandhub-vpp-ultrahd/Screen_Flow_-_Owner_fd3812d7.png",
+    "imageWidth": 5600,
+    "imageHeight": 3434,
     "actors": [
       "Owner"
     ],
@@ -308,9 +336,9 @@
     "category": "Screen Flow",
     "title": "Screen Flow for Manager",
     "caption": "Figure 7 - Screen Flow for Manager",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794940532/brandhub-diagrams/screen-flow-manager.png",
-    "imageWidth": 2306,
-    "imageHeight": 1752,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583561/brandhub-vpp-ultrahd/Screen_Flow_-_Manager_2c31a235.png",
+    "imageWidth": 5600,
+    "imageHeight": 4759,
     "actors": [
       "Manager"
     ],
@@ -343,9 +371,9 @@
     "category": "Screen Flow",
     "title": "Screen Flow for Creator",
     "caption": "Figure 8 - Screen Flow for Creator",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794940527/brandhub-diagrams/screen-flow-creator.png",
-    "imageWidth": 2306,
-    "imageHeight": 1440,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583560/brandhub-vpp-ultrahd/Screen_Flow_-_Creator_587f474c.png",
+    "imageWidth": 5600,
+    "imageHeight": 3699,
     "actors": [
       "Creator"
     ],
@@ -378,9 +406,9 @@
     "category": "Database & ERD",
     "title": "Entity Relationship Diagram",
     "caption": "Figure 9 - Entity Relationship Diagram",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794940382/brandhub-diagrams/entity-relationship-diagram.png",
-    "imageWidth": 4686,
-    "imageHeight": 2624,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583553/brandhub-vpp-ultrahd/Entity_Relationship_Diagram_167466fb.png",
+    "imageWidth": 5309,
+    "imageHeight": 3805,
     "actors": [
       "Guest",
       "Owner",

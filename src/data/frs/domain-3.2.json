@@ -78,9 +78,9 @@
       "Tạo tài khoản thành công, gửi mã OTP qua email (hiển thị thông báo MSG10) và chuyển sang màn hình Xác thực OTP (3.2.6).",
       "Hệ thống lưu và cập nhật: Mã tài khoản mới, mật khẩu đã mã hóa bảo mật, trạng thái tài khoản Chờ xác thực (PENDING_VERIFICATION) và mã OTP 6 số (hiệu lực 10 phút)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374186/brandhub-docs-portal/report3/r3-fig-10.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/seq-3_2_1.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973760/brandhub-screens/r3-screen-3-2-1.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.2.1_-_Sign_Up_0230434f.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   },
   {
     "code": "3.2.2",
@@ -173,9 +173,9 @@
       "Đăng nhập thành công vào màn hình chính (hoặc chuyển sang màn hình nhập mã bảo mật 2 lớp 3.2.7 nếu tài khoản có bật 2FA).",
       "Hệ thống lưu và cập nhật: Trạng thái hoạt động của tài khoản, số lần nhập sai mật khẩu liên tiếp (khóa tạm 15 phút nếu sai 5 lần - BR-06) và mã phiên làm việc."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374187/brandhub-docs-portal/report3/r3-fig-11.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/seq-3_2_2.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973763/brandhub-screens/r3-screen-3-2-2.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.2_-_Sign_In_with_Email_cffb2044.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   },
   {
     "code": "3.2.3",
@@ -255,9 +255,9 @@
       "Đăng nhập thành công và chuyển thẳng vào màn hình làm việc chính.",
       "Hệ thống lưu và cập nhật: Email, họ tên, ảnh đại diện từ Google, trạng thái tài khoản (BR-05) và mã phiên đăng nhập."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-12.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374228/brandhub-docs-portal/report4/seq-3_2_3.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973765/brandhub-screens/r3-screen-3-2-3.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.3_-_Sign_In_with_Google_OAuth_ed51265c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   },
   {
     "code": "3.2.4",
@@ -350,9 +350,9 @@
       "Cập nhật mật khẩu mới thành công (hiển thị MSG17) và chuyển về trang Đăng nhập để đăng nhập lại.",
       "Hệ thống lưu và cập nhật: Mã OTP khôi phục (hiệu lực 10 phút, tối đa 5 lần thử - BR-03, BR-04), mật khẩu mới đã mã hóa và lệnh thu hồi các phiên đăng nhập cũ (BR-08)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374187/brandhub-docs-portal/report3/r3-fig-13.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374229/brandhub-docs-portal/report4/seq-3_2_4.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973767/brandhub-screens/r3-screen-3-2-4.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.4_-_Reset_Password_fd78efc6.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   },
   {
     "code": "3.2.5",
@@ -427,9 +427,9 @@
       "Đổi mật khẩu thành công, hiển thị thông báo MSG17 và tiếp tục làm việc bình thường.",
       "Hệ thống lưu và cập nhật: Mật khẩu mới đã mã hóa và thời gian cập nhật mật khẩu."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-14.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374228/brandhub-docs-portal/report4/seq-3_2_5.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973769/brandhub-screens/r3-screen-3-2-5.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590011/brandhub-vpp-ultrahd/3.2.5_-_Change_Password_389eadbc.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   },
   {
     "code": "3.2.6",
@@ -506,9 +506,9 @@
       "Xác thực thành công, tài khoản được kích hoạt (ACTIVE) và chuyển người dùng sang bước tiếp theo.",
       "Hệ thống lưu và cập nhật: Trạng thái mã OTP, bộ đếm số lần nhập sai (tối đa 5 lần - BR-04), thời gian chờ gửi lại (60 giây) và trạng thái kích hoạt tài khoản."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-15.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374229/brandhub-docs-portal/report4/seq-3_2_6.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973771/brandhub-screens/r3-screen-3-2-6.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.6_-_OTP_Verification_25acf019.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   },
   {
     "code": "3.2.7",
@@ -579,9 +579,9 @@
       "Cập nhật trạng thái bảo mật 2 lớp thành công (MSG19) hoặc hoàn tất đăng nhập vào hệ thống.",
       "Hệ thống lưu và cập nhật: Trạng thái bật/tắt 2FA của tài khoản và khóa đồng bộ thời gian 30 giây với ứng dụng Authenticator (BR-09)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-16.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374229/brandhub-docs-portal/report4/seq-3_2_7.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973773/brandhub-screens/r3-screen-3-2-7.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.7_-_Two-Factor_Authentication_2FA_TOTP_3e675296.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   },
   {
     "code": "3.2.8",
@@ -647,9 +647,9 @@
       "Kết thúc phiên làm việc, hiển thị thông báo MSG20 và quay về màn hình Đăng nhập (/login).",
       "Hệ thống lưu và cập nhật: Thu hồi mã phiên làm việc hiện tại và cập nhật nhật ký đăng xuất."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-17.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374229/brandhub-docs-portal/report4/seq-3_2_8.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973775/brandhub-screens/r3-screen-3-2-8.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.8_-_Logout_754b4f76.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   },
   {
     "code": "3.2.9",
@@ -723,8 +723,8 @@
       "Tài khoản chuyển sang trạng thái chờ xóa 30 ngày, hiển thị thông báo MSG20 và chuyển về trang chủ.",
       "Hệ thống lưu và cập nhật: Trạng thái tài khoản chuyển sang Đã xóa mềm (DELETED), mốc thời gian 30 ngày khôi phục (BR-10, BR-16) và thu hồi toàn bộ phiên đăng nhập."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374189/brandhub-docs-portal/report3/r3-fig-18.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374229/brandhub-docs-portal/report4/seq-3_2_9.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report4/cd-3_2.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973777/brandhub-screens/r3-screen-3-2-9.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.9_-_Delete_Account_3c968c23.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583506/brandhub-vpp-ultrahd/3_2_-_Authentication_Authorization_Class_Diagram_cc93159f.png"
   }
 ]

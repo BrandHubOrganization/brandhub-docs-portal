@@ -60,9 +60,9 @@
       "Hiển thị danh sách các chủ đề đang thịnh hành để đội sáng tạo chọn làm nội dung.",
       "Hệ thống lưu và cập nhật: Danh sách chủ đề xu hướng, điểm mức độ thịnh hành, các thẻ hashtag đi kèm và thời gian cập nhật (BR-45)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-97.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374248/brandhub-docs-portal/report4/seq-3_7_1.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973954/brandhub-screens/r3-screen-3-7-1.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.1_-_View_Trending_Topics_Suggestions_1c50145e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.2",
@@ -125,9 +125,9 @@
       "Hiển thị sơ đồ mạng lưới liên kết xu hướng trực quan.",
       "Hệ thống lưu và cập nhật: Các nút thực thể (Chủ đề, Từ khóa, Hashtag) và mức độ liên kết xuất hiện cùng nhau (BR-45)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-98.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374248/brandhub-docs-portal/report4/seq-3_7_2.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973956/brandhub-screens/r3-screen-3-7-2.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590028/brandhub-vpp-ultrahd/3.7.2_-_View_AI_Trend_Knowledge_Graph_a2a03751.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.3",
@@ -196,9 +196,9 @@
       "Hiển thị danh sách tài liệu hướng dẫn thương hiệu và kết quả tra cứu nội dung.",
       "Hệ thống lưu và cập nhật: Danh sách tài liệu thương hiệu của Workspace, trạng thái trích xuất dữ liệu và số đoạn văn bản đã lưu (BR-46)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-99.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374248/brandhub-docs-portal/report4/seq-3_7_3.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973958/brandhub-screens/r3-screen-3-7-3.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.3_-_View_Brand_Knowledge_Documents_492712b5.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.4",
@@ -266,9 +266,9 @@
       "Tải lên và trích xuất tài liệu thương hiệu thành công, hiển thị thông báo MSG46.",
       "Hệ thống lưu và cập nhật: Kiểm tra an toàn tệp, lưu trữ tệp gốc và tách các đoạn nội dung vào kho kiến thức AI riêng của Workspace (BR-46)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-100.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374248/brandhub-docs-portal/report4/seq-3_7_4.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973960/brandhub-screens/r3-screen-3-7-4.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.4_-_Upload_Brand_Knowledge_Document_2c2ada55.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.5",
@@ -337,9 +337,9 @@
       "Xóa tài liệu thương hiệu thành công và hiển thị thông báo MSG46.",
       "Hệ thống lưu và cập nhật: Xóa tệp lưu trữ gốc và xóa toàn bộ dữ liệu trích xuất tương ứng trong kho AI của Workspace (BR-47)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-101.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374249/brandhub-docs-portal/report4/seq-3_7_5.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973962/brandhub-screens/r3-screen-3-7-5.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.5_-_Delete_Brand_Knowledge_Document_5119b472.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.6",
@@ -420,9 +420,9 @@
       "Hiển thị các phương án bài viết (Caption) do AI tạo ra để Creator chọn chèn vào trình soạn thảo (MSG47).",
       "Hệ thống lưu và cập nhật: Kiểm tra và trừ điểm AI Credit theo bảng giá (tự động hoàn điểm nếu lỗi - BR-48) và lưu lịch sử nội dung đã tạo (BR-35)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374210/brandhub-docs-portal/report3/r3-fig-102.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374249/brandhub-docs-portal/report4/seq-3_7_6.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973965/brandhub-screens/r3-screen-3-7-6.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.6_-_Generate_Caption_30bd641e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.7",
@@ -503,9 +503,9 @@
       "Khởi tạo thành công hình mẫu Đại sứ Thương hiệu Ảo, lưu vào danh sách của dự án và hiển thị thông báo MSG47.",
       "Hệ thống lưu và cập nhật: Kiểm tra/trừ điểm AI Credit (tự hoàn điểm nếu lỗi - BR-48) và lưu hồ sơ nhân vật Đại sứ ảo vào Workspace (BR-49)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-103.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374250/brandhub-docs-portal/report4/seq-3_7_7.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973967/brandhub-screens/r3-screen-3-7-7.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.7_-_Generate_Ambassador_ed7e778a.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.8",
@@ -568,9 +568,9 @@
       "Hiển thị danh sách các Mẫu phong cách hình ảnh để Creator lựa chọn.",
       "Hệ thống lưu và cập nhật: Danh sách mẫu phong cách ảnh kèm cấu hình ánh sáng, góc máy và tông màu thiết lập sẵn (BR-49)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-104.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374250/brandhub-docs-portal/report4/seq-3_7_8.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973969/brandhub-screens/r3-screen-3-7-8.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.8_-_View_Image_Style_Template_43b595e6.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.9",
@@ -656,9 +656,9 @@
       "Hiển thị hình ảnh quảng cáo do AI tạo ra, cho phép lưu vào Kho tư liệu hoặc chèn ngay vào bài viết (MSG47).",
       "Hệ thống lưu và cập nhật: Kiểm tra và trừ điểm AI Credit theo bảng giá (tự hoàn điểm nếu lỗi - BR-48, BR-64) và lưu ảnh kết quả (BR-50)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-105.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374250/brandhub-docs-portal/report4/seq-3_7_9.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973971/brandhub-screens/r3-screen-3-7-9.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.9_-_Generate_Image_31752928.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.10",
@@ -721,9 +721,9 @@
       "Hiển thị danh sách Mẫu phong cách Video để Creator lựa chọn.",
       "Hệ thống lưu và cập nhật: Danh sách mẫu phong cách video và các thông số góc quay thiết lập sẵn (BR-49)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-106.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374250/brandhub-docs-portal/report4/seq-3_7_10.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973974/brandhub-screens/r3-screen-3-7-10.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.10_-_View_Video_Style_Template_414c0f78.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.11",
@@ -809,9 +809,9 @@
       "Tạo video ngắn bằng AI thành công, hiển thị trình phát xem trước và thông báo MSG47.",
       "Hệ thống lưu và cập nhật: Kiểm tra/trừ điểm AI Credit (tự động hoàn điểm nếu lỗi - BR-48), xử lý hàng đợi dựng video và lưu tệp video kết quả (BR-50)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374212/brandhub-docs-portal/report3/r3-fig-107.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374250/brandhub-docs-portal/report4/seq-3_7_11.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973976/brandhub-screens/r3-screen-3-7-11.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.11_-_Generate_Video_18b01db4.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.12",
@@ -879,9 +879,9 @@
       "Xuất tệp theo đúng định dạng đã chọn và tải về máy tính của người dùng.",
       "Hệ thống lưu và cập nhật: Chuyển đổi định dạng tệp theo chuẩn mạng xã hội với chi phí 0 AI Credit (BR-50)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374212/brandhub-docs-portal/report3/r3-fig-108.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374250/brandhub-docs-portal/report4/seq-3_7_12.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973979/brandhub-screens/r3-screen-3-7-12.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.12_-_Export_File_1c1faaa2.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.13",
@@ -953,9 +953,9 @@
       "Lưu cấu hình lịch thu thập xu hướng thành công và hiển thị thông báo MSG60.",
       "Hệ thống lưu và cập nhật: Cập nhật lịch chạy tiến trình ngầm (BR-45) và lưu nhật ký thao tác của Admin (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-109.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374250/brandhub-docs-portal/report4/seq-3_7_13.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973981/brandhub-screens/r3-screen-3-7-13.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.13_-_Crawl_Schedule_Config_47af3fb1.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.14",
@@ -1022,9 +1022,9 @@
       "Hiển thị danh sách Hashtag xu hướng do AI đề xuất (MSG47) để người dùng chọn áp dụng.",
       "Hệ thống lưu và cập nhật: Danh sách thẻ hashtag gợi ý kèm điểm mức độ thịnh hành (BR-39, BR-45)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374212/brandhub-docs-portal/report3/r3-fig-110.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374251/brandhub-docs-portal/report4/seq-3_7_14.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973983/brandhub-screens/r3-screen-3-7-14.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.14_-_Suggest_Hashtag_Trend_3b65afef.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.15",
@@ -1092,9 +1092,9 @@
       "Hiển thị bảng danh bạ các đối tác truyền thông bên thứ ba của Agency.",
       "Hệ thống lưu và cập nhật: Danh sách hồ sơ đối tác truyền thông, chỉ số tiếp cận và trạng thái hợp tác hiện tại (BR-51)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374212/brandhub-docs-portal/report3/r3-fig-111.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374251/brandhub-docs-portal/report4/seq-3_7_15.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973985/brandhub-screens/r3-screen-3-7-15.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.15_-_View_Collaborator_Directory_4f6a17ff.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.16",
@@ -1163,9 +1163,9 @@
       "Thêm hồ sơ đối tác truyền thông mới thành công và hiển thị thông báo MSG50.",
       "Hệ thống lưu và cập nhật: Mã hồ sơ đối tác mới và trạng thái hoạt động trong danh bạ của Agency (BR-51)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374213/brandhub-docs-portal/report3/r3-fig-112.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374251/brandhub-docs-portal/report4/seq-3_7_16.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973987/brandhub-screens/r3-screen-3-7-16.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.16_-_Create_Collaborator_Profile_73f70fb2.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.17",
@@ -1229,9 +1229,9 @@
       "Cập nhật hồ sơ và trạng thái đối tác thành công, hiển thị thông báo MSG50.",
       "Hệ thống lưu và cập nhật: Cập nhật trạng thái hợp tác chiến dịch (BR-51) và thời gian chỉnh sửa hồ sơ."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374213/brandhub-docs-portal/report3/r3-fig-113.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374252/brandhub-docs-portal/report4/seq-3_7_17.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973989/brandhub-screens/r3-screen-3-7-17.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.17_-_Update_Collaborator_Profile_e527e8e8.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.18",
@@ -1301,9 +1301,9 @@
       "Gỡ đối tác khỏi danh bạ hoạt động thành công và hiển thị thông báo MSG50.",
       "Hệ thống lưu và cập nhật: Đánh dấu xóa mềm hồ sơ đối tác và bảo toàn lịch sử hợp tác chiến dịch cũ (BR-51)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374213/brandhub-docs-portal/report3/r3-fig-114.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374252/brandhub-docs-portal/report4/seq-3_7_18.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973991/brandhub-screens/r3-screen-3-7-18.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.18_-_Remove_Collaborator_Profile_b0c53be7.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   },
   {
     "code": "3.7.19",
@@ -1371,8 +1371,8 @@
       "Hiển thị danh sách các đối tác truyền thông được AI xếp hạng đề xuất kèm thông báo MSG50.",
       "Hệ thống lưu và cập nhật: Điểm đánh giá mức độ phù hợp của từng đối tác với ngân sách và ngành hàng của chiến dịch (BR-52)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374214/brandhub-docs-portal/report3/r3-fig-115.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374253/brandhub-docs-portal/report4/seq-3_7_19.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_7.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973994/brandhub-screens/r3-screen-3-7-19.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.19_-_Recommend_Collaborator_6e025beb.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583540/brandhub-vpp-ultrahd/3_7_-_AI_Features_Class_Diagram_209827bd.png"
   }
 ]

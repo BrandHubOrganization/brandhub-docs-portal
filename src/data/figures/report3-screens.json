@@ -8,7 +8,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Sign Up",
     "caption": "Figure 10 - Sign Up",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374186/brandhub-docs-portal/report3/r3-fig-10.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973760/brandhub-screens/r3-screen-3-2-1.png",
     "imageWidth": 1872,
     "imageHeight": 906,
     "actors": [
@@ -116,7 +116,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Sign In with Email",
     "caption": "Figure 11 - Sign In with Email",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374187/brandhub-docs-portal/report3/r3-fig-11.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973763/brandhub-screens/r3-screen-3-2-2.png",
     "imageWidth": 1871,
     "imageHeight": 902,
     "actors": [
@@ -236,7 +236,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Sign In with Google OAuth",
     "caption": "Figure 12 - Sign In with Google OAuth",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-12.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973765/brandhub-screens/r3-screen-3-2-3.png",
     "imageWidth": 1869,
     "imageHeight": 901,
     "actors": [
@@ -341,7 +341,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Reset Password",
     "caption": "Figure 13 - Reset Password",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374187/brandhub-docs-portal/report3/r3-fig-13.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973767/brandhub-screens/r3-screen-3-2-4.png",
     "imageWidth": 1871,
     "imageHeight": 897,
     "actors": [
@@ -462,7 +462,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Change Password",
     "caption": "Figure 14 - Change Password",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-14.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973769/brandhub-screens/r3-screen-3-2-5.png",
     "imageWidth": 1869,
     "imageHeight": 902,
     "actors": [
@@ -563,7 +563,7 @@
     "category": "Screen Layout (SRS)",
     "title": "OTP Verification",
     "caption": "Figure 15 - OTP Verification",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-15.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973771/brandhub-screens/r3-screen-3-2-6.png",
     "imageWidth": 1872,
     "imageHeight": 900,
     "actors": [
@@ -665,7 +665,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Two-Factor Authentication (2FA, TOTP)",
     "caption": "Figure 16 - Two-Factor Authentication (2FA, TOTP)",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-16.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973773/brandhub-screens/r3-screen-3-2-7.png",
     "imageWidth": 1869,
     "imageHeight": 898,
     "actors": [
@@ -762,7 +762,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Logout",
     "caption": "Figure 17 - Logout",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374188/brandhub-docs-portal/report3/r3-fig-17.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973775/brandhub-screens/r3-screen-3-2-8.png",
     "imageWidth": 1867,
     "imageHeight": 903,
     "actors": [
@@ -854,7 +854,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Delete Account",
     "caption": "Figure 18 - Delete Account",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374189/brandhub-docs-portal/report3/r3-fig-18.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973777/brandhub-screens/r3-screen-3-2-9.png",
     "imageWidth": 1867,
     "imageHeight": 903,
     "actors": [
@@ -954,7 +954,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View User Profile",
     "caption": "Figure 19 - View User Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374190/brandhub-docs-portal/report3/r3-fig-19.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973779/brandhub-screens/r3-screen-3-3-1.png",
     "imageWidth": 1868,
     "imageHeight": 896,
     "actors": [
@@ -1048,7 +1048,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update User Profile",
     "caption": "Figure 20 - Update User Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374189/brandhub-docs-portal/report3/r3-fig-20.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973782/brandhub-screens/r3-screen-3-3-2.png",
     "imageWidth": 1873,
     "imageHeight": 900,
     "actors": [
@@ -1148,7 +1148,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Client Profile",
     "caption": "Figure 21 - View Client Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374190/brandhub-docs-portal/report3/r3-fig-21.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973784/brandhub-screens/r3-screen-3-3-3.png",
     "imageWidth": 1876,
     "imageHeight": 904,
     "actors": [
@@ -1243,7 +1243,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Client Profile",
     "caption": "Figure 22 - Update Client Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374190/brandhub-docs-portal/report3/r3-fig-22.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973787/brandhub-screens/r3-screen-3-3-4.png",
     "imageWidth": 1874,
     "imageHeight": 903,
     "actors": [
@@ -1345,7 +1345,7 @@
     "category": "Screen Layout (SRS)",
     "title": "List Agency",
     "caption": "Figure 23 - List Agency",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374191/brandhub-docs-portal/report3/r3-fig-23.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973789/brandhub-screens/r3-screen-3-4-1.png",
     "imageWidth": 1878,
     "imageHeight": 904,
     "actors": [
@@ -1442,7 +1442,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Agency Dashboard",
     "caption": "Figure 24 - View Agency Dashboard",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374191/brandhub-docs-portal/report3/r3-fig-24.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973792/brandhub-screens/r3-screen-3-4-2.png",
     "imageWidth": 1871,
     "imageHeight": 898,
     "actors": [
@@ -1536,7 +1536,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create Agency",
     "caption": "Figure 25 - Create Agency",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374191/brandhub-docs-portal/report3/r3-fig-25.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973794/brandhub-screens/r3-screen-3-4-3.png",
     "imageWidth": 1869,
     "imageHeight": 897,
     "actors": [
@@ -1641,7 +1641,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Agency Profile",
     "caption": "Figure 26 - View Agency Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374191/brandhub-docs-portal/report3/r3-fig-26.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973797/brandhub-screens/r3-screen-3-4-4.png",
     "imageWidth": 1872,
     "imageHeight": 903,
     "actors": [
@@ -1733,7 +1733,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Agency Profile",
     "caption": "Figure 27 - Update Agency Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374191/brandhub-docs-portal/report3/r3-fig-27.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973799/brandhub-screens/r3-screen-3-4-5.png",
     "imageWidth": 1869,
     "imageHeight": 897,
     "actors": [
@@ -1829,7 +1829,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Remove Agency",
     "caption": "Figure 28 - Remove Agency",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374191/brandhub-docs-portal/report3/r3-fig-28.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973801/brandhub-screens/r3-screen-3-4-6.png",
     "imageWidth": 1869,
     "imageHeight": 892,
     "actors": [
@@ -1923,7 +1923,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Invite Agency Member",
     "caption": "Figure 29 - Invite Agency Member",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374192/brandhub-docs-portal/report3/r3-fig-29.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973803/brandhub-screens/r3-screen-3-4-7.png",
     "imageWidth": 1871,
     "imageHeight": 897,
     "actors": [
@@ -2024,7 +2024,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Agency Invitation Status",
     "caption": "Figure 30 - View Agency Invitation Status",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374192/brandhub-docs-portal/report3/r3-fig-30.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973805/brandhub-screens/r3-screen-3-4-8.png",
     "imageWidth": 1870,
     "imageHeight": 908,
     "actors": [
@@ -2119,7 +2119,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Accept Agency Invitation",
     "caption": "Figure 31 - Accept Agency Invitation",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374192/brandhub-docs-portal/report3/r3-fig-31.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973807/brandhub-screens/r3-screen-3-4-9.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -2215,7 +2215,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Decline Agency Invitation",
     "caption": "Figure 32 - Decline Agency Invitation",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374192/brandhub-docs-portal/report3/r3-fig-32.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973809/brandhub-screens/r3-screen-3-4-10.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -2311,7 +2311,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Remove Agency Member",
     "caption": "Figure 33 - Remove Agency Member",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374193/brandhub-docs-portal/report3/r3-fig-33.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973811/brandhub-screens/r3-screen-3-4-11.png",
     "imageWidth": 1882,
     "imageHeight": 900,
     "actors": [
@@ -2407,7 +2407,7 @@
     "category": "Screen Layout (SRS)",
     "title": "List Workspace",
     "caption": "Figure 34 - List Workspace",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374193/brandhub-docs-portal/report3/r3-fig-34.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973814/brandhub-screens/r3-screen-3-4-12.png",
     "imageWidth": 1869,
     "imageHeight": 897,
     "actors": [
@@ -2503,7 +2503,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Workspace Dashboard",
     "caption": "Figure 35 - View Workspace Dashboard",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374193/brandhub-docs-portal/report3/r3-fig-35.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973816/brandhub-screens/r3-screen-3-4-13.png",
     "imageWidth": 1877,
     "imageHeight": 899,
     "actors": [
@@ -2544,7 +2544,7 @@
     "interface": "Màn hình Tổng quan Workspace hiển thị thống kê số lượng Task (Đang chờ, Đang làm, Chờ duyệt, Đã duyệt, Đã đăng), lịch bài đăng sắp tới (theo múi giờ của Workspace), tiến độ chiến dịch và mức tiêu thụ AI Credit của dự án.",
     "dataProcessing": "Hệ thống kiểm tra người dùng có quyền truy cập vào Workspace này không (BR-20), sau đó tổng hợp số liệu công việc, lịch xuất bản (quy đổi theo múi giờ chuẩn của Workspace - BR-22) và hạn mức điểm AI Credit để hiển thị.",
     "dataSpecs": {
-      "inputRequired": "workspaceId (target Workspace UUID, required path parameter), authenticatedUserId (active session User UUID with Workspace membership or Agency Ownership per BR-20).",
+      "inputRequired": "workspaceId (target Workspace UUID, required path parameter), authenticatedUserId (active session User UUID with Workspace membership or Agency owner role per BR-20).",
       "inputOptional": "dashboardTab (OVERVIEW, TASKS, ANALYTICS, STORAGE), dateRangeFilter (7D, 30D, 90D).",
       "systemData": "workspaceId, kpiMetrics, packageStatus, campaignSummary, taskBreakdown, timezone.",
       "output": "Rendered Workspace Dashboard KPIs and visual charts."
@@ -2600,7 +2600,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create Workspace",
     "caption": "Figure 36 - Create Workspace",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374193/brandhub-docs-portal/report3/r3-fig-36.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973818/brandhub-screens/r3-screen-3-4-14.png",
     "imageWidth": 1879,
     "imageHeight": 939,
     "actors": [
@@ -2711,7 +2711,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Workspace Profile",
     "caption": "Figure 37 - View Workspace Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374193/brandhub-docs-portal/report3/r3-fig-37.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973820/brandhub-screens/r3-screen-3-4-15.png",
     "imageWidth": 1803,
     "imageHeight": 858,
     "actors": [
@@ -2808,7 +2808,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Workspace Profile",
     "caption": "Figure 38 - Update Workspace Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374194/brandhub-docs-portal/report3/r3-fig-38.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973823/brandhub-screens/r3-screen-3-4-16.png",
     "imageWidth": 1870,
     "imageHeight": 907,
     "actors": [
@@ -2909,7 +2909,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Delete Workspace",
     "caption": "Figure 39 - Delete Workspace",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374194/brandhub-docs-portal/report3/r3-fig-39.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973825/brandhub-screens/r3-screen-3-4-17.png",
     "imageWidth": 1870,
     "imageHeight": 903,
     "actors": [
@@ -3004,7 +3004,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Leave Workspace",
     "caption": "Figure 40 - Leave Workspace",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374194/brandhub-docs-portal/report3/r3-fig-40.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973828/brandhub-screens/r3-screen-3-4-18.png",
     "imageWidth": 1872,
     "imageHeight": 903,
     "actors": [
@@ -3101,7 +3101,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Save Workspace Template",
     "caption": "Figure 41 - Save Workspace Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374194/brandhub-docs-portal/report3/r3-fig-41.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973830/brandhub-screens/r3-screen-3-4-19.png",
     "imageWidth": 1873,
     "imageHeight": 907,
     "actors": [
@@ -3194,7 +3194,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Workspace Templates",
     "caption": "Figure 42 - View Workspace Templates",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374195/brandhub-docs-portal/report3/r3-fig-42.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973832/brandhub-screens/r3-screen-3-4-20.png",
     "imageWidth": 1803,
     "imageHeight": 858,
     "actors": [
@@ -3287,7 +3287,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Apply Workspace Template",
     "caption": "Figure 43 - Apply Workspace Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374195/brandhub-docs-portal/report3/r3-fig-43.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973834/brandhub-screens/r3-screen-3-4-21.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -3387,7 +3387,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Delete Workspace Template",
     "caption": "Figure 44 - Delete Workspace Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374196/brandhub-docs-portal/report3/r3-fig-44.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973836/brandhub-screens/r3-screen-3-4-22.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -3482,7 +3482,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Workspace Members",
     "caption": "Figure 45 - View Workspace Members",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374196/brandhub-docs-portal/report3/r3-fig-45.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973838/brandhub-screens/r3-screen-3-4-23.png",
     "imageWidth": 1869,
     "imageHeight": 900,
     "actors": [
@@ -3578,7 +3578,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Add Workspace Member",
     "caption": "Figure 46 - Add Workspace Member",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374196/brandhub-docs-portal/report3/r3-fig-46.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973840/brandhub-screens/r3-screen-3-4-24.png",
     "imageWidth": 1871,
     "imageHeight": 900,
     "actors": [
@@ -3679,7 +3679,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Workspace Member Role",
     "caption": "Figure 47 - Update Workspace Member Role",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374196/brandhub-docs-portal/report3/r3-fig-47.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973843/brandhub-screens/r3-screen-3-4-25.png",
     "imageWidth": 1870,
     "imageHeight": 899,
     "actors": [
@@ -3774,7 +3774,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Remove Workspace Member",
     "caption": "Figure 48 - Remove Workspace Member",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-48.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973845/brandhub-screens/r3-screen-3-4-26.png",
     "imageWidth": 1869,
     "imageHeight": 901,
     "actors": [
@@ -3874,7 +3874,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create Media Package",
     "caption": "Figure 49 - Create Media Package",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-49.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973847/brandhub-screens/r3-screen-3-5-1.png",
     "imageWidth": 1917,
     "imageHeight": 863,
     "actors": [
@@ -3967,7 +3967,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Template Media Package",
     "caption": "Figure 50 - View Template Media Package",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-50.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973849/brandhub-screens/r3-screen-3-5-2.png",
     "imageWidth": 1917,
     "imageHeight": 867,
     "actors": [
@@ -4062,7 +4062,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Request Media Package",
     "caption": "Figure 51 - Request Media Package",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-51.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973851/brandhub-screens/r3-screen-3-5-3.png",
     "imageWidth": 1917,
     "imageHeight": 866,
     "actors": [
@@ -4158,7 +4158,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Approve Media Package",
     "caption": "Figure 52 - Approve Media Package",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-52.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973854/brandhub-screens/r3-screen-3-5-4.png",
     "imageWidth": 1917,
     "imageHeight": 868,
     "actors": [
@@ -4253,7 +4253,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create Media Campaign",
     "caption": "Figure 53 - Create Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-53.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973856/brandhub-screens/r3-screen-3-5-5.png",
     "imageWidth": 1917,
     "imageHeight": 868,
     "actors": [
@@ -4354,7 +4354,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Media Campaign",
     "caption": "Figure 54 - View Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-54.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973858/brandhub-screens/r3-screen-3-5-6.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -4454,7 +4454,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Media Campaign",
     "caption": "Figure 55 - Update Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374198/brandhub-docs-portal/report3/r3-fig-55.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973861/brandhub-screens/r3-screen-3-5-7.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -4550,7 +4550,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Approve Media Campaign",
     "caption": "Figure 56 - Approve Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374198/brandhub-docs-portal/report3/r3-fig-56.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973862/brandhub-screens/r3-screen-3-5-8.png",
     "imageWidth": 1917,
     "imageHeight": 867,
     "actors": [
@@ -4645,7 +4645,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Complete Media Campaign",
     "caption": "Figure 57 - Complete Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374198/brandhub-docs-portal/report3/r3-fig-57.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973864/brandhub-screens/r3-screen-3-5-9.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -4739,7 +4739,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create Content Request",
     "caption": "Figure 58 - Create Content Request",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374199/brandhub-docs-portal/report3/r3-fig-58.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973867/brandhub-screens/r3-screen-3-5-10.png",
     "imageWidth": 1917,
     "imageHeight": 871,
     "actors": [
@@ -4833,7 +4833,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Track Request Status",
     "caption": "Figure 59 - Track Request Status",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374199/brandhub-docs-portal/report3/r3-fig-59.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973869/brandhub-screens/r3-screen-3-5-11.png",
     "imageWidth": 1917,
     "imageHeight": 867,
     "actors": [
@@ -4929,7 +4929,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Request",
     "caption": "Figure 60 - Update Request",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374199/brandhub-docs-portal/report3/r3-fig-60.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973871/brandhub-screens/r3-screen-3-5-12.png",
     "imageWidth": 1917,
     "imageHeight": 867,
     "actors": [
@@ -5023,7 +5023,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Cancel Request",
     "caption": "Figure 61 - Cancel Request",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-61.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973873/brandhub-screens/r3-screen-3-5-13.png",
     "imageWidth": 1917,
     "imageHeight": 867,
     "actors": [
@@ -5118,7 +5118,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Identify Task Detail",
     "caption": "Figure 62 - Identify Task Detail",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-62.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973876/brandhub-screens/r3-screen-3-6-1.png",
     "imageWidth": 1804,
     "imageHeight": 863,
     "actors": [
@@ -5212,7 +5212,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Assign Task to Creator",
     "caption": "Figure 63 - Assign Task to Creator",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-63.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973878/brandhub-screens/r3-screen-3-6-2.png",
     "imageWidth": 1804,
     "imageHeight": 863,
     "actors": [
@@ -5311,7 +5311,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Add Comments on Task",
     "caption": "Figure 64 - Add Comments on Task",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-64.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973880/brandhub-screens/r3-screen-3-6-3.png",
     "imageWidth": 1803,
     "imageHeight": 1127,
     "actors": [
@@ -5410,7 +5410,7 @@
     "category": "Screen Layout (SRS)",
     "title": "List Task View",
     "caption": "Figure 65 - List Task View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-65.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973882/brandhub-screens/r3-screen-3-6-4.png",
     "imageWidth": 1804,
     "imageHeight": 863,
     "actors": [
@@ -5516,7 +5516,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Calendar Task View",
     "caption": "Figure 66 - Calendar Task View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374201/brandhub-docs-portal/report3/r3-fig-66.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973884/brandhub-screens/r3-screen-3-6-5.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -5624,7 +5624,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Gantt Timeline Task View",
     "caption": "Figure 67 - Gantt Timeline Task View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374201/brandhub-docs-portal/report3/r3-fig-67.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973886/brandhub-screens/r3-screen-3-6-6.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -5725,7 +5725,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Kanban Board Task View",
     "caption": "Figure 68 - Kanban Board Task View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374201/brandhub-docs-portal/report3/r3-fig-68.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973888/brandhub-screens/r3-screen-3-6-7.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -5828,7 +5828,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Task Filter",
     "caption": "Figure 69 - View Task Filter",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374201/brandhub-docs-portal/report3/r3-fig-69.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973891/brandhub-screens/r3-screen-3-6-8.png",
     "imageWidth": 1804,
     "imageHeight": 863,
     "actors": [
@@ -5925,7 +5925,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Approval Sequence (Creator -> Manager -> Client)",
     "caption": "Figure 70 - Approval Sequence (Creator -> Manager -> Client)",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374202/brandhub-docs-portal/report3/r3-fig-70.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973893/brandhub-screens/r3-screen-3-6-9.png",
     "imageWidth": 1804,
     "imageHeight": 863,
     "actors": [
@@ -6027,7 +6027,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Content Writing View",
     "caption": "Figure 71 - Content Writing View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374202/brandhub-docs-portal/report3/r3-fig-71.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973895/brandhub-screens/r3-screen-3-6-10.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -6122,7 +6122,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Material Repository",
     "caption": "Figure 72 - View Material Repository",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-72.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973897/brandhub-screens/r3-screen-3-6-11.png",
     "imageWidth": 1804,
     "imageHeight": 863,
     "actors": [
@@ -6217,7 +6217,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Add Material Repository",
     "caption": "Figure 73 - Add Material Repository",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374202/brandhub-docs-portal/report3/r3-fig-73.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973899/brandhub-screens/r3-screen-3-6-12.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -6320,7 +6320,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Material Repository",
     "caption": "Figure 74 - Update Material Repository",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-74.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973901/brandhub-screens/r3-screen-3-6-13.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -6414,7 +6414,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Remove Material Repository",
     "caption": "Figure 75 - Remove Material Repository",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-75.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973903/brandhub-screens/r3-screen-3-6-14.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -6510,7 +6510,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Connect Google Drive Storage",
     "caption": "Figure 76 - Connect Google Drive Storage",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-76.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973905/brandhub-screens/r3-screen-3-6-15.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -6605,7 +6605,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Sync Material from Google Drive",
     "caption": "Figure 77 - Sync Material from Google Drive",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374203/brandhub-docs-portal/report3/r3-fig-77.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973908/brandhub-screens/r3-screen-3-6-16.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -6706,7 +6706,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Disconnect Google Drive Storage",
     "caption": "Figure 78 - Disconnect Google Drive Storage",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374204/brandhub-docs-portal/report3/r3-fig-78.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973910/brandhub-screens/r3-screen-3-6-17.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -6801,7 +6801,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Apply Watermark",
     "caption": "Figure 79 - Apply Watermark",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374204/brandhub-docs-portal/report3/r3-fig-79.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973912/brandhub-screens/r3-screen-3-6-18.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -6896,7 +6896,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Download Material",
     "caption": "Figure 80 - Download Material",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374204/brandhub-docs-portal/report3/r3-fig-80.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973914/brandhub-screens/r3-screen-3-6-19.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -6992,7 +6992,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Apply Hashtag",
     "caption": "Figure 81 - Apply Hashtag",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-81.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973916/brandhub-screens/r3-screen-3-6-20.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7086,7 +7086,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Hashtag Collection",
     "caption": "Figure 82 - View Hashtag Collection",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-82.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973919/brandhub-screens/r3-screen-3-6-21.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7182,7 +7182,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Add Hashtag Collection",
     "caption": "Figure 83 - Add Hashtag Collection",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-83.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973921/brandhub-screens/r3-screen-3-6-22.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7277,7 +7277,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Hashtag Collection",
     "caption": "Figure 84 - Update Hashtag Collection",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-84.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973924/brandhub-screens/r3-screen-3-6-23.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7371,7 +7371,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Remove Hashtag Collection",
     "caption": "Figure 85 - Remove Hashtag Collection",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374205/brandhub-docs-portal/report3/r3-fig-85.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973926/brandhub-screens/r3-screen-3-6-24.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7467,7 +7467,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create Survey",
     "caption": "Figure 86 - Create Survey",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374206/brandhub-docs-portal/report3/r3-fig-86.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973928/brandhub-screens/r3-screen-3-6-25.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7561,7 +7561,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Survey Analysis",
     "caption": "Figure 87 - View Survey Analysis",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374206/brandhub-docs-portal/report3/r3-fig-87.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973931/brandhub-screens/r3-screen-3-6-26.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7655,7 +7655,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Generate Meeting Link",
     "caption": "Figure 88 - Generate Meeting Link",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374206/brandhub-docs-portal/report3/r3-fig-88.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973933/brandhub-screens/r3-screen-3-6-27.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7755,7 +7755,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Mail Template",
     "caption": "Figure 89 - View Mail Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374207/brandhub-docs-portal/report3/r3-fig-89.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973936/brandhub-screens/r3-screen-3-6-28.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7849,7 +7849,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create Mail Template",
     "caption": "Figure 90 - Create Mail Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374206/brandhub-docs-portal/report3/r3-fig-90.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973938/brandhub-screens/r3-screen-3-6-29.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -7943,7 +7943,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Mail Template",
     "caption": "Figure 91 - Update Mail Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374207/brandhub-docs-portal/report3/r3-fig-91.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973940/brandhub-screens/r3-screen-3-6-30.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -8037,7 +8037,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Delete Mail Template",
     "caption": "Figure 92 - Delete Mail Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374207/brandhub-docs-portal/report3/r3-fig-92.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973943/brandhub-screens/r3-screen-3-6-31.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -8132,7 +8132,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Send Email via Template",
     "caption": "Figure 93 - Send Email via Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374208/brandhub-docs-portal/report3/r3-fig-93.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973945/brandhub-screens/r3-screen-3-6-32.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -8229,7 +8229,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Check Compliance Content",
     "caption": "Figure 94 - Check Compliance Content",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374208/brandhub-docs-portal/report3/r3-fig-94.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973947/brandhub-screens/r3-screen-3-6-33.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -8324,7 +8324,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Content History",
     "caption": "Figure 95 - View Content History",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-95.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973949/brandhub-screens/r3-screen-3-6-34.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -8419,7 +8419,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Chat Realtime",
     "caption": "Figure 96 - Chat Realtime",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374208/brandhub-docs-portal/report3/r3-fig-96.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973952/brandhub-screens/r3-screen-3-6-35.png",
     "imageWidth": 1917,
     "imageHeight": 866,
     "actors": [
@@ -8515,7 +8515,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Trending Topics Suggestions",
     "caption": "Figure 97 - View Trending Topics Suggestions",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-97.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973954/brandhub-screens/r3-screen-3-7-1.png",
     "imageWidth": 1440,
     "imageHeight": 1643,
     "actors": [
@@ -8604,7 +8604,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View AI Trend Knowledge Graph",
     "caption": "Figure 98 - View AI Trend Knowledge Graph",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-98.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973956/brandhub-screens/r3-screen-3-7-2.png",
     "imageWidth": 1803,
     "imageHeight": 1127,
     "actors": [
@@ -8693,7 +8693,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Brand Knowledge Documents",
     "caption": "Figure 99 - View Brand Knowledge Documents",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-99.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973958/brandhub-screens/r3-screen-3-7-3.png",
     "imageWidth": 1801,
     "imageHeight": 1126,
     "actors": [
@@ -8788,7 +8788,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Upload Brand Knowledge Document",
     "caption": "Figure 100 - Upload Brand Knowledge Document",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-100.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973960/brandhub-screens/r3-screen-3-7-4.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -8882,7 +8882,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Delete Brand Knowledge Document",
     "caption": "Figure 101 - Delete Brand Knowledge Document",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374209/brandhub-docs-portal/report3/r3-fig-101.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973962/brandhub-screens/r3-screen-3-7-5.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -8977,7 +8977,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Generate Caption",
     "caption": "Figure 102 - Generate Caption",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374210/brandhub-docs-portal/report3/r3-fig-102.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973965/brandhub-screens/r3-screen-3-7-6.png",
     "imageWidth": 1917,
     "imageHeight": 867,
     "actors": [
@@ -9084,7 +9084,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Generate Ambassador",
     "caption": "Figure 103 - Generate Ambassador",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-103.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973967/brandhub-screens/r3-screen-3-7-7.png",
     "imageWidth": 1917,
     "imageHeight": 868,
     "actors": [
@@ -9191,7 +9191,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Image Style Template",
     "caption": "Figure 104 - View Image Style Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-104.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973969/brandhub-screens/r3-screen-3-7-8.png",
     "imageWidth": 1804,
     "imageHeight": 863,
     "actors": [
@@ -9280,7 +9280,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Generate Image",
     "caption": "Figure 105 - Generate Image",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-105.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973971/brandhub-screens/r3-screen-3-7-9.png",
     "imageWidth": 1917,
     "imageHeight": 867,
     "actors": [
@@ -9392,7 +9392,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Video Style Template",
     "caption": "Figure 106 - View Video Style Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-106.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973974/brandhub-screens/r3-screen-3-7-10.png",
     "imageWidth": 1440,
     "imageHeight": 1090,
     "actors": [
@@ -9481,7 +9481,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Generate Video",
     "caption": "Figure 107 - Generate Video",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374212/brandhub-docs-portal/report3/r3-fig-107.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973976/brandhub-screens/r3-screen-3-7-11.png",
     "imageWidth": 1917,
     "imageHeight": 863,
     "actors": [
@@ -9593,7 +9593,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Export File",
     "caption": "Figure 108 - Export File",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374212/brandhub-docs-portal/report3/r3-fig-108.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973979/brandhub-screens/r3-screen-3-7-12.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -9687,7 +9687,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Crawl Schedule Config",
     "caption": "Figure 109 - Crawl Schedule Config",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374211/brandhub-docs-portal/report3/r3-fig-109.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973981/brandhub-screens/r3-screen-3-7-13.png",
     "imageWidth": 1440,
     "imageHeight": 1184,
     "actors": [
@@ -9785,7 +9785,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Suggest Hashtag Trend",
     "caption": "Figure 110 - Suggest Hashtag Trend",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374212/brandhub-docs-portal/report3/r3-fig-110.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973983/brandhub-screens/r3-screen-3-7-14.png",
     "imageWidth": 1803,
     "imageHeight": 1127,
     "actors": [
@@ -9878,7 +9878,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Collaborator Directory",
     "caption": "Figure 111 - View Collaborator Directory",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374212/brandhub-docs-portal/report3/r3-fig-111.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973985/brandhub-screens/r3-screen-3-7-15.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -9972,7 +9972,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create Collaborator Profile",
     "caption": "Figure 112 - Create Collaborator Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374213/brandhub-docs-portal/report3/r3-fig-112.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973987/brandhub-screens/r3-screen-3-7-16.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -10067,7 +10067,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update Collaborator Profile",
     "caption": "Figure 113 - Update Collaborator Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374213/brandhub-docs-portal/report3/r3-fig-113.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973989/brandhub-screens/r3-screen-3-7-17.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -10157,7 +10157,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Remove Collaborator Profile",
     "caption": "Figure 114 - Remove Collaborator Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374213/brandhub-docs-portal/report3/r3-fig-114.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973991/brandhub-screens/r3-screen-3-7-18.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -10253,7 +10253,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Recommend Collaborator",
     "caption": "Figure 115 - Recommend Collaborator",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374214/brandhub-docs-portal/report3/r3-fig-115.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973994/brandhub-screens/r3-screen-3-7-19.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -10347,7 +10347,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Connect Social Account",
     "caption": "Figure 116 - Connect Social Account",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374214/brandhub-docs-portal/report3/r3-fig-116.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973996/brandhub-screens/r3-screen-3-8-1.png",
     "imageWidth": 1902,
     "imageHeight": 831,
     "actors": [
@@ -10443,7 +10443,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Disconnect Account",
     "caption": "Figure 117 - Disconnect Account",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374214/brandhub-docs-portal/report3/r3-fig-117.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973998/brandhub-screens/r3-screen-3-8-2.png",
     "imageWidth": 1899,
     "imageHeight": 832,
     "actors": [
@@ -10538,7 +10538,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Dashboard Post",
     "caption": "Figure 118 - View Dashboard Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374215/brandhub-docs-portal/report3/r3-fig-118.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974001/brandhub-screens/r3-screen-3-8-3.png",
     "imageWidth": 1906,
     "imageHeight": 830,
     "actors": [
@@ -10634,7 +10634,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Posted Detail",
     "caption": "Figure 119 - View Posted Detail",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374215/brandhub-docs-portal/report3/r3-fig-119.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974004/brandhub-screens/r3-screen-3-8-4.png",
     "imageWidth": 1911,
     "imageHeight": 826,
     "actors": [
@@ -10730,7 +10730,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Preview Post",
     "caption": "Figure 120 - Preview Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374215/brandhub-docs-portal/report3/r3-fig-120.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974006/brandhub-screens/r3-screen-3-8-5.png",
     "imageWidth": 1906,
     "imageHeight": 828,
     "actors": [
@@ -10820,7 +10820,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Schedule Platform Post",
     "caption": "Figure 121 - Schedule Platform Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374215/brandhub-docs-portal/report3/r3-fig-121.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974008/brandhub-screens/r3-screen-3-8-6.png",
     "imageWidth": 1911,
     "imageHeight": 824,
     "actors": [
@@ -10936,7 +10936,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Track Post Status",
     "caption": "Figure 122 - Track Post Status",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374216/brandhub-docs-portal/report3/r3-fig-122.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974011/brandhub-screens/r3-screen-3-8-7.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -11032,7 +11032,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Publish Facebook Post",
     "caption": "Figure 123 - Publish Facebook Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374216/brandhub-docs-portal/report3/r3-fig-123.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974013/brandhub-screens/r3-screen-3-8-8.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -11142,7 +11142,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Publish Facebook Story",
     "caption": "Figure 124 - Publish Facebook Story",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374216/brandhub-docs-portal/report3/r3-fig-124.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974015/brandhub-screens/r3-screen-3-8-9.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -11253,7 +11253,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Publish Facebook Reels",
     "caption": "Figure 125 - Publish Facebook Reels",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374216/brandhub-docs-portal/report3/r3-fig-125.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974017/brandhub-screens/r3-screen-3-8-10.png",
     "imageWidth": 1802,
     "imageHeight": 863,
     "actors": [
@@ -11363,7 +11363,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Publish Instagram Post",
     "caption": "Figure 126 - Publish Instagram Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374217/brandhub-docs-portal/report3/r3-fig-126.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974020/brandhub-screens/r3-screen-3-8-11.png",
     "imageWidth": 1802,
     "imageHeight": 863,
     "actors": [
@@ -11474,7 +11474,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Publish Instagram Reels",
     "caption": "Figure 127 - Publish Instagram Reels",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374217/brandhub-docs-portal/report3/r3-fig-127.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974022/brandhub-screens/r3-screen-3-8-12.png",
     "imageWidth": 1802,
     "imageHeight": 863,
     "actors": [
@@ -11584,7 +11584,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Publish Instagram Story",
     "caption": "Figure 128 - Publish Instagram Story",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-128.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974025/brandhub-screens/r3-screen-3-8-13.png",
     "imageWidth": 1802,
     "imageHeight": 863,
     "actors": [
@@ -11695,7 +11695,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Publish TikTok Video",
     "caption": "Figure 129 - Publish TikTok Video",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-129.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974027/brandhub-screens/r3-screen-3-8-14.png",
     "imageWidth": 1803,
     "imageHeight": 1127,
     "actors": [
@@ -11806,7 +11806,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Publish Threads Post",
     "caption": "Figure 130 - Publish Threads Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374217/brandhub-docs-portal/report3/r3-fig-130.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974030/brandhub-screens/r3-screen-3-8-15.png",
     "imageWidth": 1802,
     "imageHeight": 1127,
     "actors": [
@@ -11917,7 +11917,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Upgrade Plan",
     "caption": "Figure 131 - Upgrade Plan",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374217/brandhub-docs-portal/report3/r3-fig-131.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974032/brandhub-screens/r3-screen-3-9-1.png",
     "imageWidth": 1803,
     "imageHeight": 1127,
     "actors": [
@@ -12017,14 +12017,14 @@
     "category": "Screen Layout (SRS)",
     "title": "Make Payment (SePay)",
     "caption": "Figure 132 - Make Payment (SePay)",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-132.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974035/brandhub-screens/r3-screen-3-9-2.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
       "Owner"
     ],
-    "summary": "Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay / PayOS. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
-    "viSummary": "Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay / PayOS. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
+    "summary": "Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
+    "viSummary": "Thực hiện thanh toán đơn hàng nâng cấp gói dịch vụ (3.9.1) hoặc mua thêm điểm AI Credit (3.9.5) bằng cách quét mã chuyển khoản ngân hàng VietQR qua cổng SePay. Ngay khi chuyển khoản xong, hệ thống tự động xác nhận và kích hoạt quyền lợi ngay lập tức.",
     "components": [
       {
         "name": "Bố cục giao diện màn hình",
@@ -12124,7 +12124,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Invoice History",
     "caption": "Figure 133 - View Invoice History",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-133.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974037/brandhub-screens/r3-screen-3-9-3.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -12217,7 +12217,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View AI Credit Tracking",
     "caption": "Figure 134 - View AI Credit Tracking",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374218/brandhub-docs-portal/report3/r3-fig-134.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974039/brandhub-screens/r3-screen-3-9-4.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -12312,7 +12312,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Buy Credit",
     "caption": "Figure 135 - Buy Credit",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374219/brandhub-docs-portal/report3/r3-fig-135.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974041/brandhub-screens/r3-screen-3-9-5.png",
     "imageWidth": 1803,
     "imageHeight": 1127,
     "actors": [
@@ -12412,7 +12412,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Set Credit",
     "caption": "Figure 136 - Set Credit",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374219/brandhub-docs-portal/report3/r3-fig-136.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974043/brandhub-screens/r3-screen-3-9-6.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -12511,7 +12511,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Push Notification",
     "caption": "Figure 137 - Push Notification",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374219/brandhub-docs-portal/report3/r3-fig-137.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974045/brandhub-screens/r3-screen-3-10-1.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -12606,7 +12606,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Platform Statistics Overview",
     "caption": "Figure 138 - Platform Statistics Overview",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374220/brandhub-docs-portal/report3/r3-fig-138.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974047/brandhub-screens/r3-screen-3-10-2.png",
     "imageWidth": 1440,
     "imageHeight": 1595,
     "actors": [
@@ -12700,7 +12700,7 @@
     "category": "Screen Layout (SRS)",
     "title": "System Health Monitoring",
     "caption": "Figure 139 - System Health Monitoring",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374219/brandhub-docs-portal/report3/r3-fig-139.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974049/brandhub-screens/r3-screen-3-10-3.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -12793,7 +12793,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Content Moderation Queue",
     "caption": "Figure 140 - Content Moderation Queue",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-140.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974050/brandhub-screens/r3-screen-3-10-4.png",
     "imageWidth": 1404,
     "imageHeight": 2048,
     "actors": [
@@ -12897,7 +12897,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update User Violation Status",
     "caption": "Figure 141 - Update User Violation Status",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374220/brandhub-docs-portal/report3/r3-fig-141.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974052/brandhub-screens/r3-screen-3-10-5.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -12996,7 +12996,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View User",
     "caption": "Figure 142 - View User",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-142.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974055/brandhub-screens/r3-screen-3-10-6.png",
     "imageWidth": 1440,
     "imageHeight": 1926,
     "actors": [
@@ -13084,7 +13084,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Create User",
     "caption": "Figure 143 - Create User",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-143.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974057/brandhub-screens/r3-screen-3-10-7.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -13185,7 +13185,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update User",
     "caption": "Figure 144 - Update User",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-144.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974059/brandhub-screens/r3-screen-3-10-8.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -13290,7 +13290,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Deactivate User",
     "caption": "Figure 145 - Deactivate User",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-145.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974061/brandhub-screens/r3-screen-3-10-9.png",
     "imageWidth": 1440,
     "imageHeight": 900,
     "actors": [
@@ -13395,7 +13395,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View AI Credit Price List",
     "caption": "Figure 146 - View AI Credit Price List",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-146.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974062/brandhub-screens/r3-screen-3-10-10.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -13494,7 +13494,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Update AI Credit Price",
     "caption": "Figure 147 - Update AI Credit Price",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-147.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974065/brandhub-screens/r3-screen-3-10-11.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -13598,7 +13598,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Import AI Credit Price CSV",
     "caption": "Figure 148 - Import AI Credit Price CSV",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-148.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974067/brandhub-screens/r3-screen-3-10-12.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [
@@ -13698,7 +13698,7 @@
     "category": "Screen Layout (SRS)",
     "title": "View Revenue Dashboard",
     "caption": "Figure 149 - View Revenue Dashboard",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374222/brandhub-docs-portal/report3/r3-fig-149.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974069/brandhub-screens/r3-screen-3-10-13.png",
     "imageWidth": 1440,
     "imageHeight": 1878,
     "actors": [
@@ -13796,7 +13796,7 @@
     "category": "Screen Layout (SRS)",
     "title": "Export Report File PDF",
     "caption": "Figure 150 - Export Report File PDF",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374222/brandhub-docs-portal/report3/r3-fig-150.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974071/brandhub-screens/r3-screen-3-10-14.png",
     "imageWidth": 1920,
     "imageHeight": 1080,
     "actors": [

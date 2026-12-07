@@ -7,7 +7,7 @@
     "totalUseCases": 141,
     "totalBusinessRules": 65,
     "totalMessages": 60,
-    "totalFigures": 312,
+    "totalFigures": 331,
     "canonicalRoles": [
       "Guest",
       "Owner",
@@ -22,7 +22,7 @@
       "TikTok",
       "Threads"
     ],
-    "paymentGateway": "SePay / PayOS (VietQR)"
+    "paymentGateway": "SePay (VietQR)"
   },
   "reports": [
     {
@@ -30,8 +30,8 @@
       "code": "Report 1",
       "title": "Project Introduction",
       "fileName": "Report1_Project Introduction.docx",
-      "description": "Giới thiệu bối cảnh thực tế của các Agency truyền thông, so sánh ưu/nhược điểm của các công cụ hiện có (Hootsuite, Buffer, Jira, Notion) và xác định phạm vi 9 phân hệ của nền tảng BrandHub.",
-      "figureCount": 5
+      "description": "Bối cảnh thị trường, bằng chứng vận hành thực tế, phân tích 3 đối thủ quốc tế (Hootsuite, Atlassian Jira, Planable), 3 vòng tham vấn chuyên môn và phạm vi hệ sinh thái FE-01–FE-36.",
+      "figureCount": 9
     },
     {
       "id": "report2",
@@ -39,7 +39,7 @@
       "title": "Project Management Plan",
       "fileName": "Report2_Project Management Plan.docx",
       "description": "Kế hoạch triển khai dự án: cấu trúc phân rã công việc (WBS), quy trình làm việc Agile-Scrum theo từng Sprint 2 tuần, 5 bước kiểm thử chất lượng phần mềm và cách quản lý mã nguồn trên GitHub.",
-      "figureCount": 7
+      "figureCount": 5
     },
     {
       "id": "report3",
@@ -54,8 +54,8 @@
       "code": "Report 4",
       "title": "Software Design Document (SDD - UML Models)",
       "fileName": "Report4_Software Design Document.docx / BrandHub-Master-All-In-One.vpp",
-      "description": "Tài liệu thiết kế phần mềm (SDD): gồm 9 sơ đồ lớp (Class Diagram) theo từng phân hệ và 141 sơ đồ tuần tự (Sequence Diagram) mô tả luồng xử lý chi tiết của từng chức năng.",
-      "figureCount": 150
+      "description": "Thiết kế kiến trúc hệ thống, mô hình gói (Package Diagrams), Polyglot DB (PostgreSQL 17 + MongoDB 7 ERDs), 9 Class Diagrams và 141 Sequence Diagrams.",
+      "figureCount": 167
     }
   ],
   "domains": [
@@ -105,7 +105,7 @@
       "code": "3.9",
       "title": "Subscription & Billing",
       "frCount": 6,
-      "summary": "Nâng cấp gói dịch vụ của Agency, thanh toán tự động bằng mã VietQR (qua cổng SePay / PayOS), xem lịch sử hóa đơn, mua thêm và phân bổ hạn mức điểm AI Credit cho từng dự án."
+      "summary": "Nâng cấp gói dịch vụ của Agency, thanh toán tự động bằng mã VietQR (qua cổng SePay), xem lịch sử hóa đơn, mua thêm và phân bổ hạn mức điểm AI Credit cho từng dự án."
     },
     {
       "code": "3.10",

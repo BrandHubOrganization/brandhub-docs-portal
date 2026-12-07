@@ -64,9 +64,9 @@
       "Tạo gói dịch vụ truyền thông thành công và hiển thị thông báo MSG31.",
       "Hệ thống lưu và cập nhật: Mã gói dịch vụ truyền thông, người tạo (Owner) và trạng thái kích hoạt trong danh mục Agency (BR-25)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-49.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374237/brandhub-docs-portal/report4/seq-3_5_1.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973847/brandhub-screens/r3-screen-3-5-1.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.1_-_Create_Media_Package_14e8559d.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.2",
@@ -135,9 +135,9 @@
       "Hiển thị danh sách các gói truyền thông mẫu và chi tiết quyền lợi của từng gói.",
       "Hệ thống lưu và cập nhật: Danh sách gói truyền thông mẫu, cơ cấu hạng mục bàn giao và bảng giá tham khảo (BR-25)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-50.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374237/brandhub-docs-portal/report4/seq-3_5_2.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973849/brandhub-screens/r3-screen-3-5-2.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.2_-_View_Template_Media_Package_7ab8ead1.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.3",
@@ -206,9 +206,9 @@
       "Ghi nhận đề xuất điều chỉnh gói truyền thông thành công và hiển thị thông báo MSG31.",
       "Hệ thống lưu và cập nhật: Lưu lịch sử vòng đàm phán, chuyển trạng thái gói sang Đang đàm phán (NEGOTIATING - BR-26) và thông báo cho đối tác."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-51.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374237/brandhub-docs-portal/report4/seq-3_5_3.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973851/brandhub-screens/r3-screen-3-5-3.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.3_-_Request_Media_Package_fc19d35e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.4",
@@ -277,9 +277,9 @@
       "Phê duyệt chốt gói truyền thông thành công (MSG31), mở khóa bước lập Kế hoạch Chiến dịch chi tiết.",
       "Hệ thống lưu và cập nhật: Trạng thái xác nhận của 2 bên, thời điểm phê duyệt và khóa gói ở trạng thái APPROVED (BR-26, BR-27)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-52.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374238/brandhub-docs-portal/report4/seq-3_5_4.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973854/brandhub-screens/r3-screen-3-5-4.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590018/brandhub-vpp-ultrahd/3.5.4_-_Approve_Media_Package_1efbf4b9.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.5",
@@ -354,9 +354,9 @@
       "Tạo bản Kế hoạch Chiến dịch Truyền thông thành công và hiển thị thông báo MSG32.",
       "Hệ thống lưu và cập nhật: Mã chiến dịch, phiên bản kế hoạch v1 (BR-28), quy đổi thời gian theo múi giờ Workspace (BR-22) và trạng thái Chờ duyệt (PENDING_APPROVAL)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-53.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374238/brandhub-docs-portal/report4/seq-3_5_5.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973856/brandhub-screens/r3-screen-3-5-5.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590018/brandhub-vpp-ultrahd/3.5.5_-_Create_Media_Campaign_6df724da.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.6",
@@ -430,9 +430,9 @@
       "Hiển thị đầy đủ nội dung Kế hoạch Chiến dịch Truyền thông.",
       "Hệ thống lưu và cập nhật: Thông tin chiến dịch, gói truyền thông gốc, danh sách hạng mục và lịch sử phiên bản (BR-28)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374197/brandhub-docs-portal/report3/r3-fig-54.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374237/brandhub-docs-portal/report4/seq-3_5_6.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973858/brandhub-screens/r3-screen-3-5-6.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590018/brandhub-vpp-ultrahd/3.5.6_-_View_Media_Campaign_6dccf28c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.7",
@@ -502,9 +502,9 @@
       "Lưu cập nhật kế hoạch chiến dịch thành công và hiển thị thông báo MSG32.",
       "Hệ thống lưu và cập nhật: Tạo bản chụp phiên bản mới (Version snapshot - BR-28), người cập nhật và thời gian sửa."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374198/brandhub-docs-portal/report3/r3-fig-55.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374238/brandhub-docs-portal/report4/seq-3_5_7.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973861/brandhub-screens/r3-screen-3-5-7.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590019/brandhub-vpp-ultrahd/3.5.7_-_Update_Media_Campaign_6e8bc569.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.8",
@@ -573,9 +573,9 @@
       "Chiến dịch chính thức kích hoạt, toàn bộ đầu việc được đẩy vào bảng Task của Workspace và hiển thị thông báo MSG33.",
       "Hệ thống lưu và cập nhật: Chuyển trạng thái chiến dịch sang IN_PROGRESS và tự động khởi tạo danh sách Task trong Backlog của Workspace (BR-29)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374198/brandhub-docs-portal/report3/r3-fig-56.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374239/brandhub-docs-portal/report4/seq-3_5_8.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973862/brandhub-screens/r3-screen-3-5-8.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590019/brandhub-vpp-ultrahd/3.5.8_-_Approve_Media_Campaign_109bddc1.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.9",
@@ -643,9 +643,9 @@
       "Đóng chiến dịch thành công và hiển thị thông báo MSG34.",
       "Hệ thống lưu và cập nhật: Chuyển trạng thái chiến dịch sang COMPLETED, ghi nhận thời gian hoàn tất và đóng các yêu cầu phát sinh còn treo (BR-30)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374198/brandhub-docs-portal/report3/r3-fig-57.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374238/brandhub-docs-portal/report4/seq-3_5_9.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973864/brandhub-screens/r3-screen-3-5-9.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590019/brandhub-vpp-ultrahd/3.5.9_-_Complete_Media_Campaign_437f5b0c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.10",
@@ -713,9 +713,9 @@
       "Tạo yêu cầu nội dung phát sinh thành công và hiển thị thông báo MSG35.",
       "Hệ thống lưu và cập nhật: Mã yêu cầu phát sinh, người gửi, thời gian tạo và trạng thái khởi tạo Chờ xử lý (PENDING - BR-31)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374199/brandhub-docs-portal/report3/r3-fig-58.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374239/brandhub-docs-portal/report4/seq-3_5_10.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973867/brandhub-screens/r3-screen-3-5-10.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.10_-_Create_Content_Request_aa07cee8.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.11",
@@ -786,9 +786,9 @@
       "Cập nhật trạng thái yêu cầu thành công (hiển thị MSG35) và sinh Task mới nếu được chấp nhận.",
       "Hệ thống lưu và cập nhật: Cập nhật trạng thái yêu cầu và tự động tạo Task mới trong Workspace khi yêu cầu được Chấp nhận (BR-31)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374199/brandhub-docs-portal/report3/r3-fig-59.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374240/brandhub-docs-portal/report4/seq-3_5_11.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973869/brandhub-screens/r3-screen-3-5-11.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.11_-_Track_Request_Status_7d128f11.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.12",
@@ -856,9 +856,9 @@
       "Cập nhật nội dung yêu cầu phát sinh thành công và hiển thị thông báo MSG35.",
       "Hệ thống lưu và cập nhật: Kiểm tra điều kiện trạng thái PENDING (BR-32) và lưu thời gian cập nhật."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374199/brandhub-docs-portal/report3/r3-fig-60.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374240/brandhub-docs-portal/report4/seq-3_5_12.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973871/brandhub-screens/r3-screen-3-5-12.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.12_-_Update_Request_e6b433a6.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   },
   {
     "code": "3.5.13",
@@ -927,8 +927,8 @@
       "Hủy yêu cầu nội dung phát sinh thành công và hiển thị thông báo MSG35.",
       "Hệ thống lưu và cập nhật: Chuyển trạng thái yêu cầu từ PENDING sang CANCELLED (BR-32)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374200/brandhub-docs-portal/report3/r3-fig-61.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374240/brandhub-docs-portal/report4/seq-3_5_13.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374226/brandhub-docs-portal/report4/cd-3_5.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794973873/brandhub-screens/r3-screen-3-5-13.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590018/brandhub-vpp-ultrahd/3.5.13_-_Cancel_Request_9b4467da.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583521/brandhub-vpp-ultrahd/3_5_-_Media_Package_Media_Campaign_Class_Diagram_ab317cf4.png"
   }
 ]

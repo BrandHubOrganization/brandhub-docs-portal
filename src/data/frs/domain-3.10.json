@@ -67,9 +67,9 @@
       "Phát thông báo toàn hệ thống thành công và hiển thị thông báo MSG58.",
       "Hệ thống lưu và cập nhật: Lưu bản ghi thông báo hệ thống, gửi đến các tài khoản mục tiêu và ghi nhật ký Admin (BR-62, BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374219/brandhub-docs-portal/report3/r3-fig-137.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374257/brandhub-docs-portal/report4/seq-3_10_1.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974045/brandhub-screens/r3-screen-3-10-1.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.1_-_Push_Notification_e0ef8050.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.2",
@@ -137,9 +137,9 @@
       "Hiển thị bảng điều khiển thống kê toàn nền tảng cho Admin.",
       "Hệ thống lưu và cập nhật: Số liệu tổng hợp toàn nền tảng về người dùng, Agency, bài đăng, lượt dùng AI và doanh thu (BR-61, BR-62)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374220/brandhub-docs-portal/report3/r3-fig-138.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374257/brandhub-docs-portal/report4/seq-3_10_2.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974047/brandhub-screens/r3-screen-3-10-2.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796588668/brandhub-vpp-ultrahd/3.10.2_-_Platform_Statistics_Overview_d04f6c79.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.3",
@@ -206,9 +206,9 @@
       "Hiển thị bảng giám sát tình trạng kỹ thuật của toàn bộ hệ thống theo thời gian thực.",
       "Hệ thống lưu và cập nhật: Trạng thái sống (UP/DOWN), mức sử dụng CPU, RAM, ổ cứng và độ trễ kết nối của từng dịch vụ (BR-62)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374219/brandhub-docs-portal/report3/r3-fig-139.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374257/brandhub-docs-portal/report4/seq-3_10_3.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974049/brandhub-screens/r3-screen-3-10-3.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796588668/brandhub-vpp-ultrahd/3.10.3_-_System_Health_Monitoring_69842193.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.4",
@@ -287,9 +287,9 @@
       "Xử lý mục kiểm duyệt thành công và hiển thị thông báo MSG58.",
       "Hệ thống lưu và cập nhật: Cập nhật trạng thái kiểm duyệt nội dung (BR-42), liên kết xử lý mức cảnh cáo tài khoản (BR-63) và ghi nhật ký Admin (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-140.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374258/brandhub-docs-portal/report4/seq-3_10_4.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974050/brandhub-screens/r3-screen-3-10-4.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.4_-_Content_Moderation_Queue_d0a9819c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.5",
@@ -363,9 +363,9 @@
       "Cập nhật trạng thái vi phạm của tài khoản thành công và hiển thị thông báo MSG59.",
       "Hệ thống lưu và cập nhật: Tự động quy đổi cấp độ cảnh cáo (3 Vàng -> 1 Cam -> Gắn cờ FLAGGED -> Tạm khóa 30 ngày theo BR-63) và lưu nhật ký kiểm toán (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374220/brandhub-docs-portal/report3/r3-fig-141.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374258/brandhub-docs-portal/report4/seq-3_10_5.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974052/brandhub-screens/r3-screen-3-10-5.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.5_-_Update_User_Violation_Status_a4b77e32.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.6",
@@ -427,9 +427,9 @@
       "Hiển thị bảng danh sách người dùng toàn hệ thống cho Admin.",
       "Hệ thống lưu và cập nhật: Danh sách tài khoản toàn hệ thống, trạng thái bảo mật, số lần cảnh cáo và ngày tạo (BR-62)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-142.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374258/brandhub-docs-portal/report4/seq-3_10_6.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974055/brandhub-screens/r3-screen-3-10-6.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.6_-_View_User_d0edf5ac.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.7",
@@ -504,9 +504,9 @@
       "Tạo tài khoản người dùng mới thành công, gửi email kích hoạt và hiển thị thông báo MSG59.",
       "Hệ thống lưu và cập nhật: Kiểm tra email duy nhất (BR-01), tạo tài khoản, gửi email kích hoạt và lưu nhật ký Admin (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-143.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374258/brandhub-docs-portal/report4/seq-3_10_7.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974057/brandhub-screens/r3-screen-3-10-7.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.7_-_Create_User_5bbc338c.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.8",
@@ -586,9 +586,9 @@
       "Cập nhật thông tin tài khoản người dùng thành công và hiển thị thông báo MSG59.",
       "Hệ thống lưu và cập nhật: Bảo toàn email định danh (BR-11), bảo vệ quyền Admin (BR-62) và lưu nhật ký kiểm toán (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-144.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374259/brandhub-docs-portal/report4/seq-3_10_8.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974059/brandhub-screens/r3-screen-3-10-8.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.8_-_Update_User_e0133c67.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.9",
@@ -668,9 +668,9 @@
       "Tạm khóa tài khoản người dùng thành công và hiển thị thông báo MSG59.",
       "Hệ thống lưu và cập nhật: Chuyển trạng thái tài khoản sang DEACTIVATED (kèm mốc tự mở lại sau 30 ngày - BR-63), thu hồi phiên đăng nhập (BR-05) và ghi nhật ký Admin (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-145.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374259/brandhub-docs-portal/report4/seq-3_10_9.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974061/brandhub-screens/r3-screen-3-10-9.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.9_-_Deactivate_User_af0f71a5.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.10",
@@ -743,9 +743,9 @@
       "Hiển thị bảng đơn giá tiêu hao điểm AI Credit của từng tính năng.",
       "Hệ thống lưu và cập nhật: Danh mục tính năng AI và đơn giá điểm AI Credit hiện hành (BR-64)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-146.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374259/brandhub-docs-portal/report4/seq-3_10_10.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974062/brandhub-screens/r3-screen-3-10-10.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.10_-_View_AI_Credit_Price_List_60cd4e39.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.11",
@@ -823,9 +823,9 @@
       "Cập nhật đơn giá AI Credit thành công và hiển thị thông báo MSG60.",
       "Hệ thống lưu và cập nhật: Cập nhật đơn giá mới cho các lượt gọi AI tiếp theo (BR-48, BR-64) và lưu nhật ký Admin (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-147.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374259/brandhub-docs-portal/report4/seq-3_10_11.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974065/brandhub-screens/r3-screen-3-10-11.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.11_-_Update_AI_Credit_Price_398e3a47.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.12",
@@ -900,9 +900,9 @@
       "Nhập và cập nhật bảng giá AI Credit từ CSV thành công, hiển thị thông báo MSG60.",
       "Hệ thống lưu và cập nhật: Kiểm tra toàn bộ các dòng trong tệp CSV, áp dụng cập nhật đồng bộ toàn bộ bảng giá (BR-64) và lưu nhật ký Admin (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374221/brandhub-docs-portal/report3/r3-fig-148.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374259/brandhub-docs-portal/report4/seq-3_10_12.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974067/brandhub-screens/r3-screen-3-10-12.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.12_-_Import_AI_Credit_Price_CSV_993dd5cd.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.13",
@@ -974,9 +974,9 @@
       "Hiển thị bảng thống kê và biểu đồ phân tích doanh thu toàn nền tảng.",
       "Hệ thống lưu và cập nhật: Tổng hợp dữ liệu hóa đơn đã thanh toán (PAID) từ cổng SePay trên toàn hệ thống (BR-59, BR-61, BR-62)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374222/brandhub-docs-portal/report3/r3-fig-149.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374259/brandhub-docs-portal/report4/seq-3_10_13.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974069/brandhub-screens/r3-screen-3-10-13.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796588668/brandhub-vpp-ultrahd/3.10.13_-_View_Revenue_Dashboard_98f8469e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   },
   {
     "code": "3.10.14",
@@ -1026,8 +1026,8 @@
       "Kết xuất tệp báo cáo PDF thành công, tải về máy tính và hiển thị thông báo MSG60.",
       "Hệ thống lưu và cập nhật: Tổng hợp số liệu báo cáo (BR-61, BR-62), tạo tệp PDF và ghi vết vào nhật ký quản trị (BR-65)."
     ],
-    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374222/brandhub-docs-portal/report3/r3-fig-150.png",
-    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374260/brandhub-docs-portal/report4/seq-3_10_14.png",
-    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374227/brandhub-docs-portal/report4/cd-3_10.png"
+    "screenImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794974071/brandhub-screens/r3-screen-3-10-14.png",
+    "sequenceImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.14_-_Export_Report_File_PDF_6acf5a5e.png",
+    "classDiagramImageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583503/brandhub-vpp-ultrahd/3_10_-_Admin_Functions_Class_Diagram_f16524c2.png"
   }
 ]

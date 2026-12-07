@@ -4,26 +4,26 @@
     "figNum": 1,
     "reportId": "report2",
     "reportName": "Report 2 - Project Management Plan",
-    "section": "1.1 Scope & Estimation",
+    "section": "1.3 Work Breakdown Structure (WBS)",
     "category": "Project Management",
-    "title": "Work Breakdown Structure (WBS) & Estimation",
-    "caption": "Figure 1.1 - Work Breakdown Structure (WBS) & Estimation",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374223/brandhub-docs-portal/report2/r2-fig-1.jpg",
-    "imageWidth": 688,
-    "imageHeight": 389,
+    "title": "BrandHub Work Breakdown Structure (525 man-days)",
+    "caption": "Figure 1 - BrandHub Work Breakdown Structure (525 man-days)",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796586141/brandhub-vpp-ultrahd/R2_BrandHub_Work_Breakdown_Structure_525_man_days.png",
+    "imageWidth": 4980,
+    "imageHeight": 1594,
     "actors": [
       "Owner",
       "Manager",
       "Creator",
       "Admin"
     ],
-    "summary": "Sơ đồ phân rã công việc (WBS) chia nhỏ toàn bộ dự án thành các giai đoạn (Khởi động, Phân tích yêu cầu, Thiết kế, Lập trình, Kiểm thử) và 9 phân hệ chức năng gồm 141 FR.",
-    "viSummary": "Sơ đồ phân rã công việc (WBS) chia nhỏ toàn bộ dự án thành các giai đoạn (Khởi động, Phân tích yêu cầu, Thiết kế, Lập trình, Kiểm thử) và 9 phân hệ chức năng gồm 141 FR.",
+    "summary": "Sơ đồ phân rã công việc (WBS) tổng mức 525 man-days qua 4 giai đoạn triển khai, bám sát 9 phân hệ chức năng gồm 141 FR (3.2.1–3.10.14) và 141 Use Cases (UC-001–UC-141).",
+    "viSummary": "Sơ đồ phân rã công việc (WBS) tổng mức 525 man-days qua 4 giai đoạn triển khai, bám sát 9 phân hệ chức năng gồm 141 FR (3.2.1–3.10.14) và 141 Use Cases (UC-001–UC-141).",
     "components": [
       {
-        "name": "Phân chia theo giai đoạn và phân hệ",
+        "name": "Phân rã 9 Domain & 141 FR",
         "type": "Cấu trúc WBS",
-        "description": "Giúp nhóm 5 thành viên phân bổ rõ trách nhiệm làm tài liệu, thiết kế giao diện, viết code và kiểm thử cho từng phần."
+        "description": "Đồng bộ 1-1 mã FR/UC từ lập kế hoạch tới kiểm thử cho đội ngũ 5 thành viên."
       }
     ]
   },
@@ -34,24 +34,24 @@
     "reportName": "Report 2 - Project Management Plan",
     "section": "2.1 Project Process",
     "category": "Project Management",
-    "title": "Iterative Agile-Scrum Lifecycle",
-    "caption": "Figure 2.1 - Iterative Agile-Scrum Lifecycle",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374224/brandhub-docs-portal/report2/r2-fig-2.png",
-    "imageWidth": 1838,
-    "imageHeight": 678,
+    "title": "Iterative Scrum Development Process and Stage-Iteration Roadmap",
+    "caption": "Figure 2 - Iterative Scrum Development Process and Stage-Iteration Roadmap",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796586214/brandhub-vpp-ultrahd/R2_Iterative_Scrum_Development_Process_and_Stage_Iteration_R.png",
+    "imageWidth": 4884,
+    "imageHeight": 1408,
     "actors": [
       "Owner",
       "Manager",
       "Creator",
       "Admin"
     ],
-    "summary": "Quy trình phát triển phần mềm theo mô hình Agile-Scrum lặp lại qua từng Sprint ngắn (2 tuần/Sprint), giúp nhóm liên tục hoàn thiện tính năng và nhận góp ý sớm từ giảng viên hướng dẫn.",
-    "viSummary": "Quy trình phát triển phần mềm theo mô hình Agile-Scrum lặp lại qua từng Sprint ngắn (2 tuần/Sprint), giúp nhóm liên tục hoàn thiện tính năng và nhận góp ý sớm từ giảng viên hướng dẫn.",
+    "summary": "Quy trình phát triển lặp Agile-Scrum qua 4 Iterations (15 tuần), kết hợp chặt chẽ giữa đặc tả BA, phát triển song song 4 microservices và kiểm thử hồi quy.",
+    "viSummary": "Quy trình phát triển lặp Agile-Scrum qua 4 Iterations (15 tuần), kết hợp chặt chẽ giữa đặc tả BA, phát triển song song 4 microservices và kiểm thử hồi quy.",
     "components": [
       {
-        "name": "Chu kỳ Sprint 2 tuần",
-        "type": "Quy trình làm việc",
-        "description": "Gồm lập kế hoạch đầu Sprint, họp ngắn hàng ngày, lập trình – kiểm thử và nghiệm thu kết quả cuối Sprint."
+        "name": "Agile-Scrum 4 Iterations",
+        "type": "Quy trình phát triển",
+        "description": "Chia nhỏ đầu việc theo Iteration để kiểm chứng sớm cùng giảng viên hướng dẫn."
       }
     ]
   },
@@ -60,31 +60,26 @@
     "figNum": 3,
     "reportId": "report2",
     "reportName": "Report 2 - Project Management Plan",
-    "section": "2.1 Project Process",
-    "category": "Project Management",
-    "title": "Sprint Execution & AI Parallel Track",
-    "caption": "Figure 2.2 - Sprint Execution & AI Parallel Track",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374224/brandhub-docs-portal/report2/r2-fig-3.png",
-    "imageWidth": 1818,
-    "imageHeight": 669,
+    "section": "2.5 Project Documents Workspace",
+    "category": "Configuration Management",
+    "title": "Shared Google Drive Workspace for Project Documents",
+    "caption": "Figure 3 - Shared Google Drive Workspace for Project Documents",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975577/brandhub-figures/r2-f453f6967e15.png",
+    "imageWidth": 1228,
+    "imageHeight": 498,
     "actors": [
       "Owner",
       "Manager",
       "Creator",
       "Admin"
     ],
-    "summary": "Mô hình phối hợp song song giữa nhóm phát triển hệ thống chính (Web/Backend quản lý công việc, đăng bài) và nhóm phát triển dịch vụ AI (gợi ý xu hướng, tạo nội dung và hình ảnh).",
-    "viSummary": "Mô hình phối hợp song song giữa nhóm phát triển hệ thống chính (Web/Backend quản lý công việc, đăng bài) và nhóm phát triển dịch vụ AI (gợi ý xu hướng, tạo nội dung và hình ảnh).",
+    "summary": "Không gian lưu trữ tập trung Google Drive của nhóm SE_08 cho toàn bộ báo cáo Report 1–7, biểu mẫu theo dõi tiến độ và tài liệu thiết kế VPP.",
+    "viSummary": "Không gian lưu trữ tập trung Google Drive của nhóm SE_08 cho toàn bộ báo cáo Report 1–7, biểu mẫu theo dõi tiến độ và tài liệu thiết kế VPP.",
     "components": [
       {
-        "name": "Nhánh phát triển Nền tảng cốt lõi (Core Platform)",
-        "type": "Backend & Frontend",
-        "description": "Xây dựng giao diện người dùng, quản lý phân quyền, chiến dịch, luồng duyệt bài và kết nối mạng xã hội."
-      },
-      {
-        "name": "Nhánh phát triển Dịch vụ AI (AI Track)",
-        "type": "AI & Dữ liệu",
-        "description": "Xây dựng bộ thu thập xu hướng, kho tài liệu thương hiệu và kết nối các mô hình tạo văn bản, ảnh, video."
+        "name": "Kho tài liệu Google Drive",
+        "type": "Quản lý cấu hình",
+        "description": "Phân quyền đọc/ghi rõ ràng cho các thành viên và giảng viên hướng dẫn."
       }
     ]
   },
@@ -93,26 +88,26 @@
     "figNum": 4,
     "reportId": "report2",
     "reportName": "Report 2 - Project Management Plan",
-    "section": "2.1 Project Process",
-    "category": "Project Management",
-    "title": "Scrum Master & Cross-Review Workflow",
-    "caption": "Figure 2.3 - Scrum Master & Cross-Review Workflow",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374224/brandhub-docs-portal/report2/r2-fig-4.png",
-    "imageWidth": 1820,
-    "imageHeight": 671,
+    "section": "2.5 Capstone Folder Structure",
+    "category": "Configuration Management",
+    "title": "Capstone Reports Folder Structure (Reports 1-7, Weekly Reports, Meeting Minutes)",
+    "caption": "Figure 4 - Capstone Reports Folder Structure (Reports 1-7, Weekly Reports, Meeting Minutes)",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1794975582/brandhub-figures/r2-ef1ceda9d381.png",
+    "imageWidth": 654,
+    "imageHeight": 854,
     "actors": [
       "Owner",
       "Manager",
       "Creator",
       "Admin"
     ],
-    "summary": "Quy trình kiểm tra chéo trong nhóm: mỗi tính năng sau khi code xong đều phải qua bước đồng đội đọc duyệt code (Peer Review) và kiểm tra chạy thử trước khi ghép vào nhánh chính.",
-    "viSummary": "Quy trình kiểm tra chéo trong nhóm: mỗi tính năng sau khi code xong đều phải qua bước đồng đội đọc duyệt code (Peer Review) và kiểm tra chạy thử trước khi ghép vào nhánh chính.",
+    "summary": "Cấu trúc thư mục nộp đồ án Capstone (Reports 1–7, Weekly Reports W01–W15, Meeting Minutes, Test Suites và Slide thuyết trình).",
+    "viSummary": "Cấu trúc thư mục nộp đồ án Capstone (Reports 1–7, Weekly Reports W01–W15, Meeting Minutes, Test Suites và Slide thuyết trình).",
     "components": [
       {
-        "name": "Duyệt code chéo & Họp rà soát tiến độ",
-        "type": "Phối hợp nhóm",
-        "description": "Đảm bảo code thống nhất quy chuẩn, phát hiện lỗi sớm và bám sát đúng đặc tả trong báo cáo SRS."
+        "name": "Cây thư mục chuẩn SEP490",
+        "type": "Tổ chức hồ sơ",
+        "description": "Đảm bảo tính nhất quán tên file và truy vết đầy đủ giữa tài liệu và mã nguồn."
       }
     ]
   },
@@ -121,82 +116,26 @@
     "figNum": 5,
     "reportId": "report2",
     "reportName": "Report 2 - Project Management Plan",
-    "section": "2.2 Quality Management",
-    "category": "Quality Assurance",
-    "title": "Multi-Stage Quality Gate & Testing Pipeline",
-    "caption": "Figure 2.4 - Multi-Stage Quality Gate & Testing Pipeline",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report2/r2-fig-5.png",
-    "imageWidth": 1843,
-    "imageHeight": 674,
-    "actors": [
-      "Owner",
-      "Manager",
-      "Creator",
-      "Admin"
-    ],
-    "summary": "Quy trình kiểm soát chất lượng 5 bước: Kiểm tra quy chuẩn code -> Kiểm thử đơn vị (Unit Test) -> Kiểm thử tích hợp API -> Kiểm thử toàn hệ thống (System Test) -> Nghiệm thu thực tế (UAT).",
-    "viSummary": "Quy trình kiểm soát chất lượng 5 bước: Kiểm tra quy chuẩn code -> Kiểm thử đơn vị (Unit Test) -> Kiểm thử tích hợp API -> Kiểm thử toàn hệ thống (System Test) -> Nghiệm thu thực tế (UAT).",
-    "components": [
-      {
-        "name": "5 chốt chặn kiểm thử chất lượng",
-        "type": "Đảm bảo chất lượng (QA)",
-        "description": "Mỗi chức năng đều được kiểm tra cả trường hợp nhập đúng và các trường hợp nhập sai/thiếu dữ liệu trước khi bàn giao."
-      }
-    ]
-  },
-  {
-    "id": "r2-fig-6",
-    "figNum": 6,
-    "reportId": "report2",
-    "reportName": "Report 2 - Project Management Plan",
-    "section": "6.1 Document Management",
+    "section": "2.5 Git Branching & CI/CD Workflow",
     "category": "Configuration Management",
-    "title": "Repository & Documentation Structure Diagram",
-    "caption": "Figure 6.1 - Repository & Documentation Structure Diagram",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report2/r2-fig-6.png",
-    "imageWidth": 1461,
-    "imageHeight": 593,
+    "title": "Git Branching, Pull Request and CI/CD Deployment Workflow",
+    "caption": "Figure 5 - Git Branching, Pull Request and CI/CD Deployment Workflow",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796586217/brandhub-vpp-ultrahd/R2_Git_Branching_Pull_Request_and_CI_CD_Deployment_Workflow.png",
+    "imageWidth": 4788,
+    "imageHeight": 1949,
     "actors": [
       "Owner",
       "Manager",
       "Creator",
       "Admin"
     ],
-    "summary": "Cấu trúc tổ chức các kho mã nguồn (Repositories) trên GitHub và thư mục tài liệu báo cáo của dự án, tách biệt rõ từng dịch vụ để dễ bảo trì và triển khai.",
-    "viSummary": "Cấu trúc tổ chức các kho mã nguồn (Repositories) trên GitHub và thư mục tài liệu báo cáo của dự án, tách biệt rõ từng dịch vụ để dễ bảo trì và triển khai.",
+    "summary": "Quy trình phân nhánh Git theo mã FR/UC và đường ống kiểm thử CI/CD tự động trên 7 Polyrepo GitHub Repositories trước khi hợp nhất nhánh chính.",
+    "viSummary": "Quy trình phân nhánh Git theo mã FR/UC và đường ống kiểm thử CI/CD tự động trên 7 Polyrepo GitHub Repositories trước khi hợp nhất nhánh chính.",
     "components": [
       {
-        "name": "Hệ thống kho mã nguồn (GitHub Repositories)",
-        "type": "Quản lý cấu hình",
-        "description": "Gồm cổng điều phối API Gateway, dịch vụ nghiệp vụ chính, dịch vụ AI, dịch vụ đăng bài, giao diện Web/Mobile và bộ báo cáo."
-      }
-    ]
-  },
-  {
-    "id": "r2-fig-7",
-    "figNum": 7,
-    "reportId": "report2",
-    "reportName": "Report 2 - Project Management Plan",
-    "section": "6.2 Source Code Management",
-    "category": "Configuration Management",
-    "title": "Git Polyrepo Branching Strategy Diagram",
-    "caption": "Figure 6.2 - Git Polyrepo Branching Strategy Diagram",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1793374225/brandhub-docs-portal/report2/r2-fig-7.png",
-    "imageWidth": 2048,
-    "imageHeight": 641,
-    "actors": [
-      "Owner",
-      "Manager",
-      "Creator",
-      "Admin"
-    ],
-    "summary": "Quy tắc phân nhánh làm việc trên Git (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`) giúp các thành viên code độc lập từng tính năng mà không làm lỗi code của nhau.",
-    "viSummary": "Quy tắc phân nhánh làm việc trên Git (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`) giúp các thành viên code độc lập từng tính năng mà không làm lỗi code của nhau.",
-    "components": [
-      {
-        "name": "Mô hình phân nhánh Git (Git Flow)",
-        "type": "Quản lý mã nguồn",
-        "description": "Mỗi tính năng mới được làm trên nhánh `feature/*` riêng, sau khi kiểm tra đạt yêu cầu mới gộp vào `develop` và `main`."
+        "name": "Git Flow & CI/CD Gate",
+        "type": "Kiểm soát mã nguồn",
+        "description": "Chạy kiểm tra biên dịch, unit test tự động và quét bảo mật Gitleaks trên từng Pull Request."
       }
     ]
   }
