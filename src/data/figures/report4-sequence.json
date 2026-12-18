@@ -8,9 +8,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.1 Sign Up",
     "caption": "Figure 19 - Sequence Diagram for Sign Up",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.2.1_-_Sign_Up_0230434f.png",
-    "imageWidth": 3400,
-    "imageHeight": 2361,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929246/brandhub-final-review/vpp-ref-seq-3-2-1-be75fda3d0b0.png",
+    "imageWidth": 4200,
+    "imageHeight": 2308,
     "actors": [
       "Guest"
     ],
@@ -312,9 +312,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.2 Sign In with Email",
     "caption": "Figure 20 - Sequence Diagram for Sign In with Email",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.2_-_Sign_In_with_Email_cffb2044.png",
-    "imageWidth": 3400,
-    "imageHeight": 2165,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929246/brandhub-final-review/vpp-ref-seq-3-2-2-fe2daf7878bf.png",
+    "imageWidth": 4200,
+    "imageHeight": 1964,
     "actors": [
       "Guest",
       "Owner",
@@ -587,9 +587,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.3 Sign In with Google OAuth",
     "caption": "Figure 21 - Sequence Diagram for Sign In with Google OAuth",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.3_-_Sign_In_with_Google_OAuth_ed51265c.png",
-    "imageWidth": 3400,
-    "imageHeight": 2695,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929247/brandhub-final-review/vpp-ref-seq-3-2-3-03530c31faa6.png",
+    "imageWidth": 4200,
+    "imageHeight": 2104,
     "actors": [
       "Guest",
       "Owner",
@@ -912,9 +912,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.4 Reset Password",
     "caption": "Figure 22 - Sequence Diagram for Reset Password",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.4_-_Reset_Password_fd78efc6.png",
-    "imageWidth": 3400,
-    "imageHeight": 3370,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929249/brandhub-final-review/vpp-ref-seq-3-2-4-956f7975d785.png",
+    "imageWidth": 4200,
+    "imageHeight": 3426,
     "actors": [
       "Owner",
       "Manager",
@@ -1324,9 +1324,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.5 Change Password",
     "caption": "Figure 23 - Sequence Diagram for Change Password",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590011/brandhub-vpp-ultrahd/3.2.5_-_Change_Password_389eadbc.png",
-    "imageWidth": 3400,
-    "imageHeight": 4940,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929249/brandhub-final-review/vpp-ref-seq-3-2-5-a4325c4b881e.png",
+    "imageWidth": 4200,
+    "imageHeight": 6054,
     "actors": [
       "Owner",
       "Manager",
@@ -1710,9 +1710,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.6 OTP Verification",
     "caption": "Figure 24 - Sequence Diagram for OTP Verification",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.6_-_OTP_Verification_25acf019.png",
-    "imageWidth": 3400,
-    "imageHeight": 2895,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929249/brandhub-final-review/vpp-ref-seq-3-2-6-e316c50d17b4.png",
+    "imageWidth": 4200,
+    "imageHeight": 2855,
     "actors": [
       "Guest",
       "Owner",
@@ -2114,9 +2114,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.7 Two-Factor Authentication (2FA, TOTP)",
     "caption": "Figure 25 - Sequence Diagram for Two-Factor Authentication (2FA, TOTP)",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.7_-_Two-Factor_Authentication_2FA_TOTP_3e675296.png",
-    "imageWidth": 3400,
-    "imageHeight": 2678,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929250/brandhub-final-review/vpp-ref-seq-3-2-7-77be0939a070.png",
+    "imageWidth": 4200,
+    "imageHeight": 2754,
     "actors": [
       "Owner",
       "Manager",
@@ -2490,9 +2490,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.8 Logout",
     "caption": "Figure 26 - Sequence Diagram for Logout",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.8_-_Logout_754b4f76.png",
-    "imageWidth": 3400,
-    "imageHeight": 3704,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929251/brandhub-final-review/vpp-ref-seq-3-2-8-9a0887435759.png",
+    "imageWidth": 4200,
+    "imageHeight": 3856,
     "actors": [
       "Owner",
       "Manager",
@@ -2763,9 +2763,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.2.9 Delete Account",
     "caption": "Figure 27 - Sequence Diagram for Delete Account",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.2.9_-_Delete_Account_3c968c23.png",
-    "imageWidth": 3400,
-    "imageHeight": 2966,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929251/brandhub-final-review/vpp-ref-seq-3-2-9-0f17facc368d.png",
+    "imageWidth": 4200,
+    "imageHeight": 3074,
     "actors": [
       "Owner",
       "Manager",
@@ -3150,9 +3150,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.3.1 View User Profile",
     "caption": "Figure 29 - Sequence Diagram for View User Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.3.1_-_View_User_Profile_2ecc7ee0.png",
-    "imageWidth": 3400,
-    "imageHeight": 2583,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929252/brandhub-final-review/vpp-ref-seq-3-3-1-b856a7210ba3.png",
+    "imageWidth": 4200,
+    "imageHeight": 2644,
     "actors": [
       "Owner",
       "Manager",
@@ -3574,9 +3574,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.3.2 Update User Profile",
     "caption": "Figure 30 - Sequence Diagram for Update User Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.3.2_-_Update_User_Profile_06d24951.png",
-    "imageWidth": 3400,
-    "imageHeight": 3778,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929252/brandhub-final-review/vpp-ref-seq-3-3-2-a88b616bed27.png",
+    "imageWidth": 4200,
+    "imageHeight": 3622,
     "actors": [
       "Owner",
       "Manager",
@@ -3969,9 +3969,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.3.3 View Client Profile",
     "caption": "Figure 31 - Sequence Diagram for View Client Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590010/brandhub-vpp-ultrahd/3.3.3_-_View_Client_Profile_ee637014.png",
-    "imageWidth": 3722,
-    "imageHeight": 1568,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929254/brandhub-final-review/vpp-ref-seq-3-3-3-ef44e6d0b920.png",
+    "imageWidth": 4200,
+    "imageHeight": 1635,
     "actors": [
       "Manager",
       "Client"
@@ -4309,9 +4309,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.3.4 Update Client Profile",
     "caption": "Figure 32 - Sequence Diagram for Update Client Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590011/brandhub-vpp-ultrahd/3.3.4_-_Update_Client_Profile_e3f9b17c.png",
-    "imageWidth": 3400,
-    "imageHeight": 4378,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929254/brandhub-final-review/vpp-ref-seq-3-3-4-1e0d1c24558d.png",
+    "imageWidth": 4200,
+    "imageHeight": 3872,
     "actors": [
       "Manager",
       "Client"
@@ -4702,9 +4702,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.1 List Agency",
     "caption": "Figure 34 - Sequence Diagram for List Agency",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590012/brandhub-vpp-ultrahd/3.4.1_-_List_Agency_b943b069.png",
-    "imageWidth": 3400,
-    "imageHeight": 1890,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929254/brandhub-final-review/vpp-ref-seq-3-4-1-579238b94c42.png",
+    "imageWidth": 4200,
+    "imageHeight": 2065,
     "actors": [
       "Owner",
       "Manager",
@@ -5061,9 +5061,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.2 View Agency Dashboard",
     "caption": "Figure 35 - Sequence Diagram for View Agency Dashboard",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.2_-_View_Agency_Dashboard_c04e32a1.png",
-    "imageWidth": 3400,
-    "imageHeight": 2130,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929263/brandhub-final-review/vpp-ref-seq-3-4-2-fab2687efb82.png",
+    "imageWidth": 4200,
+    "imageHeight": 2402,
     "actors": [
       "Owner"
     ],
@@ -5379,9 +5379,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.3 Create Agency",
     "caption": "Figure 36 - Sequence Diagram for Create Agency",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.3_-_Create_Agency_7597d523.png",
-    "imageWidth": 3400,
-    "imageHeight": 2872,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929268/brandhub-final-review/vpp-ref-seq-3-4-3-d99afcd36068.png",
+    "imageWidth": 4200,
+    "imageHeight": 2503,
     "actors": [
       "Owner",
       "Manager",
@@ -5759,9 +5759,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.4 View Agency Profile",
     "caption": "Figure 37 - Sequence Diagram for View Agency Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.4_-_View_Agency_Profile_567b4ff5.png",
-    "imageWidth": 3400,
-    "imageHeight": 2787,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929268/brandhub-final-review/vpp-ref-seq-3-4-4-236ea9fe1c14.png",
+    "imageWidth": 4200,
+    "imageHeight": 2621,
     "actors": [
       "Owner",
       "Manager",
@@ -6181,9 +6181,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.5 Update Agency Profile",
     "caption": "Figure 38 - Sequence Diagram for Update Agency Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.5_-_Update_Agency_Profile_ae3001a7.png",
-    "imageWidth": 3400,
-    "imageHeight": 5087,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929269/brandhub-final-review/vpp-ref-seq-3-4-5-11d746ed06ad.png",
+    "imageWidth": 4200,
+    "imageHeight": 4592,
     "actors": [
       "Owner"
     ],
@@ -6592,9 +6592,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.6 Remove Agency",
     "caption": "Figure 39 - Sequence Diagram for Remove Agency",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.6_-_Remove_Agency_6eaf6fef.png",
-    "imageWidth": 3400,
-    "imageHeight": 3165,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929269/brandhub-final-review/vpp-ref-seq-3-4-6-a5bbb2f4f7b6.png",
+    "imageWidth": 4200,
+    "imageHeight": 3129,
     "actors": [
       "Owner"
     ],
@@ -6992,9 +6992,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.7 Invite Agency Member",
     "caption": "Figure 40 - Sequence Diagram for Invite Agency Member",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.7_-_Invite_Agency_Member_04991152.png",
-    "imageWidth": 4346,
-    "imageHeight": 2977,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929270/brandhub-final-review/vpp-ref-seq-3-4-7-2a3ee1ee8203.png",
+    "imageWidth": 4200,
+    "imageHeight": 2628,
     "actors": [
       "Owner"
     ],
@@ -7415,9 +7415,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.8 View Agency Invitation Status",
     "caption": "Figure 41 - Sequence Diagram for View Agency Invitation Status",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.4.8_-_View_Agency_Invitation_Status_c73ad988.png",
-    "imageWidth": 3400,
-    "imageHeight": 4288,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929271/brandhub-final-review/vpp-ref-seq-3-4-8-beef88ac826f.png",
+    "imageWidth": 4200,
+    "imageHeight": 4646,
     "actors": [
       "Owner",
       "Manager",
@@ -7836,9 +7836,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.9 Accept Agency Invitation",
     "caption": "Figure 42 - Sequence Diagram for Accept Agency Invitation",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.4.9_-_Accept_Agency_Invitation_7554050a.png",
-    "imageWidth": 3932,
-    "imageHeight": 3108,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929271/brandhub-final-review/vpp-ref-seq-3-4-9-8476cc671ad9.png",
+    "imageWidth": 4200,
+    "imageHeight": 3129,
     "actors": [
       "Owner",
       "Manager",
@@ -8278,9 +8278,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.10 Decline Agency Invitation",
     "caption": "Figure 43 - Sequence Diagram for Decline Agency Invitation",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590012/brandhub-vpp-ultrahd/3.4.10_-_Decline_Agency_Invitation_f0d3be5c.png",
-    "imageWidth": 3663,
-    "imageHeight": 3302,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929256/brandhub-final-review/vpp-ref-seq-3-4-10-efc8224c4f46.png",
+    "imageWidth": 4200,
+    "imageHeight": 3630,
     "actors": [
       "Owner",
       "Manager",
@@ -8710,9 +8710,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.11 Remove Agency Member",
     "caption": "Figure 44 - Sequence Diagram for Remove Agency Member",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590012/brandhub-vpp-ultrahd/3.4.11_-_Remove_Agency_Member_c15ff390.png",
-    "imageWidth": 3400,
-    "imageHeight": 2810,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929257/brandhub-final-review/vpp-ref-seq-3-4-11-6cfe5740871e.png",
+    "imageWidth": 4200,
+    "imageHeight": 3152,
     "actors": [
       "Owner"
     ],
@@ -9103,9 +9103,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.12 List Workspace",
     "caption": "Figure 45 - Sequence Diagram for List Workspace",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.12_-_List_Workspace_df12f8bd.png",
-    "imageWidth": 3755,
-    "imageHeight": 3229,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929257/brandhub-final-review/vpp-ref-seq-3-4-12-d89eb380ffdd.png",
+    "imageWidth": 4200,
+    "imageHeight": 3755,
     "actors": [
       "Owner",
       "Manager",
@@ -9535,9 +9535,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.13 View Workspace Dashboard",
     "caption": "Figure 46 - Sequence Diagram for View Workspace Dashboard",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.13_-_View_Workspace_Dashboard_4aa8d8fb.png",
-    "imageWidth": 4399,
-    "imageHeight": 3041,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929257/brandhub-final-review/vpp-ref-seq-3-4-13-a241b4829c15.png",
+    "imageWidth": 4200,
+    "imageHeight": 2996,
     "actors": [
       "Owner",
       "Manager",
@@ -9968,9 +9968,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.14 Create Workspace",
     "caption": "Figure 47 - Sequence Diagram for Create Workspace",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.14_-_Create_Workspace_0f788577.png",
-    "imageWidth": 3579,
-    "imageHeight": 3993,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929259/brandhub-final-review/vpp-ref-seq-3-4-14-9f21e3baf056.png",
+    "imageWidth": 4200,
+    "imageHeight": 4474,
     "actors": [
       "Owner"
     ],
@@ -10402,9 +10402,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.15 View Workspace Profile",
     "caption": "Figure 48 - Sequence Diagram for View Workspace Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.15_-_View_Workspace_Profile_d8ef9019.png",
-    "imageWidth": 3400,
-    "imageHeight": 2724,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929259/brandhub-final-review/vpp-ref-seq-3-4-15-b3554c93f412.png",
+    "imageWidth": 4200,
+    "imageHeight": 2777,
     "actors": [
       "Owner",
       "Manager",
@@ -10788,9 +10788,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.16 Update Workspace Profile",
     "caption": "Figure 49 - Sequence Diagram for Update Workspace Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.16_-_Update_Workspace_Profile_5808f13c.png",
-    "imageWidth": 3110,
-    "imageHeight": 5200,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929260/brandhub-final-review/vpp-ref-seq-3-4-16-90d2bd562028.png",
+    "imageWidth": 4200,
+    "imageHeight": 4850,
     "actors": [
       "Owner",
       "Manager"
@@ -11201,9 +11201,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.17 Delete Workspace",
     "caption": "Figure 50 - Sequence Diagram for Delete Workspace",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.17_-_Delete_Workspace_91e6fd95.png",
-    "imageWidth": 2781,
-    "imageHeight": 5200,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929260/brandhub-final-review/vpp-ref-seq-3-4-17-8d1fdceb791c.png",
+    "imageWidth": 4200,
+    "imageHeight": 5945,
     "actors": [
       "Owner"
     ],
@@ -11612,9 +11612,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.18 Leave Workspace",
     "caption": "Figure 51 - Sequence Diagram for Leave Workspace",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.18_-_Leave_Workspace_327371d5.png",
-    "imageWidth": 3400,
-    "imageHeight": 2971,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929261/brandhub-final-review/vpp-ref-seq-3-4-18-501f8cd7c933.png",
+    "imageWidth": 4200,
+    "imageHeight": 3567,
     "actors": [
       "Owner",
       "Manager",
@@ -11987,9 +11987,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.19 Save Workspace Template",
     "caption": "Figure 52 - Sequence Diagram for Save Workspace Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590013/brandhub-vpp-ultrahd/3.4.19_-_Save_Workspace_Template_d6c5a992.png",
-    "imageWidth": 3400,
-    "imageHeight": 2529,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929262/brandhub-final-review/vpp-ref-seq-3-4-19-2314a430d4d6.png",
+    "imageWidth": 4200,
+    "imageHeight": 2370,
     "actors": [
       "Owner"
     ],
@@ -12333,9 +12333,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.20 View Workspace Templates",
     "caption": "Figure 53 - Sequence Diagram for View Workspace Templates",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590014/brandhub-vpp-ultrahd/3.4.20_-_View_Workspace_Templates_fadcbaca.png",
-    "imageWidth": 3400,
-    "imageHeight": 1691,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929263/brandhub-final-review/vpp-ref-seq-3-4-20-01307530df9a.png",
+    "imageWidth": 4200,
+    "imageHeight": 1862,
     "actors": [
       "Owner"
     ],
@@ -12732,9 +12732,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.21 Apply Workspace Template",
     "caption": "Figure 54 - Sequence Diagram for Apply Workspace Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.21_-_Apply_Workspace_Template_2d66fc19.png",
-    "imageWidth": 3400,
-    "imageHeight": 2344,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929264/brandhub-final-review/vpp-ref-seq-3-4-21-436020bdd74c.png",
+    "imageWidth": 4200,
+    "imageHeight": 2707,
     "actors": [
       "Owner"
     ],
@@ -12889,9 +12889,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.22 Delete Workspace Template",
     "caption": "Figure 55 - Sequence Diagram for Delete Workspace Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.22_-_Delete_Workspace_Template_df26b00d.png",
-    "imageWidth": 3400,
-    "imageHeight": 2338,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929264/brandhub-final-review/vpp-ref-seq-3-4-22-9414922609ce.png",
+    "imageWidth": 4200,
+    "imageHeight": 2660,
     "actors": [
       "Owner"
     ],
@@ -13045,9 +13045,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.23 View Workspace Members",
     "caption": "Figure 56 - Sequence Diagram for View Workspace Members",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.23_-_View_Workspace_Members_cf327bec.png",
-    "imageWidth": 3792,
-    "imageHeight": 2764,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929265/brandhub-final-review/vpp-ref-seq-3-4-23-54fe83e58efd.png",
+    "imageWidth": 4200,
+    "imageHeight": 3481,
     "actors": [
       "Owner",
       "Manager",
@@ -13467,9 +13467,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.24 Add Workspace Member",
     "caption": "Figure 57 - Sequence Diagram for Add Workspace Member",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.24_-_Add_Workspace_Member_484e7bc7.png",
-    "imageWidth": 3400,
-    "imageHeight": 2740,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929265/brandhub-final-review/vpp-ref-seq-3-4-24-29fb2298b0be.png",
+    "imageWidth": 4200,
+    "imageHeight": 2644,
     "actors": [
       "Owner",
       "Manager"
@@ -13862,9 +13862,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.25 Update Workspace Member Role",
     "caption": "Figure 58 - Sequence Diagram for Update Workspace Member Role",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.25_-_Update_Workspace_Member_Role_4c50b913.png",
-    "imageWidth": 3400,
-    "imageHeight": 3417,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929266/brandhub-final-review/vpp-ref-seq-3-4-25-526510239f14.png",
+    "imageWidth": 4200,
+    "imageHeight": 4169,
     "actors": [
       "Owner",
       "Manager"
@@ -14273,9 +14273,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.4.26 Remove Workspace Member",
     "caption": "Figure 59 - Sequence Diagram for Remove Workspace Member",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590015/brandhub-vpp-ultrahd/3.4.26_-_Remove_Workspace_Member_43b6a363.png",
-    "imageWidth": 3400,
-    "imageHeight": 3323,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929266/brandhub-final-review/vpp-ref-seq-3-4-26-dda12273c33a.png",
+    "imageWidth": 4200,
+    "imageHeight": 3997,
     "actors": [
       "Owner",
       "Manager"
@@ -14665,9 +14665,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.1 Create Media Package",
     "caption": "Figure 61 - Sequence Diagram for Create Media Package",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.1_-_Create_Media_Package_14e8559d.png",
-    "imageWidth": 3400,
-    "imageHeight": 4211,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929272/brandhub-final-review/vpp-ref-seq-3-5-1-7db05a39f5bb.png",
+    "imageWidth": 4200,
+    "imageHeight": 5405,
     "actors": [
       "Owner"
     ],
@@ -15054,9 +15054,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.2 View Template Media Package",
     "caption": "Figure 62 - Sequence Diagram for View Template Media Package",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.2_-_View_Template_Media_Package_7ab8ead1.png",
-    "imageWidth": 3400,
-    "imageHeight": 2636,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929276/brandhub-final-review/vpp-ref-seq-3-5-2-4a2c418d0f5f.png",
+    "imageWidth": 4200,
+    "imageHeight": 3583,
     "actors": [
       "Owner",
       "Manager",
@@ -15427,9 +15427,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.3 Request Media Package",
     "caption": "Figure 63 - Sequence Diagram for Request Media Package",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.3_-_Request_Media_Package_fc19d35e.png",
-    "imageWidth": 3400,
-    "imageHeight": 2210,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929276/brandhub-final-review/vpp-ref-seq-3-5-3-1e3d5b5943d6.png",
+    "imageWidth": 4200,
+    "imageHeight": 2613,
     "actors": [
       "Manager",
       "Client"
@@ -15746,9 +15746,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.4 Approve Media Package",
     "caption": "Figure 64 - Sequence Diagram for Approve Media Package",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590018/brandhub-vpp-ultrahd/3.5.4_-_Approve_Media_Package_1efbf4b9.png",
-    "imageWidth": 3400,
-    "imageHeight": 4242,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929277/brandhub-final-review/vpp-ref-seq-3-5-4-c12866f10cde.png",
+    "imageWidth": 4200,
+    "imageHeight": 5460,
     "actors": [
       "Manager",
       "Client"
@@ -16137,9 +16137,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.5 Create Media Campaign",
     "caption": "Figure 65 - Sequence Diagram for Create Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590018/brandhub-vpp-ultrahd/3.5.5_-_Create_Media_Campaign_6df724da.png",
-    "imageWidth": 3400,
-    "imageHeight": 3815,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929278/brandhub-final-review/vpp-ref-seq-3-5-5-bc206f7d8747.png",
+    "imageWidth": 4200,
+    "imageHeight": 4138,
     "actors": [
       "Manager"
     ],
@@ -16529,9 +16529,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.6 View Media Campaign",
     "caption": "Figure 66 - Sequence Diagram for View Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590018/brandhub-vpp-ultrahd/3.5.6_-_View_Media_Campaign_6dccf28c.png",
-    "imageWidth": 3172,
-    "imageHeight": 2092,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929278/brandhub-final-review/vpp-ref-seq-3-5-6-ede295f289e6.png",
+    "imageWidth": 4200,
+    "imageHeight": 2198,
     "actors": [
       "Manager",
       "Creator",
@@ -16686,9 +16686,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.7 Update Media Campaign",
     "caption": "Figure 67 - Sequence Diagram for Update Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590019/brandhub-vpp-ultrahd/3.5.7_-_Update_Media_Campaign_6e8bc569.png",
-    "imageWidth": 3400,
-    "imageHeight": 2931,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929279/brandhub-final-review/vpp-ref-seq-3-5-7-e6f6e2e30078.png",
+    "imageWidth": 4200,
+    "imageHeight": 3285,
     "actors": [
       "Manager",
       "Client"
@@ -16843,9 +16843,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.8 Approve Media Campaign",
     "caption": "Figure 68 - Sequence Diagram for Approve Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590019/brandhub-vpp-ultrahd/3.5.8_-_Approve_Media_Campaign_109bddc1.png",
-    "imageWidth": 3400,
-    "imageHeight": 4571,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929279/brandhub-final-review/vpp-ref-seq-3-5-8-4f85acc9d1d6.png",
+    "imageWidth": 4200,
+    "imageHeight": 5155,
     "actors": [
       "Manager",
       "Client"
@@ -17234,9 +17234,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.9 Complete Media Campaign",
     "caption": "Figure 69 - Sequence Diagram for Complete Media Campaign",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590019/brandhub-vpp-ultrahd/3.5.9_-_Complete_Media_Campaign_437f5b0c.png",
-    "imageWidth": 3400,
-    "imageHeight": 2793,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929280/brandhub-final-review/vpp-ref-seq-3-5-9-5ef55ce807c3.png",
+    "imageWidth": 4200,
+    "imageHeight": 3231,
     "actors": [
       "Manager"
     ],
@@ -17389,9 +17389,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.10 Create Content Request",
     "caption": "Figure 70 - Sequence Diagram for Create Content Request",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.10_-_Create_Content_Request_aa07cee8.png",
-    "imageWidth": 3400,
-    "imageHeight": 3298,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929273/brandhub-final-review/vpp-ref-seq-3-5-10-c5febd86601b.png",
+    "imageWidth": 4200,
+    "imageHeight": 3763,
     "actors": [
       "Manager",
       "Client"
@@ -17661,9 +17661,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.11 Track Request Status",
     "caption": "Figure 71 - Sequence Diagram for Track Request Status",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.11_-_Track_Request_Status_7d128f11.png",
-    "imageWidth": 3260,
-    "imageHeight": 5200,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929273/brandhub-final-review/vpp-ref-seq-3-5-11-c05272e61811.png",
+    "imageWidth": 4200,
+    "imageHeight": 6261,
     "actors": [
       "Manager",
       "Client"
@@ -18053,9 +18053,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.12 Update Request",
     "caption": "Figure 72 - Sequence Diagram for Update Request",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590017/brandhub-vpp-ultrahd/3.5.12_-_Update_Request_e6b433a6.png",
-    "imageWidth": 3400,
-    "imageHeight": 4580,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929274/brandhub-final-review/vpp-ref-seq-3-5-12-e682671642f5.png",
+    "imageWidth": 4200,
+    "imageHeight": 4944,
     "actors": [
       "Manager",
       "Client"
@@ -18406,9 +18406,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.5.13 Cancel Request",
     "caption": "Figure 73 - Sequence Diagram for Cancel Request",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590018/brandhub-vpp-ultrahd/3.5.13_-_Cancel_Request_9b4467da.png",
-    "imageWidth": 3400,
-    "imageHeight": 4448,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929275/brandhub-final-review/vpp-ref-seq-3-5-13-25db7e641897.png",
+    "imageWidth": 4200,
+    "imageHeight": 4936,
     "actors": [
       "Manager",
       "Client"
@@ -18760,9 +18760,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.1 Identify Task Detail",
     "caption": "Figure 75 - Sequence Diagram for Identify Task Detail",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.1_-_Identify_Task_Detail_148b2a05.png",
-    "imageWidth": 3400,
-    "imageHeight": 4360,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929281/brandhub-final-review/vpp-ref-seq-3-6-1-a8ee7aa44c10.png",
+    "imageWidth": 4200,
+    "imageHeight": 5053,
     "actors": [
       "Manager"
     ],
@@ -19140,9 +19140,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.2 Assign Task to Creator",
     "caption": "Figure 76 - Sequence Diagram for Assign Task to Creator",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.2_-_Assign_Task_to_Creator_7f6b2cca.png",
-    "imageWidth": 3400,
-    "imageHeight": 4719,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929288/brandhub-final-review/vpp-ref-seq-3-6-2-d627716d3534.png",
+    "imageWidth": 4200,
+    "imageHeight": 6457,
     "actors": [
       "Manager"
     ],
@@ -19531,9 +19531,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.3 Add Comments on Task",
     "caption": "Figure 77 - Sequence Diagram for Add Comments on Task",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.3_-_Add_Comments_on_Task_37ef2f9e.png",
-    "imageWidth": 3400,
-    "imageHeight": 3433,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929296/brandhub-final-review/vpp-ref-seq-3-6-3-ba4034ef9ec1.png",
+    "imageWidth": 4200,
+    "imageHeight": 3794,
     "actors": [
       "Owner",
       "Manager",
@@ -19925,9 +19925,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.4 List Task View",
     "caption": "Figure 78 - Sequence Diagram for List Task View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.4_-_List_Task_View_3340fc7f.png",
-    "imageWidth": 3400,
-    "imageHeight": 2035,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929299/brandhub-final-review/vpp-ref-seq-3-6-4-c8fd4a8b2542.png",
+    "imageWidth": 4200,
+    "imageHeight": 2065,
     "actors": [
       "Owner",
       "Manager",
@@ -20184,9 +20184,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.5 Calendar Task View",
     "caption": "Figure 79 - Sequence Diagram for Calendar Task View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.5_-_Calendar_Task_View_26e440c2.png",
-    "imageWidth": 3400,
-    "imageHeight": 3691,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929301/brandhub-final-review/vpp-ref-seq-3-6-5-6556772ae1a0.png",
+    "imageWidth": 4200,
+    "imageHeight": 3770,
     "actors": [
       "Owner",
       "Manager",
@@ -20562,9 +20562,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.6 Gantt Timeline Task View",
     "caption": "Figure 80 - Sequence Diagram for Gantt Timeline Task View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.6_-_Gantt_Timeline_Task_View_de8ca1f4.png",
-    "imageWidth": 3400,
-    "imageHeight": 1553,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929301/brandhub-final-review/vpp-ref-seq-3-6-6-d9d9edb6c6fe.png",
+    "imageWidth": 4200,
+    "imageHeight": 1706,
     "actors": [
       "Owner",
       "Manager",
@@ -20802,9 +20802,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.7 Kanban Board Task View",
     "caption": "Figure 81 - Sequence Diagram for Kanban Board Task View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590025/brandhub-vpp-ultrahd/3.6.7_-_Kanban_Board_Task_View_945df4d7.png",
-    "imageWidth": 3400,
-    "imageHeight": 4145,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929302/brandhub-final-review/vpp-ref-seq-3-6-7-33444fb63cb0.png",
+    "imageWidth": 4200,
+    "imageHeight": 4412,
     "actors": [
       "Owner",
       "Manager",
@@ -21197,9 +21197,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.8 View Task Filter",
     "caption": "Figure 82 - Sequence Diagram for View Task Filter",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590025/brandhub-vpp-ultrahd/3.6.8_-_View_Task_Filter_0004fd11.png",
-    "imageWidth": 3400,
-    "imageHeight": 2426,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929302/brandhub-final-review/vpp-ref-seq-3-6-8-d4727f33bd9f.png",
+    "imageWidth": 4200,
+    "imageHeight": 2628,
     "actors": [
       "Owner",
       "Manager",
@@ -21464,9 +21464,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.9 Approval Sequence (Creator -> Manager -> Client)",
     "caption": "Figure 83 - Sequence Diagram for Approval Sequence (Creator -> Manager -> Client)",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.6.9_-_Approval_Sequence_Creator_-__Manager_-__Client_c7b6d4e9.png",
-    "imageWidth": 2015,
-    "imageHeight": 5200,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929304/brandhub-final-review/vpp-ref-seq-3-6-9-f3e690e9ab53.png",
+    "imageWidth": 4200,
+    "imageHeight": 8071,
     "actors": [
       "Manager",
       "Creator",
@@ -21888,9 +21888,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.10 Content Writing View",
     "caption": "Figure 84 - Sequence Diagram for Content Writing View",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590019/brandhub-vpp-ultrahd/3.6.10_-_Content_Writing_View_7b6ec743.png",
-    "imageWidth": 3400,
-    "imageHeight": 2502,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929281/brandhub-final-review/vpp-ref-seq-3-6-10-cea3ee0343e5.png",
+    "imageWidth": 4200,
+    "imageHeight": 2894,
     "actors": [
       "Manager",
       "Creator"
@@ -22044,9 +22044,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.11 View Material Repository",
     "caption": "Figure 85 - Sequence Diagram for View Material Repository",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.11_-_View_Material_Repository_b7b06bc4.png",
-    "imageWidth": 3400,
-    "imageHeight": 2619,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929282/brandhub-final-review/vpp-ref-seq-3-6-11-089f2991cccd.png",
+    "imageWidth": 4200,
+    "imageHeight": 2441,
     "actors": [
       "Owner",
       "Manager",
@@ -22495,9 +22495,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.12 Add Material Repository",
     "caption": "Figure 86 - Sequence Diagram for Add Material Repository",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.12_-_Add_Material_Repository_1fcecb27.png",
-    "imageWidth": 3400,
-    "imageHeight": 3266,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929282/brandhub-final-review/vpp-ref-seq-3-6-12-c42cc04534e4.png",
+    "imageWidth": 4200,
+    "imageHeight": 3035,
     "actors": [
       "Manager",
       "Creator",
@@ -22899,9 +22899,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.13 Update Material Repository",
     "caption": "Figure 87 - Sequence Diagram for Update Material Repository",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.13_-_Update_Material_Repository_2aeb1ff7.png",
-    "imageWidth": 3400,
-    "imageHeight": 2835,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929283/brandhub-final-review/vpp-ref-seq-3-6-13-2877c8b3eae3.png",
+    "imageWidth": 4200,
+    "imageHeight": 2714,
     "actors": [
       "Manager",
       "Creator"
@@ -23244,9 +23244,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.14 Remove Material Repository",
     "caption": "Figure 88 - Sequence Diagram for Remove Material Repository",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.14_-_Remove_Material_Repository_52f7e393.png",
-    "imageWidth": 3520,
-    "imageHeight": 3016,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929284/brandhub-final-review/vpp-ref-seq-3-6-14-06bf8dedc1f8.png",
+    "imageWidth": 4200,
+    "imageHeight": 3098,
     "actors": [
       "Manager",
       "Creator"
@@ -23656,9 +23656,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.15 Connect Google Drive Storage",
     "caption": "Figure 89 - Sequence Diagram for Connect Google Drive Storage",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.15_-_Connect_Google_Drive_Storage_29542629.png",
-    "imageWidth": 3400,
-    "imageHeight": 2288,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929284/brandhub-final-review/vpp-ref-seq-3-6-15-1afb1cd58486.png",
+    "imageWidth": 4200,
+    "imageHeight": 2582,
     "actors": [
       "Manager",
       "Client"
@@ -23812,9 +23812,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.16 Sync Material from Google Drive",
     "caption": "Figure 90 - Sequence Diagram for Sync Material from Google Drive",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.16_-_Sync_Material_from_Google_Drive_c5682afe.png",
-    "imageWidth": 3400,
-    "imageHeight": 1941,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929285/brandhub-final-review/vpp-ref-seq-3-6-16-3c179b8a1ab6.png",
+    "imageWidth": 4200,
+    "imageHeight": 2042,
     "actors": [
       "Manager",
       "Client"
@@ -23970,9 +23970,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.17 Disconnect Google Drive Storage",
     "caption": "Figure 91 - Sequence Diagram for Disconnect Google Drive Storage",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590020/brandhub-vpp-ultrahd/3.6.17_-_Disconnect_Google_Drive_Storage_347ab587.png",
-    "imageWidth": 3400,
-    "imageHeight": 2188,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929286/brandhub-final-review/vpp-ref-seq-3-6-17-84f9cf49a0d5.png",
+    "imageWidth": 4200,
+    "imageHeight": 2488,
     "actors": [
       "Manager",
       "Client"
@@ -24126,9 +24126,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.18 Apply Watermark",
     "caption": "Figure 92 - Sequence Diagram for Apply Watermark",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590021/brandhub-vpp-ultrahd/3.6.18_-_Apply_Watermark_55c1ec3b.png",
-    "imageWidth": 3400,
-    "imageHeight": 2093,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929286/brandhub-final-review/vpp-ref-seq-3-6-18-827fb26476f4.png",
+    "imageWidth": 4200,
+    "imageHeight": 2331,
     "actors": [
       "Creator"
     ],
@@ -24282,9 +24282,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.19 Download Material",
     "caption": "Figure 93 - Sequence Diagram for Download Material",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.19_-_Download_Material_19eeb204.png",
-    "imageWidth": 4010,
-    "imageHeight": 2459,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929287/brandhub-final-review/vpp-ref-seq-3-6-19-b41598bcdcdb.png",
+    "imageWidth": 4200,
+    "imageHeight": 2198,
     "actors": [
       "Owner",
       "Manager",
@@ -24704,9 +24704,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.20 Apply Hashtag",
     "caption": "Figure 94 - Sequence Diagram for Apply Hashtag",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.20_-_Apply_Hashtag_4a7c469c.png",
-    "imageWidth": 3968,
-    "imageHeight": 3254,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929288/brandhub-final-review/vpp-ref-seq-3-6-20-de8ccfabaea5.png",
+    "imageWidth": 4200,
+    "imageHeight": 2918,
     "actors": [
       "Creator"
     ],
@@ -25124,9 +25124,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.21 View Hashtag Collection",
     "caption": "Figure 95 - Sequence Diagram for View Hashtag Collection",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.21_-_View_Hashtag_Collection_437f082a.png",
-    "imageWidth": 3470,
-    "imageHeight": 2358,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929289/brandhub-final-review/vpp-ref-seq-3-6-21-b418ae5d9a58.png",
+    "imageWidth": 4200,
+    "imageHeight": 2558,
     "actors": [
       "Owner",
       "Manager",
@@ -25527,9 +25527,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.22 Add Hashtag Collection",
     "caption": "Figure 96 - Sequence Diagram for Add Hashtag Collection",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.22_-_Add_Hashtag_Collection_a5575bcc.png",
-    "imageWidth": 3503,
-    "imageHeight": 3268,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929291/brandhub-final-review/vpp-ref-seq-3-6-22-08b25b694db1.png",
+    "imageWidth": 4200,
+    "imageHeight": 3504,
     "actors": [
       "Manager",
       "Creator",
@@ -25938,9 +25938,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.23 Update Hashtag Collection",
     "caption": "Figure 97 - Sequence Diagram for Update Hashtag Collection",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.23_-_Update_Hashtag_Collection_aa2c9cf6.png",
-    "imageWidth": 3400,
-    "imageHeight": 2841,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929291/brandhub-final-review/vpp-ref-seq-3-6-23-29b7adad754c.png",
+    "imageWidth": 4200,
+    "imageHeight": 3098,
     "actors": [
       "Manager",
       "Creator"
@@ -26283,9 +26283,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.24 Remove Hashtag Collection",
     "caption": "Figure 98 - Sequence Diagram for Remove Hashtag Collection",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.24_-_Remove_Hashtag_Collection_3f5f27b5.png",
-    "imageWidth": 3400,
-    "imageHeight": 3070,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929291/brandhub-final-review/vpp-ref-seq-3-6-24-1f144c6568cd.png",
+    "imageWidth": 4200,
+    "imageHeight": 3207,
     "actors": [
       "Manager",
       "Creator"
@@ -26648,9 +26648,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.25 Create Survey",
     "caption": "Figure 99 - Sequence Diagram for Create Survey",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.25_-_Create_Survey_1de328b4.png",
-    "imageWidth": 3400,
-    "imageHeight": 3317,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929292/brandhub-final-review/vpp-ref-seq-3-6-25-5f0c95d40c4c.png",
+    "imageWidth": 4200,
+    "imageHeight": 3450,
     "actors": [
       "Manager",
       "Creator"
@@ -26957,9 +26957,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.26 View Survey Analysis",
     "caption": "Figure 100 - Sequence Diagram for View Survey Analysis",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.26_-_View_Survey_Analysis_ed0ee84e.png",
-    "imageWidth": 3400,
-    "imageHeight": 2207,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929294/brandhub-final-review/vpp-ref-seq-3-6-26-ad2baf4ee70c.png",
+    "imageWidth": 4200,
+    "imageHeight": 2542,
     "actors": [
       "Manager",
       "Client"
@@ -27285,9 +27285,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.27 Generate Meeting Link",
     "caption": "Figure 101 - Sequence Diagram for Generate Meeting Link",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.27_-_Generate_Meeting_Link_fac0a928.png",
-    "imageWidth": 3400,
-    "imageHeight": 3049,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929294/brandhub-final-review/vpp-ref-seq-3-6-27-cb06ee59e1c7.png",
+    "imageWidth": 4200,
+    "imageHeight": 2941,
     "actors": [
       "Owner",
       "Manager",
@@ -27688,9 +27688,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.28 View Mail Template",
     "caption": "Figure 102 - Sequence Diagram for View Mail Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590022/brandhub-vpp-ultrahd/3.6.28_-_View_Mail_Template_2374bbb3.png",
-    "imageWidth": 3400,
-    "imageHeight": 2042,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929294/brandhub-final-review/vpp-ref-seq-3-6-28-f9f1d650946a.png",
+    "imageWidth": 4200,
+    "imageHeight": 2261,
     "actors": [
       "Manager",
       "Creator"
@@ -27962,9 +27962,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.29 Create Mail Template",
     "caption": "Figure 103 - Sequence Diagram for Create Mail Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590023/brandhub-vpp-ultrahd/3.6.29_-_Create_Mail_Template_d0271908.png",
-    "imageWidth": 3797,
-    "imageHeight": 2823,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929294/brandhub-final-review/vpp-ref-seq-3-6-29-a54674c488af.png",
+    "imageWidth": 4200,
+    "imageHeight": 2777,
     "actors": [
       "Manager",
       "Creator"
@@ -28372,9 +28372,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.30 Update Mail Template",
     "caption": "Figure 104 - Sequence Diagram for Update Mail Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.30_-_Update_Mail_Template_4e9b9741.png",
-    "imageWidth": 3400,
-    "imageHeight": 3135,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929296/brandhub-final-review/vpp-ref-seq-3-6-30-59b24df51ede.png",
+    "imageWidth": 4200,
+    "imageHeight": 3090,
     "actors": [
       "Manager",
       "Creator"
@@ -28736,9 +28736,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.31 Delete Mail Template",
     "caption": "Figure 105 - Sequence Diagram for Delete Mail Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.31_-_Delete_Mail_Template_dba222d4.png",
-    "imageWidth": 3400,
-    "imageHeight": 2975,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929296/brandhub-final-review/vpp-ref-seq-3-6-31-6b07cfcf7acc.png",
+    "imageWidth": 4200,
+    "imageHeight": 3012,
     "actors": [
       "Manager",
       "Creator"
@@ -29064,9 +29064,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.32 Send Email via Template",
     "caption": "Figure 106 - Sequence Diagram for Send Email via Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.32_-_Send_Email_via_Template_393bcb2d.png",
-    "imageWidth": 5200,
-    "imageHeight": 5037,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929297/brandhub-final-review/vpp-ref-seq-3-6-32-d006816bec4f.png",
+    "imageWidth": 4200,
+    "imageHeight": 3788,
     "actors": [
       "Manager",
       "Creator"
@@ -29546,9 +29546,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.33 Check Compliance Content",
     "caption": "Figure 107 - Sequence Diagram for Check Compliance Content",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.33_-_Check_Compliance_Content_21fad2ff.png",
-    "imageWidth": 3979,
-    "imageHeight": 3083,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929298/brandhub-final-review/vpp-ref-seq-3-6-33-1310efa08d3a.png",
+    "imageWidth": 4200,
+    "imageHeight": 2707,
     "actors": [
       "Manager",
       "Creator"
@@ -29967,9 +29967,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.34 View Content History",
     "caption": "Figure 108 - Sequence Diagram for View Content History",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590024/brandhub-vpp-ultrahd/3.6.34_-_View_Content_History_b3fa67b4.png",
-    "imageWidth": 3400,
-    "imageHeight": 3960,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929299/brandhub-final-review/vpp-ref-seq-3-6-34-485aee27713b.png",
+    "imageWidth": 4200,
+    "imageHeight": 3403,
     "actors": [
       "Manager",
       "Creator"
@@ -30368,9 +30368,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.6.35 Chat Realtime",
     "caption": "Figure 109 - Sequence Diagram for Chat Realtime",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590025/brandhub-vpp-ultrahd/3.6.35_-_Chat_Realtime_26cb7639.png",
-    "imageWidth": 3140,
-    "imageHeight": 5200,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929299/brandhub-final-review/vpp-ref-seq-3-6-35-65fc04f96d6d.png",
+    "imageWidth": 4200,
+    "imageHeight": 6804,
     "actors": [
       "Owner",
       "Manager",
@@ -30760,9 +30760,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.1 View Trending Topics Suggestions",
     "caption": "Figure 111 - Sequence Diagram for View Trending Topics Suggestions",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.1_-_View_Trending_Topics_Suggestions_1c50145e.png",
-    "imageWidth": 3180,
-    "imageHeight": 3748,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929304/brandhub-final-review/vpp-ref-seq-3-7-1-3177dca3607c.png",
+    "imageWidth": 4200,
+    "imageHeight": 3301,
     "actors": [
       "Manager",
       "Creator"
@@ -31021,9 +31021,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.2 View AI Trend Knowledge Graph",
     "caption": "Figure 112 - Sequence Diagram for View AI Trend Knowledge Graph",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590028/brandhub-vpp-ultrahd/3.7.2_-_View_AI_Trend_Knowledge_Graph_a2a03751.png",
-    "imageWidth": 3400,
-    "imageHeight": 2235,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929311/brandhub-final-review/vpp-ref-seq-3-7-2-6a20b7ef634a.png",
+    "imageWidth": 4200,
+    "imageHeight": 2691,
     "actors": [
       "Manager",
       "Admin"
@@ -31175,9 +31175,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.3 View Brand Knowledge Documents",
     "caption": "Figure 113 - Sequence Diagram for View Brand Knowledge Documents",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.3_-_View_Brand_Knowledge_Documents_492712b5.png",
-    "imageWidth": 3400,
-    "imageHeight": 1557,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929311/brandhub-final-review/vpp-ref-seq-3-7-3-a4396e340f25.png",
+    "imageWidth": 4200,
+    "imageHeight": 1831,
     "actors": [
       "Manager",
       "Creator",
@@ -31331,9 +31331,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.4 Upload Brand Knowledge Document",
     "caption": "Figure 114 - Sequence Diagram for Upload Brand Knowledge Document",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.4_-_Upload_Brand_Knowledge_Document_2c2ada55.png",
-    "imageWidth": 3400,
-    "imageHeight": 2267,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929312/brandhub-final-review/vpp-ref-seq-3-7-4-a9d0292b79b6.png",
+    "imageWidth": 4200,
+    "imageHeight": 2808,
     "actors": [
       "Manager",
       "Client"
@@ -31486,9 +31486,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.5 Delete Brand Knowledge Document",
     "caption": "Figure 115 - Sequence Diagram for Delete Brand Knowledge Document",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.5_-_Delete_Brand_Knowledge_Document_5119b472.png",
-    "imageWidth": 3400,
-    "imageHeight": 1980,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929312/brandhub-final-review/vpp-ref-seq-3-7-5-5b87089d4077.png",
+    "imageWidth": 4200,
+    "imageHeight": 2636,
     "actors": [
       "Manager",
       "Client"
@@ -31642,9 +31642,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.6 Generate Caption",
     "caption": "Figure 116 - Sequence Diagram for Generate Caption",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.6_-_Generate_Caption_30bd641e.png",
-    "imageWidth": 3400,
-    "imageHeight": 2152,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929313/brandhub-final-review/vpp-ref-seq-3-7-6-d48c9cb49a15.png",
+    "imageWidth": 4200,
+    "imageHeight": 1956,
     "actors": [
       "Creator"
     ],
@@ -31910,9 +31910,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.7 Generate Ambassador",
     "caption": "Figure 117 - Sequence Diagram for Generate Ambassador",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.7_-_Generate_Ambassador_ed7e778a.png",
-    "imageWidth": 3514,
-    "imageHeight": 2856,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929314/brandhub-final-review/vpp-ref-seq-3-7-7-b7311d9b0ef7.png",
+    "imageWidth": 4200,
+    "imageHeight": 2957,
     "actors": [
       "Creator"
     ],
@@ -32324,9 +32324,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.8 View Image Style Template",
     "caption": "Figure 118 - Sequence Diagram for View Image Style Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.8_-_View_Image_Style_Template_43b595e6.png",
-    "imageWidth": 3400,
-    "imageHeight": 4463,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929315/brandhub-final-review/vpp-ref-seq-3-7-8-319d1b9500cd.png",
+    "imageWidth": 4200,
+    "imageHeight": 5600,
     "actors": [
       "Creator"
     ],
@@ -32639,9 +32639,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.9 Generate Image",
     "caption": "Figure 119 - Sequence Diagram for Generate Image",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.7.9_-_Generate_Image_31752928.png",
-    "imageWidth": 3400,
-    "imageHeight": 3649,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929315/brandhub-final-review/vpp-ref-seq-3-7-9-d9092f6c1cd9.png",
+    "imageWidth": 4200,
+    "imageHeight": 4349,
     "actors": [
       "Creator"
     ],
@@ -32998,9 +32998,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.10 View Video Style Template",
     "caption": "Figure 120 - Sequence Diagram for View Video Style Template",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.10_-_View_Video_Style_Template_414c0f78.png",
-    "imageWidth": 3228,
-    "imageHeight": 3192,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929304/brandhub-final-review/vpp-ref-seq-3-7-10-f2439230676e.png",
+    "imageWidth": 4200,
+    "imageHeight": 3106,
     "actors": [
       "Creator"
     ],
@@ -33241,9 +33241,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.11 Generate Video",
     "caption": "Figure 121 - Sequence Diagram for Generate Video",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.11_-_Generate_Video_18b01db4.png",
-    "imageWidth": 3400,
-    "imageHeight": 1988,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929305/brandhub-final-review/vpp-ref-seq-3-7-11-10fb5f5bb40e.png",
+    "imageWidth": 4200,
+    "imageHeight": 1932,
     "actors": [
       "Creator"
     ],
@@ -33538,9 +33538,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.12 Export File",
     "caption": "Figure 122 - Sequence Diagram for Export File",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.12_-_Export_File_1c1faaa2.png",
-    "imageWidth": 3400,
-    "imageHeight": 2496,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929306/brandhub-final-review/vpp-ref-seq-3-7-12-a7a50b714b23.png",
+    "imageWidth": 4200,
+    "imageHeight": 2151,
     "actors": [
       "Manager",
       "Creator"
@@ -33875,9 +33875,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.13 Crawl Schedule Config",
     "caption": "Figure 123 - Sequence Diagram for Crawl Schedule Config",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590026/brandhub-vpp-ultrahd/3.7.13_-_Crawl_Schedule_Config_47af3fb1.png",
-    "imageWidth": 3400,
-    "imageHeight": 3142,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929307/brandhub-final-review/vpp-ref-seq-3-7-13-d643887627ba.png",
+    "imageWidth": 4200,
+    "imageHeight": 3019,
     "actors": [
       "Admin"
     ],
@@ -34221,9 +34221,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.14 Suggest Hashtag Trend",
     "caption": "Figure 124 - Sequence Diagram for Suggest Hashtag Trend",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.14_-_Suggest_Hashtag_Trend_3b65afef.png",
-    "imageWidth": 3400,
-    "imageHeight": 2780,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929307/brandhub-final-review/vpp-ref-seq-3-7-14-588928ea26a0.png",
+    "imageWidth": 4200,
+    "imageHeight": 2347,
     "actors": [
       "Creator"
     ],
@@ -34511,9 +34511,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.15 View Collaborator Directory",
     "caption": "Figure 125 - Sequence Diagram for View Collaborator Directory",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.15_-_View_Collaborator_Directory_4f6a17ff.png",
-    "imageWidth": 3400,
-    "imageHeight": 1630,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929307/brandhub-final-review/vpp-ref-seq-3-7-15-3ca019863a47.png",
+    "imageWidth": 4200,
+    "imageHeight": 1752,
     "actors": [
       "Owner",
       "Manager"
@@ -34666,9 +34666,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.16 Create Collaborator Profile",
     "caption": "Figure 126 - Sequence Diagram for Create Collaborator Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.16_-_Create_Collaborator_Profile_73f70fb2.png",
-    "imageWidth": 3400,
-    "imageHeight": 2418,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929309/brandhub-final-review/vpp-ref-seq-3-7-16-d9a4276f9753.png",
+    "imageWidth": 4200,
+    "imageHeight": 2926,
     "actors": [
       "Owner",
       "Manager"
@@ -34822,9 +34822,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.17 Update Collaborator Profile",
     "caption": "Figure 127 - Sequence Diagram for Update Collaborator Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.17_-_Update_Collaborator_Profile_e527e8e8.png",
-    "imageWidth": 3400,
-    "imageHeight": 2578,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929309/brandhub-final-review/vpp-ref-seq-3-7-17-321556eaf3f0.png",
+    "imageWidth": 4200,
+    "imageHeight": 3066,
     "actors": [
       "Owner",
       "Manager"
@@ -34977,9 +34977,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.18 Remove Collaborator Profile",
     "caption": "Figure 128 - Sequence Diagram for Remove Collaborator Profile",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.18_-_Remove_Collaborator_Profile_b0c53be7.png",
-    "imageWidth": 3400,
-    "imageHeight": 2396,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929309/brandhub-final-review/vpp-ref-seq-3-7-18-9ca813e9ce45.png",
+    "imageWidth": 4200,
+    "imageHeight": 2902,
     "actors": [
       "Owner",
       "Manager"
@@ -35134,9 +35134,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.7.19 Recommend Collaborator",
     "caption": "Figure 129 - Sequence Diagram for Recommend Collaborator",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590027/brandhub-vpp-ultrahd/3.7.19_-_Recommend_Collaborator_6e025beb.png",
-    "imageWidth": 3400,
-    "imageHeight": 2820,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929310/brandhub-final-review/vpp-ref-seq-3-7-19-1a2b9eec6943.png",
+    "imageWidth": 4200,
+    "imageHeight": 3231,
     "actors": [
       "Manager",
       "Client"
@@ -35574,9 +35574,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.1 Connect Social Account",
     "caption": "Figure 131 - Sequence Diagram for Connect Social Account",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.8.1_-_Connect_Social_Account_61125ad1.png",
-    "imageWidth": 3400,
-    "imageHeight": 2775,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929316/brandhub-final-review/vpp-ref-seq-3-8-1-2c389113ba8e.png",
+    "imageWidth": 4200,
+    "imageHeight": 2730,
     "actors": [
       "Manager",
       "Client"
@@ -35884,9 +35884,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.2 Disconnect Account",
     "caption": "Figure 132 - Sequence Diagram for Disconnect Account",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.2_-_Disconnect_Account_fef01d7c.png",
-    "imageWidth": 3562,
-    "imageHeight": 2585,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929320/brandhub-final-review/vpp-ref-seq-3-8-2-973d3ce8e4c8.png",
+    "imageWidth": 4200,
+    "imageHeight": 2722,
     "actors": [
       "Manager",
       "Client"
@@ -36296,9 +36296,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.3 View Dashboard Post",
     "caption": "Figure 133 - Sequence Diagram for View Dashboard Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.3_-_View_Dashboard_Post_b9daee5d.png",
-    "imageWidth": 3400,
-    "imageHeight": 1946,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929321/brandhub-final-review/vpp-ref-seq-3-8-3-bcb7076cce64.png",
+    "imageWidth": 4200,
+    "imageHeight": 2472,
     "actors": [
       "Owner",
       "Manager",
@@ -36598,9 +36598,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.4 View Posted Detail",
     "caption": "Figure 134 - Sequence Diagram for View Posted Detail",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.4_-_View_Posted_Detail_9a0be95c.png",
-    "imageWidth": 3996,
-    "imageHeight": 2042,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929321/brandhub-final-review/vpp-ref-seq-3-8-4-5624d8560bae.png",
+    "imageWidth": 4200,
+    "imageHeight": 2018,
     "actors": [
       "Owner",
       "Manager",
@@ -36967,9 +36967,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.5 Preview Post",
     "caption": "Figure 135 - Sequence Diagram for Preview Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.5_-_Preview_Post_3b15448a.png",
-    "imageWidth": 3400,
-    "imageHeight": 1728,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929322/brandhub-final-review/vpp-ref-seq-3-8-5-fed3c6672bbd.png",
+    "imageWidth": 4200,
+    "imageHeight": 1979,
     "actors": [
       "Manager",
       "Creator",
@@ -37204,9 +37204,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.6 Schedule Platform Post",
     "caption": "Figure 136 - Sequence Diagram for Schedule Platform Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.6_-_Schedule_Platform_Post_a37e3c7c.png",
-    "imageWidth": 3400,
-    "imageHeight": 2413,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929322/brandhub-final-review/vpp-ref-seq-3-8-6-27caabf0e262.png",
+    "imageWidth": 4200,
+    "imageHeight": 2996,
     "actors": [
       "Manager",
       "Creator"
@@ -37513,9 +37513,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.7 Track Post Status",
     "caption": "Figure 137 - Sequence Diagram for Track Post Status",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.7_-_Track_Post_Status_4bb37326.png",
-    "imageWidth": 3400,
-    "imageHeight": 1817,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929324/brandhub-final-review/vpp-ref-seq-3-8-7-15ba160b3b14.png",
+    "imageWidth": 4200,
+    "imageHeight": 2011,
     "actors": [
       "Owner",
       "Manager",
@@ -37752,9 +37752,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.8 Publish Facebook Post",
     "caption": "Figure 138 - Sequence Diagram for Publish Facebook Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590032/brandhub-vpp-ultrahd/3.8.8_-_Publish_Facebook_Post_94a75197.png",
-    "imageWidth": 3965,
-    "imageHeight": 4055,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929324/brandhub-final-review/vpp-ref-seq-3-8-8-636762d2ee2c.png",
+    "imageWidth": 4200,
+    "imageHeight": 4091,
     "actors": [
       "Manager",
       "Creator"
@@ -38179,9 +38179,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.9 Publish Facebook Story",
     "caption": "Figure 139 - Sequence Diagram for Publish Facebook Story",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590032/brandhub-vpp-ultrahd/3.8.9_-_Publish_Facebook_Story_01a43698.png",
-    "imageWidth": 4035,
-    "imageHeight": 4119,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929325/brandhub-final-review/vpp-ref-seq-3-8-9-b08ca39272a3.png",
+    "imageWidth": 4200,
+    "imageHeight": 4005,
     "actors": [
       "Manager",
       "Creator"
@@ -38607,9 +38607,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.10 Publish Facebook Reels",
     "caption": "Figure 140 - Sequence Diagram for Publish Facebook Reels",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590029/brandhub-vpp-ultrahd/3.8.10_-_Publish_Facebook_Reels_bfae0b84.png",
-    "imageWidth": 3400,
-    "imageHeight": 1927,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929316/brandhub-final-review/vpp-ref-seq-3-8-10-536598b92715.png",
+    "imageWidth": 4200,
+    "imageHeight": 2269,
     "actors": [
       "Manager",
       "Creator"
@@ -38942,9 +38942,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.11 Publish Instagram Post",
     "caption": "Figure 141 - Sequence Diagram for Publish Instagram Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590030/brandhub-vpp-ultrahd/3.8.11_-_Publish_Instagram_Post_1c9e73fc.png",
-    "imageWidth": 3400,
-    "imageHeight": 2092,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929317/brandhub-final-review/vpp-ref-seq-3-8-11-aa487293ac42.png",
+    "imageWidth": 4200,
+    "imageHeight": 2449,
     "actors": [
       "Manager",
       "Creator"
@@ -39296,9 +39296,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.12 Publish Instagram Reels",
     "caption": "Figure 142 - Sequence Diagram for Publish Instagram Reels",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590030/brandhub-vpp-ultrahd/3.8.12_-_Publish_Instagram_Reels_9f708cb1.png",
-    "imageWidth": 3400,
-    "imageHeight": 2239,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929318/brandhub-final-review/vpp-ref-seq-3-8-12-15f73e3a9bc5.png",
+    "imageWidth": 4200,
+    "imageHeight": 2566,
     "actors": [
       "Manager",
       "Creator"
@@ -39658,9 +39658,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.13 Publish Instagram Story",
     "caption": "Figure 143 - Sequence Diagram for Publish Instagram Story",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590030/brandhub-vpp-ultrahd/3.8.13_-_Publish_Instagram_Story_48a9cf74.png",
-    "imageWidth": 3400,
-    "imageHeight": 1807,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929318/brandhub-final-review/vpp-ref-seq-3-8-13-6f961e2cd146.png",
+    "imageWidth": 4200,
+    "imageHeight": 2018,
     "actors": [
       "Manager",
       "Creator"
@@ -39958,9 +39958,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.14 Publish TikTok Video",
     "caption": "Figure 144 - Sequence Diagram for Publish TikTok Video",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.14_-_Publish_TikTok_Video_41baad13.png",
-    "imageWidth": 4256,
-    "imageHeight": 3694,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929319/brandhub-final-review/vpp-ref-seq-3-8-14-988ff80df8a4.png",
+    "imageWidth": 4200,
+    "imageHeight": 3622,
     "actors": [
       "Manager",
       "Creator"
@@ -40396,9 +40396,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.8.15 Publish Threads Post",
     "caption": "Figure 145 - Sequence Diagram for Publish Threads Post",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590031/brandhub-vpp-ultrahd/3.8.15_-_Publish_Threads_Post_f83c85f1.png",
-    "imageWidth": 3400,
-    "imageHeight": 2092,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929319/brandhub-final-review/vpp-ref-seq-3-8-15-a13bf72dfa72.png",
+    "imageWidth": 4200,
+    "imageHeight": 2409,
     "actors": [
       "Manager",
       "Creator"
@@ -40750,9 +40750,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.9.1 Upgrade Plan",
     "caption": "Figure 147 - Sequence Diagram for Upgrade Plan",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590032/brandhub-vpp-ultrahd/3.9.1_-_Upgrade_Plan_4c3603ec.png",
-    "imageWidth": 3400,
-    "imageHeight": 2916,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929325/brandhub-final-review/vpp-ref-seq-3-9-1-4382b4936c94.png",
+    "imageWidth": 4200,
+    "imageHeight": 2847,
     "actors": [
       "Owner"
     ],
@@ -41070,9 +41070,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.9.2 Make Payment (SePay)",
     "caption": "Figure 148 - Sequence Diagram for Make Payment (SePay)",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.2_-_Make_Payment_SePay_874e917e.png",
-    "imageWidth": 3400,
-    "imageHeight": 3198,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929326/brandhub-final-review/vpp-ref-seq-3-9-2-090487aaed97.png",
+    "imageWidth": 4200,
+    "imageHeight": 3246,
     "actors": [
       "Owner"
     ],
@@ -41235,9 +41235,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.9.3 View Invoice History",
     "caption": "Figure 149 - Sequence Diagram for View Invoice History",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.3_-_View_Invoice_History_10c17b7e.png",
-    "imageWidth": 3300,
-    "imageHeight": 2812,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929326/brandhub-final-review/vpp-ref-seq-3-9-3-a31aa2263ebe.png",
+    "imageWidth": 4200,
+    "imageHeight": 2722,
     "actors": [
       "Owner"
     ],
@@ -41497,9 +41497,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.9.4 View AI Credit Tracking",
     "caption": "Figure 150 - Sequence Diagram for View AI Credit Tracking",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.4_-_View_AI_Credit_Tracking_711e5e2a.png",
-    "imageWidth": 3904,
-    "imageHeight": 3414,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929327/brandhub-final-review/vpp-ref-seq-3-9-4-c41eefa7dd2c.png",
+    "imageWidth": 4200,
+    "imageHeight": 2871,
     "actors": [
       "Owner",
       "Manager"
@@ -41918,9 +41918,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.9.5 Buy Credit",
     "caption": "Figure 151 - Sequence Diagram for Buy Credit",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.5_-_Buy_Credit_e2b28694.png",
-    "imageWidth": 3400,
-    "imageHeight": 2595,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929327/brandhub-final-review/vpp-ref-seq-3-9-5-45b19623df2e.png",
+    "imageWidth": 4200,
+    "imageHeight": 2613,
     "actors": [
       "Owner"
     ],
@@ -42284,9 +42284,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.9.6 Set Credit",
     "caption": "Figure 152 - Sequence Diagram for Set Credit",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590033/brandhub-vpp-ultrahd/3.9.6_-_Set_Credit_50771aed.png",
-    "imageWidth": 3400,
-    "imageHeight": 2880,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929328/brandhub-final-review/vpp-ref-seq-3-9-6-f2a09d46c262.png",
+    "imageWidth": 4200,
+    "imageHeight": 3192,
     "actors": [
       "Owner"
     ],
@@ -42630,9 +42630,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.1 Push Notification",
     "caption": "Figure 154 - Sequence Diagram for Push Notification",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.1_-_Push_Notification_e0ef8050.png",
-    "imageWidth": 3400,
-    "imageHeight": 1879,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929238/brandhub-final-review/vpp-ref-seq-3-10-1-3ccf435c6082.png",
+    "imageWidth": 4200,
+    "imageHeight": 5640,
     "actors": [
       "Admin"
     ],
@@ -42904,9 +42904,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.2 Platform Statistics Overview",
     "caption": "Figure 155 - Sequence Diagram for Platform Statistics Overview",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796588668/brandhub-vpp-ultrahd/3.10.2_-_Platform_Statistics_Overview_d04f6c79.png",
-    "imageWidth": 3400,
-    "imageHeight": 1817,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929240/brandhub-final-review/vpp-ref-seq-3-10-2-536147fe7d7f.png",
+    "imageWidth": 4200,
+    "imageHeight": 1659,
     "actors": [
       "Admin"
     ],
@@ -43141,9 +43141,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.3 System Health Monitoring",
     "caption": "Figure 156 - Sequence Diagram for System Health Monitoring",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796588668/brandhub-vpp-ultrahd/3.10.3_-_System_Health_Monitoring_69842193.png",
-    "imageWidth": 3400,
-    "imageHeight": 1802,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929241/brandhub-final-review/vpp-ref-seq-3-10-3-5b451fad2deb.png",
+    "imageWidth": 4200,
+    "imageHeight": 1659,
     "actors": [
       "Admin"
     ],
@@ -43377,9 +43377,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.4 Content Moderation Queue",
     "caption": "Figure 157 - Sequence Diagram for Content Moderation Queue",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.4_-_Content_Moderation_Queue_d0a9819c.png",
-    "imageWidth": 3400,
-    "imageHeight": 2207,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929242/brandhub-final-review/vpp-ref-seq-3-10-4-04349c59f96e.png",
+    "imageWidth": 4200,
+    "imageHeight": 2316,
     "actors": [
       "Admin"
     ],
@@ -43679,9 +43679,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.5 Update User Violation Status",
     "caption": "Figure 158 - Sequence Diagram for Update User Violation Status",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.5_-_Update_User_Violation_Status_a4b77e32.png",
-    "imageWidth": 3621,
-    "imageHeight": 3671,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929243/brandhub-final-review/vpp-ref-seq-3-10-5-21f34f986d38.png",
+    "imageWidth": 4200,
+    "imageHeight": 4075,
     "actors": [
       "Admin"
     ],
@@ -44110,9 +44110,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.6 View User",
     "caption": "Figure 159 - Sequence Diagram for View User",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.6_-_View_User_d0edf5ac.png",
-    "imageWidth": 3674,
-    "imageHeight": 3232,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929244/brandhub-final-review/vpp-ref-seq-3-10-6-32051efb595e.png",
+    "imageWidth": 4200,
+    "imageHeight": 3528,
     "actors": [
       "Admin"
     ],
@@ -44528,9 +44528,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.7 Create User",
     "caption": "Figure 160 - Sequence Diagram for Create User",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.7_-_Create_User_5bbc338c.png",
-    "imageWidth": 3400,
-    "imageHeight": 2198,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929244/brandhub-final-review/vpp-ref-seq-3-10-7-fb30658518bf.png",
+    "imageWidth": 4200,
+    "imageHeight": 2363,
     "actors": [
       "Admin"
     ],
@@ -44830,9 +44830,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.8 Update User",
     "caption": "Figure 161 - Sequence Diagram for Update User",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.8_-_Update_User_e0133c67.png",
-    "imageWidth": 3400,
-    "imageHeight": 2180,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929245/brandhub-final-review/vpp-ref-seq-3-10-8-a779c0ab5c47.png",
+    "imageWidth": 4200,
+    "imageHeight": 2183,
     "actors": [
       "Admin"
     ],
@@ -45124,9 +45124,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.9 Deactivate User",
     "caption": "Figure 162 - Sequence Diagram for Deactivate User",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.9_-_Deactivate_User_af0f71a5.png",
-    "imageWidth": 3400,
-    "imageHeight": 2820,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929246/brandhub-final-review/vpp-ref-seq-3-10-9-0b3af0efe9fc.png",
+    "imageWidth": 4200,
+    "imageHeight": 3106,
     "actors": [
       "Admin"
     ],
@@ -45517,9 +45517,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.10 View AI Credit Price List",
     "caption": "Figure 163 - Sequence Diagram for View AI Credit Price List",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.10_-_View_AI_Credit_Price_List_60cd4e39.png",
-    "imageWidth": 3400,
-    "imageHeight": 1403,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929238/brandhub-final-review/vpp-ref-seq-3-10-10-6029235f0160.png",
+    "imageWidth": 4200,
+    "imageHeight": 1463,
     "actors": [
       "Owner",
       "Admin"
@@ -45673,9 +45673,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.11 Update AI Credit Price",
     "caption": "Figure 164 - Sequence Diagram for Update AI Credit Price",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.11_-_Update_AI_Credit_Price_398e3a47.png",
-    "imageWidth": 3400,
-    "imageHeight": 2106,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929238/brandhub-final-review/vpp-ref-seq-3-10-11-865ef5b7a67f.png",
+    "imageWidth": 4200,
+    "imageHeight": 2738,
     "actors": [
       "Admin"
     ],
@@ -45830,9 +45830,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.12 Import AI Credit Price CSV",
     "caption": "Figure 165 - Sequence Diagram for Import AI Credit Price CSV",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.12_-_Import_AI_Credit_Price_CSV_993dd5cd.png",
-    "imageWidth": 3400,
-    "imageHeight": 2257,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929238/brandhub-final-review/vpp-ref-seq-3-10-12-ca777ff0782f.png",
+    "imageWidth": 4200,
+    "imageHeight": 2605,
     "actors": [
       "Admin"
     ],
@@ -45996,9 +45996,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.13 View Revenue Dashboard",
     "caption": "Figure 166 - Sequence Diagram for View Revenue Dashboard",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796588668/brandhub-vpp-ultrahd/3.10.13_-_View_Revenue_Dashboard_98f8469e.png",
-    "imageWidth": 3400,
-    "imageHeight": 1781,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929240/brandhub-final-review/vpp-ref-seq-3-10-13-e281e739b3a2.png",
+    "imageWidth": 4200,
+    "imageHeight": 1565,
     "actors": [
       "Admin"
     ],
@@ -46233,9 +46233,9 @@
     "category": "UML Sequence Diagram",
     "title": "Sequence Diagram - 3.10.14 Export Report File PDF",
     "caption": "Figure 167 - Sequence Diagram for Export Report File PDF",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796590008/brandhub-vpp-ultrahd/3.10.14_-_Export_Report_File_PDF_6acf5a5e.png",
-    "imageWidth": 3400,
-    "imageHeight": 2971,
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796929241/brandhub-final-review/vpp-ref-seq-3-10-14-c08f3f667edb.png",
+    "imageWidth": 4200,
+    "imageHeight": 2887,
     "actors": [
       "Admin"
     ],

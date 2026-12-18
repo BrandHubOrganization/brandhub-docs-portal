@@ -32,7 +32,7 @@
     "category": "Package Diagram",
     "title": "BrandHub Frontend Package Diagram (brandhub-web)",
     "caption": "Figure 2 - BrandHub Frontend Package Diagram (brandhub-web)",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583552/brandhub-vpp-ultrahd/BrandHub_-_FE_Package_Diagram_1da90a81.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796926232/brandhub-final-review/package-labels-frontend-9bb79e738d1e.png",
     "imageWidth": 4973,
     "imageHeight": 3594,
     "actors": [
@@ -56,7 +56,7 @@
     "category": "Package Diagram",
     "title": "BrandHub Backend Package Diagram (API Gateway, Business Service, Publisher Service, AI Service)",
     "caption": "Figure 3 - BrandHub Backend Package Diagram (API Gateway, Business Service, Publisher Service, AI Service)",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583552/brandhub-vpp-ultrahd/BE_Package_Diagram_2ea0306c.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796926995/brandhub-final-review/package-labels-backend-b8209444930d.png",
     "imageWidth": 5600,
     "imageHeight": 1657,
     "actors": [
@@ -320,7 +320,7 @@
     "category": "Database & ERD",
     "title": "BrandHub MongoDB ERD (1/4): Content Requests, Tasks, Approvals, Role Sections & Surveys",
     "caption": "Figure 14 - BrandHub MongoDB ERD (1/4): Content Requests, Tasks, Approvals, Role Sections & Surveys",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583554/brandhub-vpp-ultrahd/R4_-_ERD_MongoDB_1_-_Content_Requests_Tasks_Approvals_Role_Secti_1269bf86.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796928286/brandhub-final-review/erd-clean-mongo-1-d3c9942693a0.png",
     "imageWidth": 4012,
     "imageHeight": 5600,
     "actors": [
@@ -344,7 +344,7 @@
     "category": "Database & ERD",
     "title": "BrandHub MongoDB ERD (2/4): Social Publishing (4 Platforms), Workspace Chat & Calls",
     "caption": "Figure 15 - BrandHub MongoDB ERD (2/4): Social Publishing (4 Platforms), Workspace Chat & Calls",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583555/brandhub-vpp-ultrahd/R4_-_ERD_MongoDB_2_-_Social_Publishing_4_Platforms_Workspace_Cha_1643fa4a.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796928289/brandhub-final-review/erd-clean-mongo-2-b96713d2e315.png",
     "imageWidth": 4200,
     "imageHeight": 4578,
     "actors": [
@@ -368,7 +368,7 @@
     "category": "Database & ERD",
     "title": "BrandHub MongoDB ERD (3/4): Material Repository, Client Vault, Mail & Brand Knowledge",
     "caption": "Figure 16 - BrandHub MongoDB ERD (3/4): Material Repository, Client Vault, Mail & Brand Knowledge",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583555/brandhub-vpp-ultrahd/R4_-_ERD_MongoDB_3_-_Material_Repository_Client_Vault_Mail_Brand_933d2dfa.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796928292/brandhub-final-review/erd-clean-mongo-3-b78f5a3bbcc8.png",
     "imageWidth": 4200,
     "imageHeight": 3448,
     "actors": [
@@ -392,7 +392,7 @@
     "category": "Database & ERD",
     "title": "BrandHub MongoDB ERD (4/4): Video Studio, AI Video Execution Journals & Health Monitoring",
     "caption": "Figure 17 - BrandHub MongoDB ERD (4/4): Video Studio, AI Video Execution Journals & Health Monitoring",
-    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796583555/brandhub-vpp-ultrahd/R4_-_ERD_MongoDB_4_-_Video_Studio_AI_Video_Execution_Journals_He_aa55df7d.png",
+    "imageUrl": "https://res.cloudinary.com/dvwt6npcl/image/upload/v1796928295/brandhub-final-review/erd-clean-mongo-4-ec5a1e7b7320.png",
     "imageWidth": 4200,
     "imageHeight": 2447,
     "actors": [
