@@ -1,9 +1,13 @@
 # KỊCH BẢN ĐẠO DIỄN DEMO SONG SONG 2 MÁY — 20 ĐẾN 25 PHÚT (0% SELENIUM)
 
-> Bản tham khảo 20–25 phút. Buổi bảo vệ ngày 06/12 dùng [kịch bản đạo diễn 45 phút](../../../brandhub-final_report/presentation/02_demo_preparation/BRANDHUB_KICH_BAN_DAO_DIEN_45_PHUT.md) để theo dõi lượt của hai TV, thao tác trên điện thoại và phạm vi reset trước buổi tập.
+> Bản tham khảo 20–25 phút. Buổi bảo vệ dùng [kịch bản đạo diễn 45 phút](../../../brandhub-final_report/presentation/02_demo_preparation/BRANDHUB_KICH_BAN_DAO_DIEN_45_PHUT.md) để theo dõi lượt của hai TV, thao tác trên điện thoại và phạm vi reset trước buổi tập.
+
+> **Tổng duyệt trên production · Kit 1.6.5** — Chỉ xem và điền thử trên biểu mẫu chưa lưu. Các bước nộp, trả bài, duyệt và xuất bản được mô tả bằng lời hoặc bản ghi sẵn. Không tạo đơn thanh toán, gửi phiếu, khởi chạy tự đăng hay đặt lại dữ liệu. Nếu biểu mẫu tự lưu, chỉ quan sát.
+>
+> **Chuẩn bị hai máy** — Chạy máy A trước 20 phút và máy B trước 15 phút. Đợi mở hết tab rồi về Ctrl+1 từng hồ sơ. B1 dùng Brave cho Creator và Owner cá nhân, B2 dùng Chrome cho Client, Guest dùng hồ sơ Edge riêng. Nếu launcher báo trình duyệt dự phòng, theo mã B1/B2. Nếu Client Vault chưa hiển thị dung lượng, chỉ trình bày tài liệu đã có. Khi gặp 429, chờ hết Retry-After hoặc tối thiểu 60 giây, mở lại riêng đường dẫn lỗi. Không mở lại toàn bộ.
 
 **Chiến dịch mẫu**: Tuyển sinh Đại học FPT Khóa K23 — Năm 2027 (`SE08 Digital Agency`)
-**Công cụ điều phối**: Extension **FPTU Campaign Content Kit v1.5.3** trên từng trình duyệt dùng để trình chiếu.
+**Công cụ điều phối**: Extension **FPTU Campaign Content Kit v1.6.5** trên từng trình duyệt dùng để trình chiếu.
 **Kho clip B-roll đi kèm**: `demo_clips/fptu_canh2_lab_ban_dan_broll.mp4` *(Cảnh 2 chuẩn 9:16)* & `demo_clips/fptu_canh1_workshop_vr_du_phong.mp4` *(Dự phòng Cảnh 1 nếu sóng yếu)*
 
 > **Quy ước 2 Người dẫn trên Sân khấu**:
@@ -40,14 +44,13 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 2. **Chuẩn bị `Shoot-to-Publish` (Từ quay đến đăng) trong Personal Studio cho clip đầu buổi:**
    - **Thanh 5 bước bài Video (`SHORT_VIDEO`):** `1. Brief → 2. Quay & Tư liệu (step=production) → 3. Dựng Video (step=editing: Node ghép video & CapCut Video Space) → 4. Caption & xem trước → 5. Duyệt & đăng` *(khác với bài Ảnh `POST` gồm 4 bước: `1. Brief → 2. Sản xuất → 3. Caption & xem trước → 4. Duyệt & đăng`)*.
    - **Tài khoản trên Máy B:** Nguyễn Chơn Phước (`chontem123@gmail.com`) — vừa là **`Creator`** trong Agency `SE08`, vừa là **`Owner`** trong Personal Studio để phối hợp 2 người chạy **`Shoot-to-Publish · Làm hết`**.
-   - **Nạp dữ liệu Personal & Kiểm tra trước giờ chiếu:** Mở [Solo · Clip mở màn — `2. Quay & Tư liệu` (`.../editor?taskId=45b2b71d-...&step=production`)](https://brandhub.id.vn/workspaces/0fadf9bd-5a73-4ec0-9729-efe5767f3684/editor?taskId=45b2b71d-9201-44f2-8dd4-9098aabf4bbb&step=production) (nếu cần tạo mới 6 cảnh trống thì bấm **BH → Dữ liệu → `Nạp mẫu Personal Studio`**). Xác nhận nhãn đầu thẻ hiện sạch **`0/6 cảnh đã quay`**, ô **Facebook Reels Page** đang chọn đúng Page **`Tuyển Sinh 2026`** và ô **Chế độ đăng** đang ở **`Duyệt trước khi đăng`** *(khi diễn tập không đăng thật, dùng task `Personal Studio · Tập Safari / Tập Expo Go` và giữ `Duyệt trước khi đăng`; chỉ khi chạy mở màn chính thức mới chuyển sang `Tự đăng sau khi dựng`)*.
+   - Mở B1 Tab 1, kiểm tra Solo · Clip mở màn, 0/3 cảnh Nước FPT, chọn Duyệt trước khi đăng. Nếu số cảnh khác, giữ nguyên dữ liệu và dùng bản dự phòng.
    - Ghim sẵn tab **`2. Quay & Tư liệu`** (`step=production`) và **`3. Dựng Video`** (`step=editing`) của Personal Studio cạnh các tab Agency; giữ tệp clip dọc 9:16 dự phòng trên Máy B.
-3. **Đưa dữ liệu demo SE08 về trạng thái chuẩn**:
-   - Trên **Máy A · Edge · `Admin`**, bấm **BH → Dữ liệu → Reset dữ liệu demo SE08 → Xác nhận Reset dữ liệu demo**.
-   - **An toàn ảnh tham chiếu tải thủ công**: Bộ lọc Reset dọn bản nháp (`draft = true`), video quay thử (`VIDEO`), và ảnh AI sinh từ Studio (`ai_source` / thư mục `Brandhub AI Ambassador`), kiểm tra lại bộ ảnh tham chiếu trong Kho tài nguyên Workspace sau khi reset.
-   - Sau Reset, kiểm tra xác nhận bài **`[Tuần 3 - Bài trọng điểm]`** ở Brave Máy B (`Creator`): cả hai phần **Hình ảnh & Tư liệu Media (`POST.MEDIA`)** và **Nội dung (`POST.CAPTION`)** đều ở trạng thái **`DRAFT`**, cho phép sửa, bài chưa đính kèm ảnh (`media = []`) và chưa hẹn giờ đăng (`scheduledAt = null`).
+3. **Kiểm tra SE08**
+   - Đối chiếu bài Tuần 3 ở A1 và B2 trước khi chiếu.
+   - Nếu dữ liệu đã duyệt, minh họa bằng bản ghi v1 → v2.
 4. **Chuẩn bị ảnh quảng cáo với Avatar AI & Ambassador (Máy B · Brave · `Creator`)**:
-   - Đảm bảo trong Kho tài nguyên Workspace `SE08` có sẵn ảnh **sản phẩm bình giữ nhiệt FPTU Open Day** (logo rõ nét), **ảnh dáng mẫu** cầm bình ngang ngực, và ảnh chân dung **Ambassador K23 Minh Anh** dự phòng.
+   - Đảm bảo trong Kho tài nguyên Workspace `SE08` có sẵn ảnh **sản phẩm bình Nước FPT Open Day** (logo rõ nét), **ảnh dáng mẫu** cầm bình ngang ngực, và ảnh chân dung **Ambassador K23 Minh Anh** dự phòng.
    - Trong **Máy B · Brave · `Creator`**, mở tab Studio Ảnh gắn bài Tuần 3.
      `/workspaces/b47477c4-13ad-44ff-8c49-f73f1837461b/studio?media=image&taskId=c6453698-cf56-38c1-96d2-90ccdd985228`
    - Extension góc dưới phải tự hiển thị sẵn 3 nút 1 chạm cho `Creator` tại Studio:
@@ -70,26 +73,18 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 
 1. **Máy A:** xếp Brave **Manager**, Chrome **Owner**, Edge **Admin** theo thứ tự dễ chuyển. **Máy B:** xếp Brave **Creator**, Chrome **Client**. Kiểm tra tên vai trò trên Kit ở từng trình duyệt. Đóng hộp thoại còn mở từ buổi tập và ghim tab đã chuẩn bị.
 2. Mỗi máy giữ kịch bản ở màn hình điều khiển riêng hoặc bản in. Mở sẵn cửa sổ riêng tư cho các trang công khai. Trên máy B, đặt hai clip dự phòng và ảnh đã duyệt ở thư mục dễ mở.
-3. Chỉ reset trước giờ diễn nếu hai máy đã thống nhất. Sau reset, kiểm tra bài ảnh **[Tuần 3 - Bài trọng điểm]** ở Agency và task **Solo · Clip mở màn** ở Không gian Cá nhân là hai task riêng. Dùng đúng workspace trước khi bắt đầu mỗi phần.
+3. Kiểm tra trạng thái duyệt của cả hai phần Media và Caption.
 4. Khi bàn giao, gọi ngắn theo mẫu **“Đã nộp Media, Máy A mở Duyệt bài”**. Bên nhận bấm **↻ Làm mới dữ liệu BrandHub** nếu màn hình vẫn còn trạng thái cũ. Nếu Kit bị ẩn, dùng **Alt+Shift+H** hoặc **BH → Nút trong tab**.
 
-### 00:00–03:30 · Quay song song sáu cảnh và khởi chạy `Shoot-to-Publish · Làm hết`
+### 00:00–03:30 · Quay song song ba cảnh và khởi chạy `Shoot-to-Publish · Làm hết`
 
 1. **Phối hợp 2 người Personal Studio (Mobile Cameraman ↔ Website Director):** Trên Máy B, Lộc mở sẵn tab **Solo · Clip mở màn** tại bước **`2. Quay & Tư liệu`** (`step=production`) dưới quyền **`Owner`** (thanh 5 bước bài Video: `1. Brief → 2. Quay & Tư liệu → 3. Dựng Video → 4. Caption & xem trước → 5. Duyệt & đăng`). TV trái chuẩn bị Gói truyền thông của Agency.
-2. Trung cầm **bình giữ nhiệt FPTU** trước Hội đồng. Trên điện thoại (Safari Web hoặc Expo Go Mobile), Phước quay dọc khoảng 3 giây mỗi cảnh và **bấm quay liên tiếp các cảnh tiếp theo mà không cần chờ clip trước tải xong** (hệ thống tự tải nền song song không khóa nút quay), trong khi màn hình Website Director của Lộc tự động đồng bộ real-time từng cảnh lên **`1/6..6/6`** và hiển thị **khung dựng timeline AI mô phỏng CapCut trực tiếp ngay trong `Shoot-to-Publish` (`EditStage`)**:
+2. Quay dọc 9:16, mỗi cảnh 7 giây. **1. Nhận diện** — lia cận logo Nước FPT dưới ánh sáng tự nhiên. **2. Trải nghiệm** — xoay thân chai rồi mở nắp bằng một tay. **3. Kết** — uống nước, đặt chai cạnh laptop và giữ logo trong khung.
 
-   | Cảnh | Trung thực hiện |
-   | --- | --- |
-   | 1 · Giới thiệu | Giơ bình ngang ngực, logo hướng về máy. |
-   | 2 · Logo FPTU | Giữ bình đứng yên để quay cận logo. |
-   | 3 · Chi tiết sản phẩm | Xoay nhẹ bình để thấy nắp và thân. |
-   | 4 · Thao tác | Mở nắp, giữ tay và bình trong khung. |
-   | 5 · Bối cảnh demo | Đặt bình cạnh bảng tên hoặc laptop BrandHub. |
-   | 6 · Kết | Cầm bình trở lại, nhìn vào máy và mỉm cười. |
 
-   Trước khi bấm chạy, kiểm tra nhãn **`6/6 cảnh đã quay`** (nếu một cảnh có nhiều clip thì chọn **`Chọn clip chính`**). Nếu chưa đủ 6/6 cảnh khi hết giờ mở màn, dừng quay và chuyển lượt sang TV trái.
-3. Cuộn lên thẻ **`Shoot-to-Publish`**, kiểm tra ô **`Facebook Reels Page`** đang chọn đúng **`Tuyển Sinh 2026`**, chuyển ô **`Chế độ đăng`** sang **`Tự đăng sau khi dựng`**, rồi bấm nút cam **`Shoot-to-Publish · Làm hết`** đúng một lần.
-4. **Chờ thấy:** trên Mobile (`Nộp → Dựng 9:16 → Caption → Đăng`) / trên Web (`Đã nhận cảnh → Dựng video AI → Caption → Đăng video`) cùng bàn dựng timeline AI kiểu CapCut (`EditStage`) đang lắp ghép các phân cảnh. Bàn giao lượt cho TV trái; Lộc giữ tab **`2. Quay & Tư liệu`** / **`3. Dựng Video`** để theo dõi ngầm và dành phần công bố kết quả đến cuối buổi.
+   Trước khi bấm chạy, kiểm tra nhãn **`3/3 cảnh đã quay`** (nếu một cảnh có nhiều clip thì chọn **`Chọn clip chính`**). Nếu chưa đủ 3/3 cảnh khi hết giờ mở màn, dừng quay và chuyển lượt sang TV trái.
+3. Giữ Duyệt trước khi đăng và chỉ vào nút Làm hết. Dùng bản dựng mẫu khi tập.
+4. Giải thích các bước dựng, tạo caption và duyệt trước khi xuất bản.
 
 ### 03:30–05:00 · Tạo gói mẫu và cho xem báo giá công khai
 
@@ -112,7 +107,7 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 
 **Lượt trên sân khấu.** TV phải · Tuấn nói, Lộc bấm. TV trái mở sẵn Brief và Duyệt bài.
 
-1. **Máy A · Brave · Manager:** giữ Brief hình ảnh để người dẫn chỉ tỷ lệ 4:5 và sản phẩm bình giữ nhiệt FPTU.
+1. **Máy A · Brave · Manager:** giữ Brief hình ảnh để người dẫn chỉ tỷ lệ 4:5 và sản phẩm bình Nước FPT.
 2. **Máy B · Brave · Creator:** mở Studio Ảnh đã gắn đúng task. Bấm **Kit → Tạo Avatar AI (Người mẫu K23)**, kiểm tra mô tả rồi bấm **Tạo mẫu**. Sau khi thấy mẫu đạt, bấm **Lưu kho** hoặc chọn ảnh Avatar dự phòng đã chuẩn bị.
 3. Chọn đủ **Người mẫu**, **Sản phẩm** và **Dáng mẫu**. Bấm **Kit → Ghép sản phẩm 4:5 (Bình FPTU)**, kiểm tra tỷ lệ và prompt, rồi bấm **Tạo ảnh**. Khi có kết quả, kiểm tra logo, tay cầm bình và khung ảnh.
 4. Bấm **Kit → Gắn ảnh vào Bài → Sang Nộp Media**. **Chờ thấy:** Editor mở đúng bài Tuần 3, thẻ **Sản xuất** có thumbnail. Bấm **Kit → Lưu & Nộp Media → Bước 3**. Nếu dùng ảnh dự phòng, tải ảnh vào **Hình ảnh & Tư liệu**, bấm **Lưu → Nộp phần** sau khi thumbnail xuất hiện.
@@ -145,9 +140,9 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 
 ### 16:00–17:30 · Đăng bài ảnh và đối chiếu kết quả
 
-**Lượt trên sân khấu.** TV trái · Phước nói, Trung bấm Đăng ngay cho bài ảnh. Nếu dành một lượt cho TV phải mở link bài ảnh, Lộc nói và Tuấn bấm. Giữ link clip Personal đến cuối.
+**TV trái** Phước trình bày, Trung kiểm tra bài. **TV phải** Lộc đối chiếu lịch.
 
-1. **Máy A · Brave · Manager:** kiểm tra đúng bài ảnh Tuần 3, thumbnail, caption v2 và các kênh dự kiến. Bấm **Đăng ngay** một lần khi màn hình cho phép.
+1. **Manager** kiểm tra kênh và trạng thái duyệt, dừng trước Đăng ngay.
 2. **Máy B · Brave · Creator:** mở **Lịch nội dung** để đối chiếu. **Chờ thấy:** trạng thái từng kênh và link công khai nếu đã có. Dùng cửa sổ riêng tư mở link thực tế.
 3. Nếu còn xử lý hoặc có kênh lỗi, giữ màn hình trạng thái, nói đúng kết quả đang thấy và chuyển sang phần Credit theo giờ. Kiểm tra lại trước khi kết luận bài đã lên sóng.
 
@@ -155,27 +150,27 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 
 **Lượt trên sân khấu.** TV trái · Trung nói phần Credit, Ân nói phần `Admin`. Phước bấm xuyên suốt trên TV trái. Khi chuyển sang Cổng Khách hàng, TV phải · Lộc nói, Tuấn bấm.
 
-1. **Máy A · Chrome · `Owner`:** mở **Ví Tín dụng AI**, bấm **Kit → `Điền Nạp 10 Credits (2.000đ)`**. Kiểm tra số lượng (`10`) và thành tiền (`2.000 VND`), rồi bấm **`Thanh toán 2.000 VND`** để hiện mã SePay VietQR. **Dừng tại màn hình mã VietQR — tuyệt đối không chuyển khoản thật trên sân khấu.**
+1. **Owner** mở Ví AI Credit, dừng trước Thanh toán. Minh họa bằng ảnh VietQR có sẵn.
 2. **Máy A · Edge · `Admin`:** mở lần lượt 3 màn hình quản trị: **Doanh thu** (`/admin?view=revenue`), **Kiểm duyệt** (`/admin?view=moderation` — `FR 3.10.4`), và **Gói dịch vụ** (`/admin?view=plans` — 6 gói Personal Studio & Agency).
 3. **Máy B · Chrome · `Client` & Cửa sổ riêng tư `Guest`:** chiếu **Cổng Khách hàng** (`/portal`) và **Thư viện Client Vault** (`/library`). Sau đó dùng cửa sổ riêng tư mở khảo sát công khai dành cho `Guest` và chỉ nút **`Gửi phản hồi`** (giữ hai cửa sổ tách biệt để không mất phiên `Client`).
 
 ### 21:00–25:00 · Công bố kết quả `Shoot-to-Publish` trên Facebook Reels
 
 1. Trong lúc TV trái trình bày Credit và `Admin`, **Lộc** kiểm tra tab **`2. Quay & Tư liệu`** (`step=production`) và **`3. Dựng Video`** (`step=editing`: `Node ghép video` & `CapCut Video Space`) của Personal Studio ở Máy B.
-2. **TV phải · Tuấn nói, Lộc bấm:** chiếu **các lớp timeline AI kiểu CapCut (`EditStage`) đã dựng xong**, phần **Caption & Hashtags tự sinh bám sát 6 cảnh video**, và bấm **`Mở bài đã đăng`** (trên Mobile là **`Xem Facebook Reel`**) để phát Facebook Reel thực tế trên Page **`Tuyển Sinh 2026`**.
+2. **TV phải · Tuấn nói, Lộc bấm:** chiếu **các lớp timeline AI kiểu CapCut (`EditStage`) đã dựng xong**, phần **Caption & Hashtags tự sinh bám sát 3 cảnh video**, và bấm **`Mở bài đã đăng`** (trên Mobile là **`Xem Facebook Reel`**) để phát Facebook Reel thực tế trên Page **`Tuyển Sinh 2026`**.
 3. Nếu Facebook chưa trả link, bấm Play phát trực tiếp trình phát `<video>` bản dựng 9:16 và Caption AI **đã nhúng sẵn ngay trong thẻ `Shoot-to-Publish`** (hoặc bấm **`Mở lại bản dựng`** / **`Xem bản dựng`**) và giải thích trung thực trạng thái kênh đang xử lý. Nếu bước dựng chưa xong, mở clip dọc 9:16 dự phòng và nói rõ nguồn clip.
 
 ---
 
 ## 4. Lời dẫn và điểm trình chiếu từng phút (`00:00 → 25:00`)
 
-### HỒI MỞ MÀN (`00:00 – 03:30`) — Quay song song 6 cảnh và khởi chạy `Shoot-to-Publish · Làm hết`
+### HỒI MỞ MÀN (`00:00 – 03:30`) — Quay song song 3 cảnh và khởi chạy `Shoot-to-Publish · Làm hết`
 > Khởi chạy tác vụ Personal Studio 2 người ở đầu buổi (Mobile quay tải nền song song không chờ ↔ Web Director đồng bộ real-time & hiển thị bàn dựng CapCut `EditStage`) để xử lý video trong lúc hai máy trình bày Agency.
 
 | Phút | MÁY A (Màn hình Trái) | MÁY B (Màn hình Phải) | 🎤 Người nói & 🎯 Điểm nhấn chú ý cho Hội đồng |
 | :--- | :--- | :--- | :--- |
-| `00:00 – 01:45` | **TV trái** chuẩn bị màn hình Gói truyền thông của Agency. | **Mobile ↔ TV phải.** Phước quay liên tiếp 6 cảnh bình FPTU trên điện thoại (tải nền song song không chờ); Web bước **`2. Quay & Tư liệu`** đồng bộ real-time `1/6 → 6/6`. | Hội đồng thấy thanh **5 bước bài Video** (`Brief → Quay & Tư liệu → Dựng Video → Caption → Duyệt & đăng`) và cơ chế tải nền song song đồng bộ tức thời lên Web. |
-| `01:45 – 03:30` | **TV trái** sẵn sàng nhận lượt sau khi tác vụ vào hàng chờ. | Chọn **`Chế độ đăng: Tự đăng sau khi dựng`** (Page `Tuyển Sinh 2026`) và bấm **`Shoot-to-Publish · Làm hết`** đúng 1 lần. | Giới thiệu bàn dựng timeline AI mô phỏng **CapCut (`EditStage`)** ngay trong `Shoot-to-Publish` (cùng `Node ghép video` & `CapCut Video Space` ở `3. Dựng Video`). Giữ kết quả đến cuối buổi. |
+| `00:00 – 01:45` | Chuẩn bị Gói truyền thông. | Quay logo, mở nắp, uống nước và đặt chai cạnh laptop. | Theo dõi 1/3 → 3/3. |
+| `01:45 – 03:30` | Chuẩn bị nhận lượt. | Giữ Duyệt trước khi đăng. | Giới thiệu timeline bằng bản ghi. |
 
 ---
 
@@ -192,10 +187,10 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 
 | Phút | MÁY A (Màn hình Trái) | MÁY B (Màn hình Phải) | 🎤 Người nói & 🎯 Điểm nhấn chú ý cho Hội đồng |
 | :--- | :--- | :--- | :--- |
-| `07:30 – 09:00` | **[Brave Máy A · `Manager`]**<br>Mở **Master Brief** chiến dịch Tuyển sinh ĐH FPT K23 (`Bước 1` của `/campaigns`) để đối chiếu yêu cầu hình ảnh: tỷ lệ `4:5 Feed`, nhận diện cam FPT, làm nổi bật bình giữ nhiệt FPTU Open Day cùng gương mặt Đại sứ sinh viên K23 đồng nhất. | **[Brave Máy B · `Creator` · Tab 2 → Tab 3]**<br>1. Tại tab **Studio Ảnh đã gắn sẵn Task Tuần 3** (`/studio?media=image&taskId=c6453698...`):<br>   - **Bước tạo Avatar AI**: Trong ô **`Người mẫu`**, bấm nút Extension **`Tạo Avatar AI (Người mẫu K23)`** → nhấn **`Tạo mẫu`** để AI sinh chân dung Đại sứ sinh viên K23 rồi bấm **`Lưu kho`** giữ làm gương mặt thương hiệu *(nếu mạng chậm, chọn nhanh ảnh Minh Anh K23 đã lưu trong Kho/Mẫu)*.<br>   - **Bước Ghép sản phẩm `4:5`**: Chọn **`Sản phẩm`** (bình giữ nhiệt FPTU) và **`Dáng mẫu`** (tư thế cầm bình ngang ngực). Bấm **`Ghép sản phẩm 4:5 (Bình FPTU)`** *(tự chọn tỷ lệ `4:5 Feed` & điền prompt chuẩn)* → bấm **`Tạo ảnh`** trước `07:55`.<br>2. Phóng to output kiểm tra khuôn mặt Avatar, bàn tay cầm bình và logo FPT. Bấm Extension **`Gắn ảnh vào Bài → Sang Nộp Media`** *(tự bấm `Gắn Task` và mở Editor bước **`2. Sản xuất`**)*.<br>3. Tại bước **`2. Sản xuất`** trên Editor: kiểm tra thumbnail ảnh đã gắn → bấm **`Lưu & Nộp Media → Bước 3`** *(hoặc bấm tay **Lưu → Nộp phần** cho `POST.MEDIA`)*. *(Nếu sau `08:25` ảnh Studio chưa đạt, tải ảnh dự phòng vào `POST.MEDIA`, nói rõ nguồn ảnh rồi Lưu & Nộp phần)*. | **🎤 Người nói A (Máy A)** mở nhịp giới thiệu Brief hình ảnh (`10 giây`), sau đó **Người nói B (Máy B)** thuyết minh toàn bộ quá trình tạo Avatar & ghép ảnh + nộp Media.<br>**🎯 Hội đồng chú ý**:<br>- **Màn Trái**: Yêu cầu nhận diện thương hiệu trong Brief của `Manager` (`màu cam FPT, sản phẩm quà tặng Open Day`).<br>- **Màn Phải (3 điểm ăn điểm lớn nhất)**:<br>  1. **Tạo Avatar AI ngay trong ô `Người mẫu` (`StudioModelCreator`)** giúp Agency sở hữu Đại sứ thương hiệu đồng nhất xuyên suốt chiến dịch thay vì phụ thuộc ảnh stock rời rạc.<br>  2. **Kiến trúc 3 đầu vào (`Người mẫu + Sản phẩm + Dáng mẫu`)** ép AI giữ nguyên logo thật trên bình giữ nhiệt và đúng dáng cầm sản phẩm tỷ lệ `4:5 Feed`.<br>  3. **Handoff 1 chạm (`Gắn Task`)**: Ảnh vừa tạo đi thẳng vào đúng mục `POST.MEDIA` của `[Tuần 3 - Bài trọng điểm]` để **Nộp phần** độc lập với Caption! |
+| `07:30 – 09:00` | **[Brave Máy A · `Manager`]**<br>Mở **Master Brief** chiến dịch Tuyển sinh ĐH FPT K23 (`Bước 1` của `/campaigns`) để đối chiếu yêu cầu hình ảnh: tỷ lệ `4:5 Feed`, nhận diện cam FPT, làm nổi bật bình Nước FPT Open Day cùng gương mặt Đại sứ sinh viên K23 đồng nhất. | **[Brave Máy B · `Creator` · Tab 2 → Tab 3]**<br>1. Tại tab **Studio Ảnh đã gắn sẵn Task Tuần 3** (`/studio?media=image&taskId=c6453698...`):<br>   - **Bước tạo Avatar AI**: Trong ô **`Người mẫu`**, bấm nút Extension **`Tạo Avatar AI (Người mẫu K23)`** → nhấn **`Tạo mẫu`** để AI sinh chân dung Đại sứ sinh viên K23 rồi bấm **`Lưu kho`** giữ làm gương mặt thương hiệu *(nếu mạng chậm, chọn nhanh ảnh Minh Anh K23 đã lưu trong Kho/Mẫu)*.<br>   - **Bước Ghép sản phẩm `4:5`**: Chọn **`Sản phẩm`** (bình Nước FPT) và **`Dáng mẫu`** (tư thế cầm bình ngang ngực). Bấm **`Ghép sản phẩm 4:5 (Bình FPTU)`** *(tự chọn tỷ lệ `4:5 Feed` & điền prompt chuẩn)* → bấm **`Tạo ảnh`** trước `07:55`.<br>2. Phóng to output kiểm tra khuôn mặt Avatar, bàn tay cầm bình và logo FPT. Bấm Extension **`Gắn ảnh vào Bài → Sang Nộp Media`** *(tự bấm `Gắn Task` và mở Editor bước **`2. Sản xuất`**)*.<br>3. Tại bước **`2. Sản xuất`** trên Editor: kiểm tra thumbnail ảnh đã gắn → bấm **`Lưu & Nộp Media → Bước 3`** *(hoặc bấm tay **Lưu → Nộp phần** cho `POST.MEDIA`)*. *(Nếu sau `08:25` ảnh Studio chưa đạt, tải ảnh dự phòng vào `POST.MEDIA`, nói rõ nguồn ảnh rồi Lưu & Nộp phần)*. | **🎤 Người nói A (Máy A)** mở nhịp giới thiệu Brief hình ảnh (`10 giây`), sau đó **Người nói B (Máy B)** thuyết minh toàn bộ quá trình tạo Avatar & ghép ảnh + nộp Media.<br>**🎯 Hội đồng chú ý**:<br>- **Màn Trái**: Yêu cầu nhận diện thương hiệu trong Brief của `Manager` (`màu cam FPT, sản phẩm quà tặng Open Day`).<br>- **Màn Phải (3 điểm ăn điểm lớn nhất)**:<br>  1. **Tạo Avatar AI ngay trong ô `Người mẫu` (`StudioModelCreator`)** giúp Agency sở hữu Đại sứ thương hiệu đồng nhất xuyên suốt chiến dịch thay vì phụ thuộc ảnh stock rời rạc.<br>  2. **Kiến trúc 3 đầu vào (`Người mẫu + Sản phẩm + Dáng mẫu`)** ép AI giữ nguyên logo thật trên bình giữ nhiệt và đúng dáng cầm sản phẩm tỷ lệ `4:5 Feed`.<br>  3. **Handoff 1 chạm (`Gắn Task`)**: Ảnh vừa tạo đi thẳng vào đúng mục `POST.MEDIA` của `[Tuần 3 - Bài trọng điểm]` để **Nộp phần** độc lập với Caption! |
 | `09:00 – 11:15` | **[Brave Máy A · `Manager`]**<br>Chuyển sang tab `/task-approvals?task=c6453698...`, kiểm tra card **`POST.MEDIA`** đã hiện **Chờ duyệt**. Nếu chưa thấy, bấm **↻ Làm mới dữ liệu BrandHub**. | **[Brave Máy B · `Creator` · Tab 3 (`Bước 3 · Caption`)]**<br>1. Bấm Extension **`Điền AI Caption (3 phương án)`** → bấm **Tạo caption** → chọn phương án **`01`** bấm **`Chèn`**.<br>2. Bấm **`Câu vi phạm (Test FR 3.6.33)`** → dừng **3 giây** cho Hội đồng thấy bộ lọc an toàn bật **cảnh báo đỏ** và khóa nút Nộp.<br>3. Bấm **`Bản sạch v1 + 6 Hashtags`** → kiểm tra biến thể riêng **Threads** → bấm **`Lưu`** và **`Nộp phần`** cho `POST.CAPTION (v1)`. | **🎤 Người nói B (Máy B)** thao tác & giải thích AI + PhoBERT; **Người nói A** trỏ card `POST.MEDIA` bên Trái đã lên hàng đợi duyệt.<br>**🎯 Hội đồng chú ý**:<br>- **Màn Phải**:<br>  1. AI tạo đồng thời **3 góc tiếp cận caption** chuẩn Brand Voice từ RAG/Brief.<br>  2. **Cơ chế chặn tự động (`FR 3.6.33`)**: Dán câu kích động/lừa đảo vào, dừng 3 giây → banner đỏ xuất hiện khóa cứng thao tác nộp/đăng.<br>  3. **Tùy biến đa kênh**: Caption dài cho Facebook/Instagram và bản rút gọn tự động cho **Threads** (`≤ 500 ký tự`). |
 | `11:15 – 13:30` | **[Brave Máy A · `Manager`]**<br>1. Tại `/task-approvals?task=c6453698...`: Bấm **Duyệt** lần lượt cho **`POST.MEDIA`** (ảnh Ambassador) và **`POST.CAPTION v1`** (tầng nội bộ).<br>2. *(Ngay sau khi Máy B Trả bài)* → Bấm 1 chạm **`Mở khóa sửa Caption v2`**! | **[Chrome Máy B · `Client`]**<br>1. Lia chuột sang cửa sổ `Client` (`/task-approvals?task=c6453698...`): Chỉ rõ tính năng **bảo mật ẩn `POST.BRIEF` nội bộ**, `Client` chỉ nhìn thấy khối `OUTPUT`.<br>2. Bấm **Duyệt** phần **`POST.MEDIA`** để chốt chính thức ảnh Ambassador `4:5`.<br>3. Riêng **`POST.CAPTION v1`**: Bấm **`Điền góp ý trả Caption`** → bấm **`Trả lại`** yêu cầu bổ sung *3 mức Học bổng 50%–70%–100% & kỳ OJT học kỳ 6*. | **🎤 Song ca A ↔ B**: **Người nói A** thuyết minh duyệt tầng 1; **Người nói B** đóng vai `Client` ĐH FPT nhận xét & trả Caption `v1`; **Người nói A** chốt thao tác mở khóa `v2`.<br>**🎯 Hội đồng chú ý**:<br>- **Màn Phải (`Client`)**: Chứng minh **phân quyền tầm nhìn (`INTERNAL` vs `OUTPUT`)** — Khách hàng chỉ thấy sản phẩm bàn giao (`Media + Caption`), không thấy ghi chú nội bộ của Agency. Và **góp ý trả lại theo từng phần độc lập** (chốt giữ nguyên Media, chỉ trả lại Caption!).<br>- **Màn Trái (`Manager`)**: `Manager` xác nhận mở lại quyền sửa `v2` cho `Creator` chỉ bằng 1 chạm mà không mất dữ liệu cũ. |
-| `13:30 – 16:00` | **[Brave Máy A · `Manager`]**<br>Tại `/task-approvals`, thấy **`POST.CAPTION v2`** nộp lại → bấm **Duyệt** hoàn tất tầng nội bộ. | **[Brave → Chrome Máy B · `Creator` & `Client`]**<br>1. `Creator` bấm **`Bổ sung Học bổng & OJT (v2)`** → bấm **`Nộp lại`** → bấm **`Xem Lịch sử & Diff v1 ↔ v2`** chiếu bảng so sánh từng từ cho Hội đồng.<br>2. Chuyển sang `Client` (Chrome Máy B) bấm **Duyệt** `POST.CAPTION v2`.<br>3. Về `Creator` bước **`4. Duyệt & đăng`**, bấm **`Đồng bộ kết quả duyệt 2 tầng ↻`** kiểm tra Media và Caption v2 đã duyệt, ảnh và nội dung đúng bản chốt trước khi chuyển sang phần đăng. | **🎤 Người nói B (Máy B)** dẫn phần `Diff v1 ↔ v2` & Auto-Settlement; **Người nói A** xác nhận duyệt `v2`.<br>**🎯 Hội đồng chú ý**:<br>- **Màn Phải (`Creator`)**: Bảng **Word-Level Diff (`Lịch sử phiên bản`)** tô xanh/đỏ chính xác từng câu chữ vừa bổ sung giữa `v1` và `v2`, giúp Giám khảo/Khách hàng kiểm tra sửa đổi trong 3 giây.<br>- **Cơ chế Auto-Settlement**: Đối chiếu kết quả duyệt của từng phần và trạng thái bài đăng trên BrandHub. |
+| `13:30 – 16:00` | **[Brave Máy A · `Manager`]**<br>Tại `/task-approvals`, thấy **`POST.CAPTION v2`** nộp lại → bấm **Duyệt** hoàn tất tầng nội bộ. | **[Brave → Brave Máy B · `Creator` & `Client`]**<br>1. `Creator` bấm **`Bổ sung Học bổng & OJT (v2)`** → bấm **`Nộp lại`** → bấm **`Xem Lịch sử & Diff v1 ↔ v2`** chiếu bảng so sánh từng từ cho Hội đồng.<br>2. Chuyển sang `Client` (Chrome Máy B) bấm **Duyệt** `POST.CAPTION v2`.<br>3. Về `Creator` bước **`4. Duyệt & đăng`**, bấm **`Đồng bộ kết quả duyệt 2 tầng ↻`** kiểm tra Media và Caption v2 đã duyệt, ảnh và nội dung đúng bản chốt trước khi chuyển sang phần đăng. | **🎤 Người nói B (Máy B)** dẫn phần `Diff v1 ↔ v2` & Auto-Settlement; **Người nói A** xác nhận duyệt `v2`.<br>**🎯 Hội đồng chú ý**:<br>- **Màn Phải (`Creator`)**: Bảng **Word-Level Diff (`Lịch sử phiên bản`)** tô xanh/đỏ chính xác từng câu chữ vừa bổ sung giữa `v1` và `v2`, giúp Giám khảo/Khách hàng kiểm tra sửa đổi trong 3 giây.<br>- **Cơ chế Auto-Settlement**: Đối chiếu kết quả duyệt của từng phần và trạng thái bài đăng trên BrandHub. |
 
 ---
 
@@ -203,7 +198,7 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 
 | Phút | MÁY A (Màn hình Trái) | MÁY B (Màn hình Phải) | 🎤 Người nói & 🎯 Điểm nhấn chú ý cho Hội đồng |
 | :--- | :--- | :--- | :--- |
-| `16:00 – 17:30` | **[Brave Máy A · `Manager`]**<br>1. Mở `/social-accounts` giới thiệu 4 kết nối OAuth chuẩn (**Facebook, Instagram, TikTok, Threads** — token mã hóa `AES-256-GCM`).<br>2. Chuyển sang tab chi tiết bài đăng `/posts/d7e00000...0401`, đối chiếu ảnh Ambassador `4:5` và caption `v2` đã chốt ở Hồi 2 rồi bấm nút cam **`Đăng ngay`** góc phải trên! | **[Brave Máy B · `Creator` → Cửa sổ riêng tư · `Guest`]**<br>1. `Creator` mở `/calendar` (Lịch xuất bản 4 tuần) và `/dashboard` để chiếu trạng thái bài Tuần 3 vừa xuất bản thành công.<br>2. Khi kênh trả đường dẫn công khai, chuyển qua cửa sổ riêng tư dành cho `Guest` mở bài đăng thật trên Fanpage Facebook / Threads cho Hội đồng xem. | **🎤 Người nói A (Máy A)** thao tác & giải thích cơ chế xuất bản an toàn; **Người nói B** đối chiếu lịch & kết quả thật bên Phải.<br>**🎯 Hội đồng chú ý**:<br>- **Màn Trái (`Manager`)**:<br>  1. Hệ thống chỉ hỗ trợ đúng **4 nền tảng** (`Facebook, Instagram, TikTok, Threads`), riêng bài ảnh `POST` tự lọc phát hành lên 3 kênh ảnh (`FB, IG, Threads`).<br>  2. Cơ chế **khóa chống trùng Redis `SETNX 30 phút` (`processingPostIds`)** + hàng đợi RabbitMQ để hạn chế việc xử lý trùng. Sau khi bấm, chờ trạng thái phản hồi của từng kênh.<br>- **Màn Phải (`Creator` / `Guest`)**: Lịch 4 tuần cập nhật trạng thái `PUBLISHED` xanh lá và bài ảnh Ambassador `4:5` xuất hiện thật trên mạng xã hội. |
+| `16:00 – 17:30` | Manager mở Chi tiết bài, dừng trước Đăng ngay. | Creator đối chiếu Lịch nội dung. | Nêu trạng thái đang hiển thị. |
 
 ---
 
@@ -211,7 +206,7 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 
 | Phút | MÁY A (Màn hình Trái) | MÁY B (Màn hình Phải) | 🎤 Người nói & 🎯 Điểm nhấn chú ý cho Hội đồng |
 | :--- | :--- | :--- | :--- |
-| `17:30 – 19:30` | **[Chrome Máy A · `Owner`]**<br>Mở Ví Tín dụng AI → bấm Kit **`Điền Nạp 10 Credits (2.000đ)`** → bấm **`Thanh toán 2.000 VND`** để hiện mã SePay VietQR (**dừng tại mã VietQR, tuyệt đối không chuyển khoản thật**). Sau đó chuyển sang **[Edge Máy A · `Admin`]** mở `/admin?view=revenue` đối chiếu doanh thu. | **[Chrome Máy B · `Client`]**<br>Giữ Cổng Khách hàng trên màn hình trong lúc Máy A thao tác. | **Người nói A** trình bày luồng sinh mã SePay VietQR động (`BH...` + `Idempotency-Key`) và bảng đối soát doanh thu của `Admin`. |
+| `17:30 – 19:30` | Owner mở Ví, dùng ảnh QR mẫu. Admin chiếu ba tab. | Client mở Portal. | Giải thích đối soát VietQR. |
 | `19:30 – 21:00` | **[Edge Máy A · `Admin`]**<br>Chuyển sang `/admin?view=moderation` (**Hàng đợi Kiểm duyệt Nội dung `FR 3.10.4`** gồm 3 bản ghi mẫu `PENDING / APPROVED / BLOCKED`) & `/admin?view=plans` (6 gói cước). | **[Chrome Máy B · `Client` → Cửa sổ riêng tư · `Guest`]**<br>1. `Client` mở `/portal` (Cổng nghiệm thu tinh gọn) & `/library` (**`Client Vault`** kho tài nguyên tách biệt của ĐH FPT).<br>2. `Guest` mở `/public/surveys/khao-sat-chon-nganh-fptu-2027` (Phiếu khảo sát THPT công khai). | **🎤 Người nói A (Máy A)** giới thiệu phân hệ Quản trị `Admin`; **Người nói B (Máy B)** đối ứng kho dữ liệu `Client` & trang `Guest`.<br>**🎯 Hội đồng chú ý**:<br>- **Đối xứng `Admin` (Trái) ↔ `Client` (Phải)**: Khẳng định kiến trúc **SaaS Multi-Tenant** phân tách chặt chẽ 6 vai trò (`Guest, Owner, Manager, Creator, Client, Admin`) — Quản trị viên kiểm soát tuân thủ & doanh thu toàn hệ thống, trong khi Khách hàng có cổng nghiệm thu và kho lưu trữ riêng an toàn. |
 
 ---
@@ -220,13 +215,13 @@ Trên mỗi màn hình, mở nút nổi **Kit** ở góc phải dưới hoặc b
 
 | Phút | MÁY A (Màn hình Trái) | MÁY B (Màn hình Phải) | 🎤 Người nói & 🎯 Điểm nhấn chốt hạ buổi bảo vệ |
 | :--- | :--- | :--- | :--- |
-| `21:00 – 25:00` | **TV trái** dừng thao tác trình chiếu khi TV phải nhận lượt. | **TV phải · Tuấn nói, Lộc bấm.** Mở lại tab **`2. Quay & Tư liệu`** (`step=production`) & **`3. Dựng Video`** (`step=editing`), chỉ các lớp timeline AI CapCut (`EditStage`), bộ Caption & Hashtag bám sát video, và bấm **`Mở bài đã đăng`** phát Facebook Reel thực tế. | Đối chiếu 6 cảnh quay đầu buổi với các lớp dựng AI kiểu CapCut, caption tự sinh và Facebook Reel công khai (nếu Facebook chưa trả link, phát trình phát `<video>` 9:16 nhúng sẵn hoặc clip dự phòng). |
+| `21:00 – 25:00` | **TV trái** dừng thao tác trình chiếu khi TV phải nhận lượt. | **TV phải · Tuấn nói, Lộc bấm.** Mở lại tab **`2. Quay & Tư liệu`** (`step=production`) & **`3. Dựng Video`** (`step=editing`), chỉ các lớp timeline AI CapCut (`EditStage`), bộ Caption & Hashtag bám sát video, và bấm **`Mở bài đã đăng`** phát Facebook Reel thực tế. | Đối chiếu 3 cảnh quay đầu buổi với các lớp dựng AI kiểu CapCut, caption tự sinh và Facebook Reel công khai (nếu Facebook chưa trả link, phát trình phát `<video>` 9:16 nhúng sẵn hoặc clip dự phòng). |
 
 ---
 
 ## 5. Phương án dự phòng trên sân khấu
 
-- **Nếu mạng hội trường chập chờn khi quét QR:** Quay dọc và lưu clip trên điện thoại, rồi tải các clip vào đúng sáu ô khi kết nối hồi phục. Nếu chưa thể tải, chuyển lượt sang TV trái. Hai clip FPTU có sẵn trong `demo_clips/` có thể chiếu riêng ở cuối buổi và giới thiệu là clip dự phòng.
+- **Nếu mạng hội trường chập chờn khi quét QR:** Quay dọc và lưu clip trên điện thoại, rồi tải các clip vào đúng ba ô khi kết nối hồi phục. Nếu chưa thể tải, chuyển lượt sang TV trái. Hai clip FPTU có sẵn trong `demo_clips/` có thể chiếu riêng ở cuối buổi và giới thiệu là clip dự phòng.
 - **Nếu đến `08:25` mà Studio chưa trả ảnh đạt hoặc gặp nghẽn AI**: Trên Máy B, bấm tải ngay ảnh buổi chạy thử từ máy lên ô Media trong bước **`2. Sản xuất`** của bài Tuần 3, nêu rõ nguồn ảnh rồi bấm **`Lưu` → `Nộp phần`** để không làm chậm nhịp duyệt `v1 → v2` ở `09:00`.
 - **Nếu bên nhận chưa thấy thay đổi**: Mở đúng task bằng trình duyệt của vai trò đang tới lượt, rồi bấm **↻ Làm mới dữ liệu BrandHub**. Phím **Alt+1–5** gọi các nút đang hiển thị trong Kit. Ưu tiên bấm theo tên nút vì vị trí phụ thuộc vai trò và màn hình.
 - **Nếu Hội đồng hỏi thêm**: Bấm **BH → Q&A** trên trình duyệt của vai trò liên quan. Chọn màn hình phù hợp, rồi vào **BH → Màn hình** hoặc mở nút nổi để xem thao tác đang có.
