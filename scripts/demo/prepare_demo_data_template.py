@@ -2870,14 +2870,15 @@ def apply_postgres(pg_uri: str, bundle: dict[str, Any], production_safe: bool = 
                     """,
                     (AGENCY_ID, WORKSPACE_ID, owner_id),
                 )
-                cur.execute("DELETE FROM client_vault_storage_usage WHERE user_id = %s::uuid;", (client_id,))
-                cur.execute(
-                    """
-                    INSERT INTO client_vault_storage_usage (user_id, used_bytes, reserved_bytes, version, inventory_verified_at, updated_at)
-                    VALUES (%s::uuid, 1845200, 0, 1, NOW(), NOW());
-                    """,
-                    (client_id,),
-                )
+                if not production_safe:
+                    cur.execute("DELETE FROM client_vault_storage_usage WHERE user_id = %s::uuid;", (client_id,))
+                    cur.execute(
+                        """
+                        INSERT INTO client_vault_storage_usage (user_id, used_bytes, reserved_bytes, version, inventory_verified_at, updated_at)
+                        VALUES (%s::uuid, 1845200, 0, 1, NOW(), NOW());
+                        """,
+                        (client_id,),
+                    )
 
                 # 18. Hai Workspace khách hàng đa ngành sạch sẽ của SE08 Digital Agency (để trình chuyển đổi Workspace giàu dữ liệu, 0 Faker)
                 companion_workspaces = [
@@ -5842,7 +5843,7 @@ def build_mongo_bundle(resolved_ids: dict[str, str], now: datetime) -> dict[str,
     }
 
 
-def apply_mongo(mongo_uri: str, mongo_db_name: str, bundle: dict[str, Any], client_user_id: str) -> None:
+def apply_mongo(mongo_uri: str, mongo_db_name: str, bundle: dict[str, Any], client_user_id: str, *, production_safe: bool = False) -> None:
     try:
         from pymongo import MongoClient
     except ImportError as exc:
@@ -5886,11 +5887,12 @@ def apply_mongo(mongo_uri: str, mongo_db_name: str, bundle: dict[str, Any], clie
         db.posts.delete_many({"workspace_id": WORKSPACE_ID})
         db.post_versions.delete_many({"workspace_id": WORKSPACE_ID})
         db.publish_logs.delete_many({"workspace_id": WORKSPACE_ID})
-        db.material_references.delete_many({"workspace_id": WORKSPACE_ID})
-        db.materials.delete_many({"$or": [{"workspace_id": WORKSPACE_ID}, {"scope_type": "CLIENT_VAULT", "owner_user_id": client_user_id}]})
-        db.material_folders.delete_many({"$or": [{"workspace_id": WORKSPACE_ID}, {"scope_type": "CLIENT_VAULT", "owner_user_id": client_user_id}]})
-        db.client_vault_shares.delete_many({"$or": [{"workspace_id": WORKSPACE_ID}, {"owner_user_id": client_user_id}]})
-        # Giữ tài khoản MXH đã kết nối OAuth thật (token "v2:"), chỉ xóa tài khoản demo.
+        if not production_safe:
+            db.material_references.delete_many({"workspace_id": WORKSPACE_ID})
+            db.materials.delete_many({"$or": [{"workspace_id": WORKSPACE_ID}, {"scope_type": "CLIENT_VAULT", "owner_user_id": client_user_id}]})
+            db.material_folders.delete_many({"$or": [{"workspace_id": WORKSPACE_ID}, {"scope_type": "CLIENT_VAULT", "owner_user_id": client_user_id}]})
+            db.client_vault_shares.delete_many({"$or": [{"workspace_id": WORKSPACE_ID}, {"owner_user_id": client_user_id}]})
+            # Giữ tài khoản MXH đã kết nối OAuth thật (token "v2:"), chỉ xóa tài khoản demo.
         db.social_accounts.delete_many({"workspace_id": WORKSPACE_ID, "encrypted_token": {"$not": {"$regex": "^v2:"}}})
         db.surveys.delete_many({"workspaceId": WORKSPACE_ID})
         db.survey_responses.delete_many({"surveyId": SURVEY_DOC_ID})
@@ -5919,9 +5921,10 @@ def apply_mongo(mongo_uri: str, mongo_db_name: str, bundle: dict[str, Any], clie
             for d in docs:
                 col.replace_one({"_id": d["_id"]}, d, upsert=True)
 
-        upsert_many("material_folders", bundle["material_folders"])
-        upsert_many("materials", bundle["materials"])
-        upsert_many("client_vault_shares", bundle["client_vault_shares"])
+        if not production_safe:
+            upsert_many("material_folders", bundle["material_folders"])
+            upsert_many("materials", bundle["materials"])
+            upsert_many("client_vault_shares", bundle["client_vault_shares"])
         real_platforms = {
             str(a.get("platform", "")).upper()
             for a in db.social_accounts.find({"workspace_id": WORKSPACE_ID, "encrypted_token": {"$regex": "^v2:"}}, {"platform": 1})
@@ -6696,6 +6699,8 @@ def main() -> None:
     parser.add_argument("--redis-url", default=default_redis_url, help="Redis connection URI")
     args = parser.parse_args()
 
+    if args.clean and args.production_safe:
+        parser.error("--clean cannot preserve personal vaults")
     if args.clean:
         _stage(1, 4, "Xóa dữ liệu PostgreSQL")
         resolved_ids = clean_postgres(args.pg_uri)
@@ -6739,7 +6744,7 @@ def main() -> None:
     _stage(3, 6, "Dựng dữ liệu MongoDB (bài đăng, tài liệu, chat)")
     live_mongo_bundle = build_mongo_bundle(resolved_ids, now)
     _stage(4, 6, "Nạp MongoDB")
-    apply_mongo(args.mongo_uri, args.mongo_db, live_mongo_bundle, resolved_ids["CLIENT"])
+    apply_mongo(args.mongo_uri, args.mongo_db, live_mongo_bundle, resolved_ids["CLIENT"], production_safe=args.production_safe)
     _stage(5, 6, "Đồng bộ DB phụ local (nếu có)")
     if not args.production_safe:
         _try_secondary_local_env_targets(
