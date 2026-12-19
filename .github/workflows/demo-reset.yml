@@ -1,0 +1,15 @@
+name: Demo reset safety
+on:
+  pull_request:
+    paths:
+      - 'scripts/demo/**'
+      - '.github/workflows/demo-reset.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m py_compile scripts/demo/{prepare_demo_data_template,selenium_demo_monitor}.py
+      - run: python scripts/demo/test_vault_guard.py

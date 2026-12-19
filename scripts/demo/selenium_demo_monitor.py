@@ -3659,6 +3659,8 @@ class DemoBrowserController:
         code = 0
         with self._prep_lock:
             sys.argv = [str(self.prep_script_path), flag]
+            if flag == "--apply":
+                sys.argv.append("--production-safe")
             try:
                 with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
                     runpy.run_path(str(self.prep_script_path), run_name="__main__")
